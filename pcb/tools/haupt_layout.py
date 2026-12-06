@@ -4,6 +4,11 @@ Koordinaten in mm, KiCad-Board-Koordinaten (y nach unten). Vorderkante y=100 tr�
 Die Wägezelle (75 x 12,7 x 12,7, M3-Gewinde) schraubt am festen Ende (links) durch die nach links offene U-Aussparung
 direkt auf einen Dom des Gehäusebodens. Unter der Zelle sitzen keine Bauteile (Sperrfläche im Board).
 Gewinde am festen Ende: Lochkanten 4 mm bzw. 14 mm (Annahme: Abstand der Löcher Kante-Kante) vom Zellenende.
+
+Gehäuse (3D-Druck): Wanne aus einem Teil mit Deckel, Wand 4 mm, Platine wird schräg eingesetzt:
+USB-C und Ein/Aus-Schalter liegen beide an der linken Kante. Der USB-Mund steht 1,25 mm über,
+der Schalterkörper liegt bündig an der Kante (Hebel 6 mm -> 2 mm außen). Um die USB-Öffnung
+außen eine Tasche, damit der Stecker voll einrastet (~1-1,2 mm Restwand).
 """
 BOARD = (100.0, 100.0, 185.0, 160.0)          # x0, y0, x1, y1 (85 x 60), Ecken R1
 CORNER = 1.0
@@ -17,13 +22,13 @@ OVER_EDGE = {'J5', 'SW1'}                     # ragen bewusst über die Kante (U
 # ref: (x, y, Drehung, Seite)
 P = {
     # --- vorne links: USB, ESD, Laden, LED vorne ---
-    'J5': (103.6, 108.0, 270, 'F'),
+    'J5': (102.4, 106.8, 270, 'F'),     # Mund 1,25 mm über der Kante (vordere Schirmlaschen brauchen 0,5 mm Rand)
+    'SW1': (102.2, 117.05, 270, 'F'),    # Schiebeschalter bündig an der linken Kante, Hebel nach außen
     'U7': (111.4, 108.0, 90, 'F'), 'R7': (111.4, 103.8, 0, 'F'), 'R15': (111.4, 112.2, 0, 'F'),
     'U2': (118.4, 104.0, 0, 'F'), 'R2': (115.8, 108.2, 0, 'F'), 'C12': (120.2, 108.2, 0, 'F'),
     'D2': (124.4, 101.8, 0, 'F'), 'R4': (124.4, 103.5, 0, 'F'),
     'D3': (124.4, 105.2, 0, 'F'), 'R3': (124.4, 106.9, 0, 'F'),
     'Q5': (116.0, 112.0, 0, 'F'), 'D5': (120.6, 112.0, 0, 'F'), 'R18': (125.2, 112.0, 90, 'F'),
-    'D6': (104.0, 119.0, 0, 'F'), 'C17': (109.4, 117.4, 0, 'F'), 'R27': (109.4, 120.4, 0, 'F'),
     # --- LDO ---
     'U1': (114.2, 118.2, 0, 'F'), 'C1': (118.6, 117.2, 0, 'F'), 'C2': (118.6, 119.2, 0, 'F'),
     'C14': (122.6, 117.4, 0, 'F'), 'FB1': (122.6, 120.0, 0, 'F'),
@@ -42,8 +47,11 @@ P = {
     'TP1': (165.6, 112.6, 0, 'F'),
     'SW2': (159.0, 119.0, 0, 'F'),
     'H1': (174.0, 120.0, 0, 'F'),
+    # --- LED vorne (Mitte rechts) ---
+    'D6': (149.8, 113.0, 0, 'F'), 'C17': (149.8, 117.6, 0, 'F'), 'R27': (149.8, 119.6, 0, 'F'),
     # --- hinten, über dem Akku: Wägezellen-Stecker und HX711 ---
-    'J6': (103.0, 141.0, 0, 'F'),
+    'H3': (104.0, 142.0, 0, 'F'),
+    'J6': (144.0, 141.0, 0, 'F'),
     'Q4': (112.6, 140.4, 0, 'F'),
     'R10': (117.0, 139.4, 0, 'F'), 'R11': (117.0, 141.2, 0, 'F'), 'C6': (117.0, 143.0, 0, 'F'),
     'C8': (117.2, 145.0, 0, 'F'),
@@ -57,6 +65,5 @@ P = {
     'D7': (168.0, 140.6, 0, 'F'), 'C18': (168.0, 145.2, 0, 'F'),
     'U3': (167.0, 149.4, 0, 'F'), 'Q1': (167.0, 153.2, 0, 'F'), 'C3': (167.0, 156.6, 0, 'F'),
     'R6': (167.0, 158.4, 0, 'F'), 'R5': (171.0, 156.6, 0, 'F'), 'C4': (171.2, 158.6, 0, 'F'),
-    'SW1': (182.8, 141.0, 90, 'F'),     # Schiebeschalter an der rechten Kante, Hebel nach außen
     'H2': (180.8, 156.4, 0, 'F'),
 }
