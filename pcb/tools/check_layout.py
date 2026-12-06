@@ -44,7 +44,7 @@ for i, a in enumerate(refs):
         if ov(boxes[a], boxes[b]): print('Überlappung', a, b); bad += 1
 x0, y0, x1, y1 = L.BOARD
 for r, bx in boxes.items():
-    if r == 'J5': continue  # USB-Buchse ragt bewusst über die Kante
+    if r in L.OVER_EDGE: continue
     if bx[0] < x0 or bx[1] < y0 or bx[2] > x1 or bx[3] > y1: print('über Kante', r, ['%.1f' % v for v in bx]); bad += 1
     if ov(bx, L.CUTOUT, 0.3): print('in Aussparung', r); bad += 1
     if ov(bx, L.CELL): print("unter der Zelle", r); bad += 1

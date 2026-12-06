@@ -1,7 +1,7 @@
 """Mechanik und Platzierung der Hauptplatine Rev. 2 (Variante V1: Platine als Boden, Wägezelle mittig darüber).
 
 Koordinaten in mm, KiCad-Board-Koordinaten (y nach unten). Vorderkante y=100 trägt die Front-Platine (J1).
-Die Wägezelle (75 x 12,7 x 12,7, M3-Gewinde) schraubt am festen Ende (links) durch die Aussparung
+Die Wägezelle (75 x 12,7 x 12,7, M3-Gewinde) schraubt am festen Ende (links) durch die nach links offene U-Aussparung
 direkt auf einen Dom des Gehäusebodens. Unter der Zelle sitzen keine Bauteile (Sperrfläche im Board).
 Gewinde am festen Ende: Lochkanten 4 mm bzw. 14 mm (Annahme: Abstand der Löcher Kante-Kante) vom Zellenende.
 """
@@ -9,9 +9,10 @@ BOARD = (100.0, 100.0, 185.0, 160.0)          # x0, y0, x1, y1 (85 x 60), Ecken 
 CORNER = 1.0
 CELL = (105.0, 123.65, 180.0, 136.35)         # Wägezelle mittig auf der Platine, festes Ende links
 CELL_HOLES = [(110.5, 130.0), (127.5, 130.0)]  # M3, Mitte: 4+1,5 und 4+3+14+1,5 mm vom Ende
-CUTOUT = (104.5, 122.5, 132.0, 137.5)         # Aussparung für den Dom (Dom = Zellenbreite, bis 3 mm hinter Loch 2)
+CUTOUT = (100.0, 122.5, 132.0, 137.5)         # U-Aussparung für den Dom, nach links offen (bis 3 mm hinter Loch 2)
 CUTOUT_R = 1.5
 TALL = set()                                  # unter der Zelle ist gar nichts erlaubt
+OVER_EDGE = {'J5', 'SW1'}                     # ragen bewusst über die Kante (USB-Buchse, Schalterhebel)
 
 # ref: (x, y, Drehung, Seite)
 P = {
@@ -56,6 +57,6 @@ P = {
     'D7': (168.0, 140.6, 0, 'F'), 'C18': (168.0, 145.2, 0, 'F'),
     'U3': (167.0, 149.4, 0, 'F'), 'Q1': (167.0, 153.2, 0, 'F'), 'C3': (167.0, 156.6, 0, 'F'),
     'R6': (167.0, 158.4, 0, 'F'), 'R5': (171.0, 156.6, 0, 'F'), 'C4': (171.2, 158.6, 0, 'F'),
-    'SW1': (178.0, 141.0, 0, 'F'),
+    'SW1': (182.8, 141.0, 90, 'F'),     # Schiebeschalter an der rechten Kante, Hebel nach außen
     'H2': (180.8, 156.4, 0, 'F'),
 }

@@ -1,0 +1,200 @@
+(footprint "SW_Slide_SK12D07VG4_RightAngle"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "Schiebeschalter SPDT, 90 Grad abgewinkelt, SK12D07VG4 (LCSC C393937), 500 mA. Gehäusekante y=2.2 an die Platinenkante legen, der Hebel ragt 2,65 mm darüber hinaus.")
+	(tags "slide switch SPDT right angle SK12D07")
+	(property "Reference" "REF**"
+		(at 0 -3.3 0)
+		(layer "F.SilkS")
+		(uuid "5c1e6548-4fbe-4255-b361-990d9c39394e")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "SW_Slide_SK12D07VG4_RightAngle"
+		(at 0 6 0)
+		(layer "F.Fab")
+		(uuid "8352ae03-6b70-4443-9e44-c77203f811ac")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "5d3eb516-7333-43a9-a961-45890c2d7ec9")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "35be4fda-5aa0-493d-9718-d8f0f0617b6c")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(attr through_hole)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_line
+		(start -4.47 -2.32)
+		(end -4.47 -1.4)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "16a37f14-1a76-45f2-a0d0-9bd4a4d41d6e")
+	)
+	(fp_line
+		(start -4.47 -2.32)
+		(end 4.47 -2.32)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "99cb7d6a-1b46-4acb-9445-7b157457c4ac")
+	)
+	(fp_line
+		(start -4.47 1.4)
+		(end -4.47 2)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "5ffd3c41-1ffc-45c4-82cb-d7530a54587e")
+	)
+	(fp_line
+		(start 4.47 -2.32)
+		(end 4.47 -1.4)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "12f54e20-cf37-43ee-a9f5-599b9d6d34b3")
+	)
+	(fp_line
+		(start 4.47 1.4)
+		(end 4.47 2)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "bb36b63c-5d02-419a-b6ec-0d4eb9e1ad80")
+	)
+	(fp_rect
+		(start -4.85 -2.5)
+		(end 4.85 2.2)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "b7181c31-cfe6-4b9e-9540-d82ef277eb0c")
+	)
+	(fp_rect
+		(start -4.35 -2.2)
+		(end 4.35 2.2)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "176c9faa-d8e2-4d68-886c-df6531319515")
+	)
+	(fp_rect
+		(start -2 2.2)
+		(end 0 4.85)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "50f3daec-f0a8-4a7c-8172-3eed5f1dcbf4")
+	)
+	(fp_text user "Hebel"
+		(at -1 5.6 0)
+		(layer "F.Fab")
+		(uuid "eb8b3574-f292-4644-91f3-7231142c3c38")
+		(effects
+			(font
+				(size 0.6 0.6)
+				(thickness 0.1)
+			)
+		)
+	)
+	(pad "" thru_hole oval
+		(at -4.15 0)
+		(size 1.4 2.2)
+		(drill oval 0.8 1.6)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "10eeea0c-25a2-430d-b85d-6128948d63ad")
+	)
+	(pad "" thru_hole oval
+		(at 4.15 0)
+		(size 1.4 2.2)
+		(drill oval 0.8 1.6)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "d6596337-e977-4383-a356-04c3e91f14af")
+	)
+	(pad "1" thru_hole circle
+		(at -2 0)
+		(size 1.5 1.5)
+		(drill 0.9)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "ec5d5f02-bd38-4917-81bb-300fe33df5d7")
+	)
+	(pad "2" thru_hole circle
+		(at 0 0)
+		(size 1.5 1.5)
+		(drill 0.9)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "28c3be3b-0896-471a-81eb-85ba3de14554")
+	)
+	(pad "3" thru_hole circle
+		(at 2 0)
+		(size 1.5 1.5)
+		(drill 0.9)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "ba1d2376-5642-463f-904a-ec8fce68541b")
+	)
+	(embedded_fonts no)
+	(model "${KIPRJMOD}/../lib/3dmodels/SW-TH_L8.7-W4.4-H4.0-P2.0.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)

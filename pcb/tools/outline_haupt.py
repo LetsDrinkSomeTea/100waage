@@ -23,6 +23,31 @@ def rrect(x0, y0, x1, y1, r):
     out.append(item('gr_arc', [('start', (x0, y0 + r)), ('mid', (x0 + k, y0 + k)), ('end', (x0 + r, y0))]))
     return ''.join(out)
 
+def outline():
+    """Außenkontur; liegt die Aussparung an der linken Kante, wird sie Teil der Kontur (U nach links offen)."""
+    x0, y0, x1, y1 = L.BOARD
+    cx0, cy0, cx1, cy1 = L.CUTOUT
+    if cx0 > x0:
+        return rrect(*L.BOARD, L.CORNER) + rrect(*L.CUTOUT, L.CUTOUT_R)
+    r, q = L.CORNER, L.CUTOUT_R
+    k, kq = r * (1 - math.sqrt(0.5)), q * math.sqrt(0.5)
+    o = [item('gr_line', [('start', (x0 + r, y0)), ('end', (x1 - r, y0))]),
+         item('gr_arc', [('start', (x1 - r, y0)), ('mid', (x1 - k, y0 + k)), ('end', (x1, y0 + r))]),
+         item('gr_line', [('start', (x1, y0 + r)), ('end', (x1, y1 - r))]),
+         item('gr_arc', [('start', (x1, y1 - r)), ('mid', (x1 - k, y1 - k)), ('end', (x1 - r, y1))]),
+         item('gr_line', [('start', (x1 - r, y1)), ('end', (x0 + r, y1))]),
+         item('gr_arc', [('start', (x0 + r, y1)), ('mid', (x0 + k, y1 - k)), ('end', (x0, y1 - r))]),
+         item('gr_line', [('start', (x0, y1 - r)), ('end', (x0, cy1))]),
+         item('gr_line', [('start', (x0, cy1)), ('end', (cx1 - q, cy1))]),
+         item('gr_arc', [('start', (cx1 - q, cy1)), ('mid', (cx1 - q + kq, cy1 - q + kq)), ('end', (cx1, cy1 - q))]),
+         item('gr_line', [('start', (cx1, cy1 - q)), ('end', (cx1, cy0 + q))]),
+         item('gr_arc', [('start', (cx1, cy0 + q)), ('mid', (cx1 - q + kq, cy0 + q - kq)), ('end', (cx1 - q, cy0))]),
+         item('gr_line', [('start', (cx1 - q, cy0)), ('end', (x0, cy0))]),
+         item('gr_line', [('start', (x0, cy0)), ('end', (x0, y0 + r))]),
+         item('gr_arc', [('start', (x0, y0 + r)), ('mid', (x0 + k, y0 + k)), ('end', (x0 + r, y0))])]
+    return ''.join(o)
+
+
 p = sys.argv[1]
 t = open(p).read()
 # alte Edge.Cuts-Grafik entfernen (nur Top-Level gr_line/gr_arc/gr_rect)
@@ -31,7 +56,7 @@ t, n = pat.subn('', t)
 zpat = re.compile(r'\t\(zone\n(?:\t\t.*\n)*?\t\t\(name "Waegezelle"\)\n(?:\t\t.*\n)*?\t\)\n')
 t, nz = zpat.subn('', t)
 x0, y0, x1, y1 = L.CELL
-new = rrect(*L.BOARD, L.CORNER) + rrect(*L.CUTOUT, L.CUTOUT_R)
+new = outline()
 new += item('gr_rect', [('start', (x0, y0)), ('end', (x1, y1))], 'Dwgs.User', '\t\t(fill no)\n')
 for hx, hy in L.CELL_HOLES:
     new += item('gr_circle', [('center', (hx, hy)), ('end', (hx + 1.5, hy))], 'Dwgs.User', '\t\t(fill no)\n')
