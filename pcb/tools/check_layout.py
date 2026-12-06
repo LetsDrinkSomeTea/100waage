@@ -47,5 +47,5 @@ for r, bx in boxes.items():
     if r == 'J5': continue  # USB-Buchse ragt bewusst über die Kante
     if bx[0] < x0 or bx[1] < y0 or bx[2] > x1 or bx[3] > y1: print('über Kante', r, ['%.1f' % v for v in bx]); bad += 1
     if ov(bx, L.CUTOUT, 0.3): print('in Aussparung', r); bad += 1
-    if r in L.TALL and ov(bx, L.CELL): print('zu hoch unter der Zelle', r); bad += 1
+    if ov(bx, L.CELL): print("unter der Zelle", r); bad += 1
 print('Probleme:', bad)
