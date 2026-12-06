@@ -69,7 +69,7 @@ Wird üblicherweise in Kombination mit DW01A Als Schutzschaltung verwendet
 
 - [TYPE-C-31-M-12](https://jlcpcb.com/partdetail/Korean_HropartsElec-TYPE_C_31_M12/C165948) (Extended Part): USB-C-Buchse 16P, SMD, liegend, 5A; SMD Package
 - [PM254-1-06-W-8.5](https://jlcpcb.com/partdetail/HCTL-PM254_1_06_W_85/C2897388) (Extended Part): Buchsenleiste 1x6, 2,54mm, liegend (90°); Push-Pull,P=2.54mm Package
-- [2.54-1x6PStraight pin](https://jlcpcb.com/partdetail/38187-2_54_1x6PStraightpin/C37208) (Extended Part): Stiftleiste 1x6, 2,54mm, gerade – Front-Platine; Plugin,P=2.54mm Package
+- [HX PZ2.54-1x6P TP-YQ](https://jlcpcb.com/partdetail/hanxia-HX_PZ2_54_1x6P_TPYQ/C41417363) (Extended Part): SMD-Stiftleiste 1x6, 2,54mm, gerade, versetzte Lötbeine – Front-Platine (nichts geht durch die Platine); SMD,P=2.54mm(Staggered pins) Package
 
 ## Schalter und Taster
 

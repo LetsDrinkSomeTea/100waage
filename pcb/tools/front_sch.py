@@ -51,8 +51,8 @@ def main():
 
     # J1 Winkelstecker
     j1 = (40.64, 58.42)
-    s.append(symbol(PIN, 'J1', 'Haupt 1x06', j1, footprint='waage:PinHeader_1x06_P2.54mm_Vertical',
-                    lcsc='C37208', project=PROJECT, path=path, ref_off=(-1.27, -7.62), val_off=(-1.27, 10.16)))
+    s.append(symbol(PIN, 'J1', 'Haupt 1x06', j1, footprint='waage:PinHeader_1x06_P2.54mm_SMD_Staggered',
+                    lcsc='C41417363', project=PROJECT, path=path, ref_off=(-1.27, -7.62), val_off=(-1.27, 10.16)))
     p = {i: pin_end(PIN, j1, i) for i in range(1, 7)}
     for i, name in ((2, 'SDA'), (3, 'SCL'), (4, 'TOUCH_L'), (5, 'TOUCH_R')):
         s.append(glabel(name, p[i], 0))

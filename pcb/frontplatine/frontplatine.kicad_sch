@@ -2545,7 +2545,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "waage:PinHeader_1x06_P2.54mm_Vertical"
+		(property "Footprint" "waage:PinHeader_1x06_P2.54mm_SMD_Staggered"
 			(at 40.64 58.42 0)
 			(hide yes)
 			(show_name no)
@@ -2578,7 +2578,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C37208"
+		(property "LCSC" "C41417363"
 			(at 40.64 58.42 0)
 			(hide yes)
 			(show_name no)
