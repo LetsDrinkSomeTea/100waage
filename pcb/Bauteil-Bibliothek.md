@@ -51,6 +51,7 @@ Wird üblicherweise in Kombination mit DW01A Als Schutzschaltung verwendet
 ## Ferrit
 
 - [HCB2012KF-121T50](https://jlcpcb.com/partdetail/TAITECH-HCB2012KF121T50/C304323) (Extended Part): 120Ω@100MHz 20mΩ 5A ±25%; 0805 Package
+- [GZ1608D601TF](https://jlcpcb.com/partdetail/Sunlord-GZ1608D601TF/C1002) (Basic Part): 600Ω@100MHz 450mΩ 200mA ±25%; 0603 Package
 
 ## Spannungsversorgung und Akku
 
