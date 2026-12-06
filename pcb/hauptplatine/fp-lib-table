@@ -1,0 +1,4 @@
+(fp_lib_table
+	(version 7)
+	(lib (name "waage") (type "KiCad") (uri "${KIPRJMOD}/../lib/waage.pretty") (options "") (descr "Gemeinsame Projektbibliothek 100waage"))
+)

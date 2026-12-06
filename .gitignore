@@ -11,3 +11,4 @@ _autosave-*
 *.lck
 *.bak
 .kicad_mcp_checkpoints/
+__pycache__/

@@ -532,7 +532,7 @@
 		(property ki_fp_filters "R_*")
 		(path "/ad9a26dc-09ae-491d-92f2-d39ecf20c8ed")
 		(sheetname "/")
-		(sheetfile "ESP32_und_Akku.kicad_sch")
+		(sheetfile "hauptplatine.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -851,7 +851,7 @@
 		(property ki_fp_filters "C_*")
 		(path "/e8a6dd1c-e6fa-47a4-b0a3-83e474f0ac81")
 		(sheetname "/")
-		(sheetfile "ESP32_und_Akku.kicad_sch")
+		(sheetfile "hauptplatine.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -1165,7 +1165,7 @@
 		)
 		(path "/70f2556a-955a-4932-8348-81b95410a0e9")
 		(sheetname "/")
-		(sheetfile "ESP32_und_Akku.kicad_sch")
+		(sheetfile "hauptplatine.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -1522,7 +1522,7 @@
 		(property ki_fp_filters "C_*")
 		(path "/1ebca31f-9197-4ad3-8369-69908ce515f7")
 		(sheetname "/")
-		(sheetfile "ESP32_und_Akku.kicad_sch")
+		(sheetfile "hauptplatine.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -1681,7 +1681,7 @@
 		(property ki_fp_filters "R_*")
 		(path "/d2d7787e-c16c-467f-86a8-5f680f05f5cf")
 		(sheetname "/")
-		(sheetfile "ESP32_und_Akku.kicad_sch")
+		(sheetfile "hauptplatine.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -1853,7 +1853,7 @@
 		(property ki_fp_filters "LED* LED_SMD:* LED_THT:*")
 		(path "/25ea224b-19b2-4d86-aea8-53436dfc7227")
 		(sheetname "/")
-		(sheetfile "ESP32_und_Akku.kicad_sch")
+		(sheetfile "hauptplatine.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -2075,7 +2075,7 @@
 		(property ki_fp_filters "R_*")
 		(path "/60900158-d819-40a3-8bab-a5698f04bbbb")
 		(sheetname "/")
-		(sheetfile "ESP32_und_Akku.kicad_sch")
+		(sheetfile "hauptplatine.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -2246,7 +2246,7 @@
 		(property ki_fp_filters "R_*")
 		(path "/6a170b86-e215-4a47-8eb7-de071352eebe")
 		(sheetname "/")
-		(sheetfile "ESP32_und_Akku.kicad_sch")
+		(sheetfile "hauptplatine.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -2391,7 +2391,7 @@
 		)
 		(path "/ae0aba3d-efdd-4b69-b914-017c13f1fe2c")
 		(sheetname "/")
-		(sheetfile "ESP32_und_Akku.kicad_sch")
+		(sheetfile "hauptplatine.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -3143,7 +3143,7 @@
 		)
 		(path "/e9ea2871-2bb8-4891-8f20-643d0c1ff49c")
 		(sheetname "/")
-		(sheetfile "ESP32_und_Akku.kicad_sch")
+		(sheetfile "hauptplatine.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -3816,7 +3816,7 @@
 		)
 		(path "/b93b497a-6d74-444d-b1e9-e7e1c35d086b")
 		(sheetname "/")
-		(sheetfile "ESP32_und_Akku.kicad_sch")
+		(sheetfile "hauptplatine.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -4183,7 +4183,7 @@
 		(property ki_fp_filters "D*SOD?123*")
 		(path "/b81980c7-3f3b-475e-ac35-facb2ddebc0a")
 		(sheetname "/")
-		(sheetfile "ESP32_und_Akku.kicad_sch")
+		(sheetfile "hauptplatine.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -4494,7 +4494,7 @@
 		(property ki_fp_filters "C_*")
 		(path "/aa0af859-26ef-453d-84b9-99441f598e7e")
 		(sheetname "/")
-		(sheetfile "ESP32_und_Akku.kicad_sch")
+		(sheetfile "hauptplatine.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -4653,7 +4653,7 @@
 		(property ki_fp_filters "*SO*3.9x4.*P1.27mm*EP2.4*x3.3*mm*")
 		(path "/618f3419-e2a4-4adf-8d0e-4f0a78c8783f")
 		(sheetname "/")
-		(sheetfile "ESP32_und_Akku.kicad_sch")
+		(sheetfile "hauptplatine.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -5507,7 +5507,7 @@
 		(property ki_fp_filters "C_*")
 		(path "/04769c67-dd00-470b-9824-e15759e51517")
 		(sheetname "/")
-		(sheetfile "ESP32_und_Akku.kicad_sch")
+		(sheetfile "hauptplatine.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -5678,7 +5678,7 @@
 		(property ki_fp_filters "C_*")
 		(path "/90342943-2738-48dc-acdf-2ff05faef7d8")
 		(sheetname "/")
-		(sheetfile "ESP32_und_Akku.kicad_sch")
+		(sheetfile "hauptplatine.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -5841,7 +5841,7 @@
 		(property ki_fp_filters "USB*C*Receptacle*")
 		(path "/0bc9d60b-9227-4adb-9ce5-fa531a3ed6f7")
 		(sheetname "/")
-		(sheetfile "ESP32_und_Akku.kicad_sch")
+		(sheetfile "hauptplatine.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -6466,7 +6466,7 @@
 		(property ki_fp_filters "R_*")
 		(path "/6a8e697e-37e0-4d0a-8f24-6ab7071b9bb2")
 		(sheetname "/")
-		(sheetfile "ESP32_und_Akku.kicad_sch")
+		(sheetfile "hauptplatine.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -6785,7 +6785,7 @@
 		(property ki_fp_filters "R_*")
 		(path "/513b1234-5141-4ca3-8259-78ae93f90e1c")
 		(sheetname "/")
-		(sheetfile "ESP32_und_Akku.kicad_sch")
+		(sheetfile "hauptplatine.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -7104,7 +7104,7 @@
 		(property ki_fp_filters "R_*")
 		(path "/ba934db5-49fe-439c-ab3e-3deddc193036")
 		(sheetname "/")
-		(sheetfile "ESP32_und_Akku.kicad_sch")
+		(sheetfile "hauptplatine.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -7689,7 +7689,7 @@
 		)
 		(path "/1a9c3fc4-6b9c-4869-ae4f-b37f1892c073")
 		(sheetname "/")
-		(sheetfile "ESP32_und_Akku.kicad_sch")
+		(sheetfile "hauptplatine.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -8072,7 +8072,7 @@
 		(property ki_fp_filters "R_*")
 		(path "/50c2d9a6-93a3-470a-8a1a-67c7fa4aa4f1")
 		(sheetname "/")
-		(sheetfile "ESP32_und_Akku.kicad_sch")
+		(sheetfile "hauptplatine.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -8273,7 +8273,7 @@
 		)
 		(path "/c180ac0f-fad0-4279-a811-e2678e52457e")
 		(sheetname "/")
-		(sheetfile "ESP32_und_Akku.kicad_sch")
+		(sheetfile "hauptplatine.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -8589,7 +8589,7 @@
 		)
 		(property ki_fp_filters "R_*")
 		(sheetname "/")
-		(sheetfile "ESP32_und_Akku.kicad_sch")
+		(sheetfile "hauptplatine.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -8748,7 +8748,7 @@
 		(property ki_fp_filters "R_*")
 		(path "/bb8664da-86a3-45dd-8f91-fc9b271a85b6")
 		(sheetname "/")
-		(sheetfile "ESP32_und_Akku.kicad_sch")
+		(sheetfile "hauptplatine.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -9223,7 +9223,7 @@
 		(property ki_fp_filters "SOT?23*")
 		(path "/870bd79a-6de6-4e60-9f55-71b1a4f84a07")
 		(sheetname "/")
-		(sheetfile "ESP32_und_Akku.kicad_sch")
+		(sheetfile "hauptplatine.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -10364,7 +10364,7 @@
 		(property ki_fp_filters "R_*")
 		(path "/2d15bf1d-2c72-4345-af44-7aeb6903903e")
 		(sheetname "/")
-		(sheetfile "ESP32_und_Akku.kicad_sch")
+		(sheetfile "hauptplatine.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -10523,7 +10523,7 @@
 		(property ki_fp_filters "C_*")
 		(path "/425f1079-67c6-40bd-86cc-5851d6c495e8")
 		(sheetname "/")
-		(sheetfile "ESP32_und_Akku.kicad_sch")
+		(sheetfile "hauptplatine.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -10682,7 +10682,7 @@
 		(property ki_fp_filters "R_*")
 		(path "/cc3e4196-2a8e-4004-b187-47543a8990e7")
 		(sheetname "/")
-		(sheetfile "ESP32_und_Akku.kicad_sch")
+		(sheetfile "hauptplatine.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -10999,7 +10999,7 @@
 		)
 		(path "/96e364d2-4549-4dab-80e7-b77a2b9ce71d")
 		(sheetname "/")
-		(sheetfile "ESP32_und_Akku.kicad_sch")
+		(sheetfile "hauptplatine.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -11362,7 +11362,7 @@
 		(property ki_fp_filters "LED* LED_SMD:* LED_THT:*")
 		(path "/03e21b73-8358-4527-8252-4b9edea6b08b")
 		(sheetname "/")
-		(sheetfile "ESP32_und_Akku.kicad_sch")
+		(sheetfile "hauptplatine.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -11572,7 +11572,7 @@
 		(property ki_fp_filters "Inductor_* L_* *Ferrite*")
 		(path "/b7f8abe4-031c-4f1b-bf94-67917d5f86d0")
 		(sheetname "/")
-		(sheetfile "ESP32_und_Akku.kicad_sch")
+		(sheetfile "hauptplatine.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -11743,7 +11743,7 @@
 		)
 		(property ki_fp_filters "LED* LED_SMD:* LED_THT:*")
 		(sheetname "/")
-		(sheetfile "ESP32_und_Akku.kicad_sch")
+		(sheetfile "hauptplatine.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -11939,7 +11939,7 @@
 		)
 		(property ki_fp_filters "Connector*:*_1x??_*")
 		(sheetname "/")
-		(sheetfile "ESP32_und_Akku.kicad_sch")
+		(sheetfile "hauptplatine.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -12387,7 +12387,7 @@
 		(property ki_fp_filters "R_*")
 		(path "/3d219647-9051-4018-ac77-63992f4db4f0")
 		(sheetname "/")
-		(sheetfile "ESP32_und_Akku.kicad_sch")
+		(sheetfile "hauptplatine.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -12558,7 +12558,7 @@
 		(property ki_fp_filters "C_*")
 		(path "/bdf35b93-8cbe-4361-abf8-e1422f9ed2ab")
 		(sheetname "/")
-		(sheetfile "ESP32_und_Akku.kicad_sch")
+		(sheetfile "hauptplatine.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -12877,7 +12877,7 @@
 		(property ki_fp_filters "C_*")
 		(path "/bcf3b71c-d745-4ac2-a500-22bef8901b88")
 		(sheetname "/")
-		(sheetfile "ESP32_und_Akku.kicad_sch")
+		(sheetfile "hauptplatine.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -13047,7 +13047,7 @@
 		)
 		(path "/f2379b86-f470-48bf-ae2a-a985635c9e4f")
 		(sheetname "/")
-		(sheetfile "ESP32_und_Akku.kicad_sch")
+		(sheetfile "hauptplatine.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -13769,7 +13769,7 @@
 		)
 		(path "/964ad092-0a12-48ab-8685-055425434ddf")
 		(sheetname "/")
-		(sheetfile "ESP32_und_Akku.kicad_sch")
+		(sheetfile "hauptplatine.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -14718,7 +14718,7 @@
 		(property ki_fp_filters "C_*")
 		(path "/3b5330d4-1b4b-4925-a8c0-76d74f47a5a3")
 		(sheetname "/")
-		(sheetfile "ESP32_und_Akku.kicad_sch")
+		(sheetfile "hauptplatine.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -14888,7 +14888,7 @@
 		)
 		(path "/4fae89aa-8073-4017-9c03-bed6d04f604c")
 		(sheetname "/")
-		(sheetfile "ESP32_und_Akku.kicad_sch")
+		(sheetfile "hauptplatine.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -15271,7 +15271,7 @@
 		(property ki_fp_filters "R_*")
 		(path "/0c8c9a56-87c5-464a-ba7d-2f3b5f7fff3d")
 		(sheetname "/")
-		(sheetfile "ESP32_und_Akku.kicad_sch")
+		(sheetfile "hauptplatine.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -15430,7 +15430,7 @@
 		(property ki_fp_filters "R_*")
 		(path "/70bdeb24-5f8d-4f33-b4c6-98ee955b37c1")
 		(sheetname "/")
-		(sheetfile "ESP32_und_Akku.kicad_sch")
+		(sheetfile "hauptplatine.kicad_sch")
 		(units
 			(unit
 				(name "A")
@@ -15601,7 +15601,7 @@
 		(property ki_fp_filters "R_*")
 		(path "/06e61e17-beea-49c1-8ad8-94b3afff0dea")
 		(sheetname "/")
-		(sheetfile "ESP32_und_Akku.kicad_sch")
+		(sheetfile "hauptplatine.kicad_sch")
 		(units
 			(unit
 				(name "A")
