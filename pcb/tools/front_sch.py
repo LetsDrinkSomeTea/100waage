@@ -3,8 +3,8 @@
 
 Front-Platine steht senkrecht auf der Hauptplatine und trägt:
 - J1: 1x6 Winkel-Stiftleiste, steckt in J1 (1x6 Buchse) der Hauptplatine
-- J2: 1x4 Buchse für das fertige 0,91"-OLED-Modul (SSD1306 128x32, I2C)
-- U1/U2: TTP223 mit Touch-Flächen E1 (links) / E2 (rechts), Ausgang aktiv high (wie der alte Taster)
+- J2: fertiges 0,91"-OLED-Modul (SSD1306/SSD1315 128x32, I2C), direkt eingelötet
+- J3/J4: fertige TTP223-Touchmodule links/rechts, Ausgang aktiv high (wie der alte Taster)
 """
 import json
 import os
@@ -28,9 +28,7 @@ def main():
     path = '/' + root
     PIN = ensure_lib_symbol(s, lib_symbol('Connector:Conn_01x06_Pin'))
     SOCK4 = ensure_lib_symbol(s, lib_symbol('Connector:Conn_01x04_Socket'))
-    TTP = ensure_lib_symbol(s, lib_symbol('waage:TTP223'))
-    C = ensure_lib_symbol(s, lib_symbol('Device:C'))
-    PAD = ensure_lib_symbol(s, lib_symbol('Connector_Generic:Conn_01x01'))
+    MOD3 = ensure_lib_symbol(s, lib_symbol('Connector:Conn_01x03_Socket'))
     MH = ensure_lib_symbol(s, lib_symbol('Mechanical:MountingHole'))
     V33 = ensure_lib_symbol(s, lib_symbol('power:+3V3'))
     GND = ensure_lib_symbol(s, lib_symbol('power:GND'))
@@ -43,7 +41,7 @@ def main():
         ref = ('#FLG%02d' if kind == 'FLG' else '#PWR%02d') % pw[0]
         # Lage des Wert-Texts je nach Richtung des Symbols
         d = {('+3V3', 0): (0, -3.81), ('GND', 0): (0, 3.81), ('GND', 270): (-6.35, 0), ('GND', 90): (3.81, 0),
-             ('+3V3', 90): (-6.35, 0), ('FLG', 0): (0, -3.81), ('FLG', 180): (0, 3.81)}[(kind, rot)]
+             ('+3V3', 90): (-6.35, 0), ('+3V3', 270): (3.81, 0), ('FLG', 0): (0, -3.81), ('FLG', 180): (0, 3.81)}[(kind, rot)]
         s.append(symbol(lib, ref, val, at, rot, project=PROJECT, path=path,
                         ref_off=(d[0], d[1] - 2.54), val_off=d, field_rot=rot if rot in (90, 270) else 0))
 
@@ -72,11 +70,11 @@ def main():
     pwr('FLG', f)
 
     # J2 OLED-Modul (Pinfolge der verbreiteten 0,91"-Module: GND VCC SCL SDA)
-    s.append(text('OLED 0,91" 128x32 (SSD1306), Modul mit 4-Pin-Stiftleiste.\n'
-                  'Vor dem Bestellen die Pinfolge des eigenen Moduls pruefen (GND VCC SCL SDA)!', (25.4, 83.82)))
+    s.append(text('OLED 0,91" 128x32 (SSD1306/SSD1315), fertiges Modul, Pinfolge GND VCC SCK SDA.\n'
+                  'Modul liegt flach auf der Vorderseite, Stiftleiste direkt eingeloetet.', (25.4, 83.82)))
     j2 = (45.72, 101.6)
-    s.append(symbol(SOCK4, 'J2', 'OLED 0.91in', j2, footprint='waage:PinSocket_1x04_P2.54mm_Vertical',
-                    lcsc='C2718488', project=PROJECT, path=path, ref_off=(2.54, -5.08), val_off=(2.54, 7.62)))
+    s.append(symbol(SOCK4, 'J2', 'OLED 0.91in', j2, footprint='waage:Modul_OLED_0.91in_128x32',
+                    project=PROJECT, path=path, in_bom=False, ref_off=(2.54, -5.08), val_off=(2.54, 7.62)))
     q = {i: pin_end(SOCK4, j2, i) for i in range(1, 5)}
     g = (q[1][0] - 5.08, q[1][1])
     s.append(wire(q[1], g))
@@ -87,52 +85,24 @@ def main():
     s.append(glabel('SCL', q[3], 180))
     s.append(glabel('SDA', q[4], 180))
 
-    # Touch-Kanäle
-    s.append(text('Touch: TTP223, AHLB=GND -> Ausgang aktiv high, TOG=GND -> Taster-Modus.\n'
-                  'Cs (C3/C4) stellt die Empfindlichkeit ein: unbestueckt = am empfindlichsten,\n'
-                  'bis ~50 pF fuer dickere Abdeckungen. Touch-Flaeche E1/E2 auf der Vorderseite.', (114.3, 22.86)))
-    for k, (u, e, cs, cd, side) in enumerate((('U1', 'E1', 'C3', 'C1', 'TOUCH_L'), ('U2', 'E2', 'C4', 'C2', 'TOUCH_R'))):
-        x0 = 165.1
-        y0 = 58.42 + k * 45.72
-        at = (x0, y0)
-        s.append(symbol(TTP, u, 'TTP223', at, footprint='waage:SOT-23-6', lcsc='C42422127', project=PROJECT,
-                        path=path, ref_off=(2.54, -11.43), val_off=(2.54, 11.43)))
-        pwr('+3V3', pin_end(TTP, at, 5))
-        pwr('GND', pin_end(TTP, at, 2))
-        s.append(glabel(side, pin_end(TTP, at, 1), 0))
-        # AHLB, TOG auf GND
-        p4, p6 = pin_end(TTP, at, 4), pin_end(TTP, at, 6)
-        t4, t6 = (p4[0] - 2.54, p4[1]), (p6[0] - 2.54, p6[1])
-        s.append(wire(p4, t4))
-        s.append(wire(p6, t6))
-        s.append(wire(t4, t6))
-        s.append(junction(t6))
-        t = (t6[0], t6[1] + 5.08)
-        s.append(wire(t6, t))
-        pwr('GND', t)
-        # Touch-Fläche und Cs
-        pi = pin_end(TTP, at, 3)
-        pad_at = (pi[0] - 22.86, pi[1])
-        s.append(symbol(PAD, e, 'Touch ' + ('links' if k == 0 else 'rechts'), pad_at, rot=180, mirror=None,
-                        footprint='waage:TouchPad_D12mm', project=PROJECT, path=path, in_bom=False,
-                        ref_off=(-2.54, -3.81), val_off=(-2.54, 3.81)))
-        pp = pin_end(PAD, pad_at, 1, 180)
-        s.append(wire(pp, pi))
-        cs_at = (pi[0] - 10.16, pi[1] + 7.62)
-        s.append(symbol(C, cs, 'Cs', cs_at, footprint='waage:C_0603_1608Metric', project=PROJECT, path=path,
-                        fields={'DNP-Hinweis': 'optional, 5-50 pF NP0'}))
-        sym = s[-1]
-        find(sym, 'dnp')[1] = Sym('yes')
-        top = pin_end(C, cs_at, 1)
-        s.append(wire(top, (top[0], pi[1])))
-        s.append(junction((top[0], pi[1])))
-        pwr('GND', pin_end(C, cs_at, 2))
-        # Abblockkondensator
-        cd_at = (x0 + 20.32, y0 - 15.24)
-        s.append(symbol(C, cd, '100nF', cd_at, footprint='waage:C_0603_1608Metric', lcsc='C1591',
-                        project=PROJECT, path=path))
-        pwr('+3V3', pin_end(C, cd_at, 1))
-        pwr('GND', pin_end(C, cd_at, 2))
+    # Touch: fertige TTP223-Module (11 x 14 mm, GND I/O VCC), Werkseinstellung A/B offen:
+    # Ausgang aktiv high, Taster-Modus. Modul sitzt auf der Rückseite, Sensorfläche zeigt durch die Platine nach vorn.
+    s.append(text('Touch: fertige TTP223-Module (11 x 14 mm, Pins GND I/O VCC), auf der Rueckseite eingeloetet.\n'
+                  'Sensorflaeche des Moduls zeigt durch die Front-Platine nach vorn (dort kein Kupfer).\n'
+                  'Loetbruecken A/B offen lassen: Ausgang aktiv high, Taster-Modus (wie der alte Taster).', (114.3, 22.86)))
+    for k, (ref, side) in enumerate((('J3', 'TOUCH_L'), ('J4', 'TOUCH_R'))):
+        at = (165.1, 58.42 + k * 30.48)
+        s.append(symbol(MOD3, ref, 'TTP223-Modul ' + ('links' if k == 0 else 'rechts'), at,
+                        footprint='waage:Modul_TTP223_11x14mm', project=PROJECT, path=path, in_bom=False,
+                        ref_off=(2.54, -5.08), val_off=(2.54, 5.08)))
+        q = {i: pin_end(MOD3, at, i) for i in range(1, 4)}
+        g = (q[1][0] - 5.08, q[1][1])
+        s.append(wire(q[1], g))
+        pwr('GND', g, 270)
+        s.append(glabel(side, q[2], 180))
+        v = (q[3][0] - 5.08, q[3][1])
+        s.append(wire(q[3], v))
+        pwr('+3V3', v, 90)
 
     # Befestigung
     for i, x in enumerate((40.64, 55.88)):

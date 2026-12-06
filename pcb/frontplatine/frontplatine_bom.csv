@@ -1,5 +1,2 @@
-"Referenz","Wert","Footprint","LCSC","Anzahl","DNP"
-"C1,C2","100nF","waage:C_0603_1608Metric","C1591","2",""
+"Reference","Value","Footprint","LCSC","QUANTITY","DNP"
 "J1","Haupt 1x06","waage:PinHeader_1x06_P2.54mm_Horizontal","C56816","1",""
-"J2","OLED 0.91in","waage:PinSocket_1x04_P2.54mm_Vertical","C2718488","1",""
-"U1,U2","TTP223","waage:SOT-23-6","C42422127","2",""

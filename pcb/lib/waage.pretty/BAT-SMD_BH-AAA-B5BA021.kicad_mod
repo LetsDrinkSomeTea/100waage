@@ -189,8 +189,8 @@
 		(uuid "6820d3e1-4250-4437-a672-a2668afce496")
 	)
 	(fp_line
-		(start -27.2 -6.25)
-		(end 27.2 -6.25)
+		(start -31.35 -6.5)
+		(end 31.35 -6.5)
 		(stroke
 			(width 0.05)
 			(type solid)
@@ -199,8 +199,8 @@
 		(uuid "6311eb42-635d-42aa-8367-71281b31af88")
 	)
 	(fp_line
-		(start -27.2 6.25)
-		(end -27.2 -6.25)
+		(start -31.35 6.5)
+		(end -31.35 -6.5)
 		(stroke
 			(width 0.05)
 			(type solid)
@@ -209,8 +209,8 @@
 		(uuid "1505323c-a523-46bb-8be0-9092db149792")
 	)
 	(fp_line
-		(start 27.2 -6.25)
-		(end 27.2 6.25)
+		(start 31.35 -6.5)
+		(end 31.35 6.5)
 		(stroke
 			(width 0.05)
 			(type solid)
@@ -219,8 +219,8 @@
 		(uuid "bfa5cf58-ca84-458a-bef4-7b8ba106931e")
 	)
 	(fp_line
-		(start 27.2 6.25)
-		(end -27.2 6.25)
+		(start 31.35 6.5)
+		(end -31.35 6.5)
 		(stroke
 			(width 0.05)
 			(type solid)
@@ -239,12 +239,11 @@
 			)
 		)
 	)
-	(pad "" thru_hole circle
+	(pad "" np_thru_hole circle
 		(at -24.8 -5.37)
 		(size 1.6 1.6)
 		(drill 1.6)
 		(layers "*.Cu" "*.Mask")
-		(remove_unused_layers no)
 		(uuid "7a9040ed-f454-4baa-b894-3f19b3203fab")
 	)
 	(pad "1" smd rect

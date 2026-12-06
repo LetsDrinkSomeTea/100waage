@@ -820,7 +820,7 @@
       {
         "filename": "frontplatine.kicad_sch",
         "name": "frontplatine",
-        "uuid": "76dedfbf-5219-450e-8b69-6602e31cdeba"
+        "uuid": "5e987fee-f2f5-451f-8897-67e29cea4ece"
       }
     ],
     "used_designators": "",
@@ -828,7 +828,7 @@
   },
   "sheets": [
     [
-      "76dedfbf-5219-450e-8b69-6602e31cdeba",
+      "5e987fee-f2f5-451f-8897-67e29cea4ece",
       "Root"
     ]
   ],
