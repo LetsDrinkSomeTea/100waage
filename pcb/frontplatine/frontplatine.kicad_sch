@@ -2,7 +2,7 @@
 	(version 20260306)
 	(generator "eeschema")
 	(generator_version "10.0")
-	(uuid "5e987fee-f2f5-451f-8897-67e29cea4ece")
+	(uuid "e883fc66-fdca-4bfc-b72a-d74bbd0e6b32")
 	(paper "A4")
 	(lib_symbols
 		(symbol "Connector:Conn_01x03_Socket"
@@ -1311,18 +1311,7 @@
 			(embedded_fonts no)
 		)
 	)
-	(text "Touch: fertige TTP223-Module (11 x 14 mm, Pins GND I/O VCC), auf der Rueckseite eingeloetet.\nSensorflaeche des Moduls zeigt durch die Front-Platine nach vorn (dort kein Kupfer).\nLoetbruecken A/B offen lassen: Ausgang aktiv high, Taster-Modus (wie der alte Taster)."
-		(exclude_from_sim no)
-		(at 114.3 22.86 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "0a17dcba-ca99-4ab7-b1f8-4b7386e175ce")
-	)
-	(text "Front-Platine 100waage: steht senkrecht auf der Hauptplatine (J1 steckt in deren J1).\nBelegung J1 = Hauptplatine J1: 1 +3V3, 2 SDA, 3 SCL, 4 TOUCH_L, 5 TOUCH_R, 6 GND.\nI2C-Pull-ups sitzen auf der Hauptplatine (R21/R22)."
+	(text "Front-Platine 100waage: steht senkrecht vor der Hauptplatine (J1 steckt in deren liegende Buchse J1).\nBelegung J1 = Hauptplatine J1: 1 +3V3, 2 SDA, 3 SCL, 4 TOUCH_L, 5 TOUCH_R, 6 GND.\nI2C-Pull-ups sitzen auf der Hauptplatine (R21/R22)."
 		(exclude_from_sim no)
 		(at 25.4 22.86 0)
 		(effects
@@ -1331,7 +1320,18 @@
 			)
 			(justify left)
 		)
-		(uuid "3a9f26d1-e7ae-4d51-8699-6b4d7ac8628e")
+		(uuid "22c21954-aa9a-410b-bc90-90c17a52a110")
+	)
+	(text "Touch: fertige TTP223-Module (11 x 14 mm, Pins GND I/O VCC), hinten OHNE Abstandshalter flach aufgeloetet.\nSensorflaeche des Moduls zeigt durch die Front-Platine nach vorn (dort kein Kupfer).\nLoetbruecken A/B offen lassen: Ausgang aktiv high, Taster-Modus (wie der alte Taster)."
+		(exclude_from_sim no)
+		(at 114.3 22.86 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "31bbd29c-6eb2-424f-9752-0ca23934342b")
 	)
 	(text "OLED 0,91\" 128x32 (SSD1306/SSD1315), fertiges Modul, Pinfolge GND VCC SCK SDA.\nModul liegt flach auf der Vorderseite, Stiftleiste direkt eingeloetet."
 		(exclude_from_sim no)
@@ -1342,97 +1342,7 @@
 			)
 			(justify left)
 		)
-		(uuid "87c72331-67a7-4244-b362-551b282dd6bd")
-	)
-	(wire
-		(pts
-			(xy 160.02 55.88) (xy 154.94 55.88)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "04300623-5dbc-46d8-bcfe-4e30e245a665")
-	)
-	(wire
-		(pts
-			(xy 40.64 101.6) (xy 35.56 101.6)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "11f98297-554c-441f-9095-3233317105f9")
-	)
-	(wire
-		(pts
-			(xy 160.02 86.36) (xy 154.94 86.36)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "1ae984cc-c6ab-4983-bdfb-67e0fd50259b")
-	)
-	(wire
-		(pts
-			(xy 50.8 66.04) (xy 60.96 66.04)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "35317a56-abf4-4028-8da7-f04d436c93c5")
-	)
-	(wire
-		(pts
-			(xy 50.8 53.34) (xy 60.96 53.34)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "3eb5a13f-e7c2-4db1-bd66-c960755e339f")
-	)
-	(wire
-		(pts
-			(xy 160.02 60.96) (xy 154.94 60.96)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "43b33e86-6b1b-404e-9ad4-c80531654e74")
-	)
-	(wire
-		(pts
-			(xy 40.64 99.06) (xy 35.56 99.06)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "4901e716-e3ac-43a5-a58f-53961fd5a493")
-	)
-	(wire
-		(pts
-			(xy 45.72 66.04) (xy 50.8 66.04)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "500a9448-e9b1-4d93-b615-a105244c7d6d")
-	)
-	(wire
-		(pts
-			(xy 160.02 91.44) (xy 154.94 91.44)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "852a36b1-595d-4b33-a200-af2621442560")
+		(uuid "70672aa9-95b5-45e4-8196-0d6eec8abc20")
 	)
 	(wire
 		(pts
@@ -1442,79 +1352,97 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "fc7a3b54-b58d-4a67-8ba7-c4a278da97e1")
+		(uuid "0a57b22e-068e-4412-9a88-0ed66d1d8a10")
 	)
-	(global_label "TOUCH_L"
-		(shape bidirectional)
-		(at 160.02 58.42 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
+	(wire
+		(pts
+			(xy 50.8 53.34) (xy 60.96 53.34)
 		)
-		(uuid "07ff5660-e6d0-46f4-a787-53a2a6727e96")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 160.02 58.42 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
+		(stroke
+			(width 0)
+			(type default)
 		)
+		(uuid "33292283-92e8-47f8-a6cd-82037e48d2b0")
 	)
-	(global_label "TOUCH_R"
-		(shape bidirectional)
-		(at 45.72 63.5 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
+	(wire
+		(pts
+			(xy 160.02 60.96) (xy 154.94 60.96)
 		)
-		(uuid "27ce05c8-ff6d-49e9-b70a-1fa6671473a8")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 45.72 63.5 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
+		(stroke
+			(width 0)
+			(type default)
 		)
+		(uuid "3a6c4ef0-e3f3-42e7-8819-971acf34ebb5")
 	)
-	(global_label "SCL"
-		(shape bidirectional)
-		(at 40.64 104.14 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
+	(wire
+		(pts
+			(xy 50.8 66.04) (xy 60.96 66.04)
 		)
-		(uuid "57e69ec5-deb0-4e17-b290-4f6a907def85")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 40.64 104.14 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
+		(stroke
+			(width 0)
+			(type default)
 		)
+		(uuid "45c7b47c-fc3e-4954-a111-3364e0897ccf")
+	)
+	(wire
+		(pts
+			(xy 40.64 101.6) (xy 35.56 101.6)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "58172ea0-7b3e-4099-8adc-40825e463bc8")
+	)
+	(wire
+		(pts
+			(xy 160.02 91.44) (xy 154.94 91.44)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5c24b0a1-a7bc-4445-a76a-49d437f368f5")
+	)
+	(wire
+		(pts
+			(xy 160.02 86.36) (xy 154.94 86.36)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "61c47d22-5f8b-4455-9b15-892a9ca3b9e6")
+	)
+	(wire
+		(pts
+			(xy 40.64 99.06) (xy 35.56 99.06)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6a1693fc-30e8-4599-bb86-ca36b0d173c2")
+	)
+	(wire
+		(pts
+			(xy 45.72 66.04) (xy 50.8 66.04)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "782a82b6-a720-4f12-a62f-be4758761815")
+	)
+	(wire
+		(pts
+			(xy 160.02 55.88) (xy 154.94 55.88)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "97ad4269-769f-46ca-aa1c-0eb2d4ab02cf")
 	)
 	(global_label "SDA"
 		(shape bidirectional)
@@ -1526,7 +1454,7 @@
 			)
 			(justify left)
 		)
-		(uuid "5c910fe1-8e08-40a4-8c42-2fba63e82389")
+		(uuid "1e5e3cb2-2bdc-4284-9997-2de7d38e65df")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 45.72 55.88 0)
 			(hide yes)
@@ -1550,7 +1478,7 @@
 			)
 			(justify right)
 		)
-		(uuid "afc0ed92-6c99-49c9-86cf-0530f8939082")
+		(uuid "89438f6c-0f04-4698-9d72-3d325b823bc6")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 160.02 88.9 0)
 			(hide yes)
@@ -1564,33 +1492,9 @@
 			)
 		)
 	)
-	(global_label "SCL"
+	(global_label "TOUCH_L"
 		(shape bidirectional)
-		(at 45.72 58.42 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "e70a4bd9-a2e7-4c79-ac8c-4858dfdd5a1c")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 45.72 58.42 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(global_label "SDA"
-		(shape bidirectional)
-		(at 40.64 106.68 180)
+		(at 160.02 58.42 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -1598,9 +1502,9 @@
 			)
 			(justify right)
 		)
-		(uuid "ed848c39-c1bd-4dfd-a2df-880e70480c1d")
+		(uuid "981c8dd0-c673-4e8d-be42-95913b46132a")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 40.64 106.68 0)
+			(at 160.02 58.42 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1622,7 +1526,7 @@
 			)
 			(justify left)
 		)
-		(uuid "faf5be00-8bc4-416f-86a9-0b4bef77ba52")
+		(uuid "9f4d4149-fc08-4e70-96ef-e8945c4ceadc")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 45.72 60.96 0)
 			(hide yes)
@@ -1636,30 +1540,20 @@
 			)
 		)
 	)
-	(symbol
-		(lib_id "power:+3V3")
-		(at 154.94 60.96 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "1e3f2921-b547-48ae-994c-7416bddf746c")
-		(property "Reference" "#PWR08"
-			(at 148.59 58.42 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
+	(global_label "SCL"
+		(shape bidirectional)
+		(at 45.72 58.42 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
 			)
+			(justify left)
 		)
-		(property "Value" "+3V3"
-			(at 148.59 60.96 90)
+		(uuid "a57187c1-56eb-4d87-ae32-980847baae7b")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 45.72 58.42 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1667,66 +1561,22 @@
 					(size 1.27 1.27)
 				)
 				(justify left)
-			)
-		)
-		(property "Footprint" ""
-			(at 154.94 60.96 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 154.94 60.96 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"+3V3\""
-			(at 154.94 60.96 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "41630d8d-df33-49bd-ad8c-58b5daee4865")
-		)
-		(instances
-			(project "frontplatine"
-				(path "/5e987fee-f2f5-451f-8897-67e29cea4ece"
-					(reference "#PWR08")
-					(unit 1)
-				)
 			)
 		)
 	)
-	(symbol
-		(lib_id "power:+3V3")
-		(at 50.8 53.34 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "42e268f0-9690-4160-88ed-4b00b196f1c7")
-		(property "Reference" "#PWR01"
-			(at 50.8 46.99 0)
+	(global_label "SCL"
+		(shape bidirectional)
+		(at 40.64 104.14 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "c09faf23-660e-4d60-89f2-a58e5a221338")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 40.64 104.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1734,99 +1584,23 @@
 				(font
 					(size 1.27 1.27)
 				)
-			)
-		)
-		(property "Value" "+3V3"
-			(at 50.8 49.53 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" ""
-			(at 50.8 53.34 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 50.8 53.34 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"+3V3\""
-			(at 50.8 53.34 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "1eb2d710-80dd-466e-9b12-75c9edb48e45")
-		)
-		(instances
-			(project "frontplatine"
-				(path "/5e987fee-f2f5-451f-8897-67e29cea4ece"
-					(reference "#PWR01")
-					(unit 1)
-				)
+				(justify right)
 			)
 		)
 	)
-	(symbol
-		(lib_id "Connector:Conn_01x06_Pin")
-		(at 40.64 58.42 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "549fe077-b50b-4c4a-811c-ea5cf2a88bf4")
-		(property "Reference" "J1"
-			(at 39.37 50.8 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
+	(global_label "SDA"
+		(shape bidirectional)
+		(at 40.64 106.68 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
 			)
+			(justify right)
 		)
-		(property "Value" "Haupt 1x06"
-			(at 39.37 68.58 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "waage:PinHeader_1x06_P2.54mm_Horizontal"
-			(at 40.64 58.42 0)
+		(uuid "c6083e05-70d6-4105-a3c2-2cb778956e56")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 40.64 106.68 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1834,92 +1608,24 @@
 				(font
 					(size 1.27 1.27)
 				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 40.64 58.42 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Generic connector, single row, 01x06, script generated"
-			(at 40.64 58.42 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C56816"
-			(at 40.64 58.42 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "4d1f2015-78e1-4b28-ac31-ba37dd6c08ae")
-		)
-		(pin "2"
-			(uuid "d5682553-a2cf-4d3b-9b4a-1e13908de556")
-		)
-		(pin "3"
-			(uuid "2853ddab-760b-4d1f-a404-960d0ca306f9")
-		)
-		(pin "4"
-			(uuid "1637aef8-8d85-497b-beaf-933fd81e1b8d")
-		)
-		(pin "5"
-			(uuid "a18ada4a-e241-4452-886e-df7c90963e7c")
-		)
-		(pin "6"
-			(uuid "f9ee6ab8-fce6-4527-a9c1-2e3787868c01")
-		)
-		(instances
-			(project "frontplatine"
-				(path "/5e987fee-f2f5-451f-8897-67e29cea4ece"
-					(reference "J1")
-					(unit 1)
-				)
+				(justify right)
 			)
 		)
 	)
-	(symbol
-		(lib_id "power:GND")
-		(at 154.94 86.36 270)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "5760a46c-9625-454b-87af-a914ff2965d4")
-		(property "Reference" "#PWR09"
-			(at 148.59 83.82 270)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
+	(global_label "TOUCH_R"
+		(shape bidirectional)
+		(at 45.72 63.5 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
 			)
+			(justify left)
 		)
-		(property "Value" "GND"
-			(at 148.59 86.36 270)
+		(uuid "e9f5daf3-d100-4b30-a821-7358a9be684e")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 45.72 63.5 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1927,290 +1633,6 @@
 					(size 1.27 1.27)
 				)
 				(justify left)
-			)
-		)
-		(property "Footprint" ""
-			(at 154.94 86.36 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 154.94 86.36 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 154.94 86.36 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "65b995ce-affa-40fb-859c-82b43e20c67f")
-		)
-		(instances
-			(project "frontplatine"
-				(path "/5e987fee-f2f5-451f-8897-67e29cea4ece"
-					(reference "#PWR09")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 35.56 99.06 270)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "5ae54142-a8a9-49a4-b68c-008b1c80ed6c")
-		(property "Reference" "#PWR05"
-			(at 29.21 96.52 270)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 29.21 99.06 270)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" ""
-			(at 35.56 99.06 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 35.56 99.06 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 35.56 99.06 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "c8a037c2-204f-4d3f-9b94-0d31ec40c6b3")
-		)
-		(instances
-			(project "frontplatine"
-				(path "/5e987fee-f2f5-451f-8897-67e29cea4ece"
-					(reference "#PWR05")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Connector:Conn_01x03_Socket")
-		(at 165.1 88.9 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(in_pos_files no)
-		(dnp no)
-		(uuid "5cb1bfbd-5920-4481-9d10-f38600a7df31")
-		(property "Reference" "J4"
-			(at 167.64 83.82 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "TTP223-Modul rechts"
-			(at 167.64 93.98 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "waage:Modul_TTP223_11x14mm"
-			(at 165.1 88.9 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 165.1 88.9 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Generic connector, single row, 01x03, script generated"
-			(at 165.1 88.9 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "05d49d04-d248-4956-beef-8769d37fdd8e")
-		)
-		(pin "2"
-			(uuid "b5a7344d-dc08-47a8-9c19-a044e8d84979")
-		)
-		(pin "3"
-			(uuid "6737bfcb-d89b-4d4e-b317-9a35baaee04a")
-		)
-		(instances
-			(project "frontplatine"
-				(path "/5e987fee-f2f5-451f-8897-67e29cea4ece"
-					(reference "J4")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 154.94 55.88 270)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "60a4591a-ec4c-4544-b9db-3fcbc17cdcad")
-		(property "Reference" "#PWR07"
-			(at 148.59 53.34 270)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 148.59 55.88 270)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" ""
-			(at 154.94 55.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 154.94 55.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 154.94 55.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "5962708b-b212-4be1-8004-f0a6c5c6acd0")
-		)
-		(instances
-			(project "frontplatine"
-				(path "/5e987fee-f2f5-451f-8897-67e29cea4ece"
-					(reference "#PWR07")
-					(unit 1)
-				)
 			)
 		)
 	)
@@ -2224,7 +1646,7 @@
 		(on_board yes)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "63da8d4d-6209-4979-be01-4897ec5fba7e")
+		(uuid "0d166681-714e-46f4-bbdc-2ac938c4d630")
 		(property "Reference" "J3"
 			(at 167.64 53.34 0)
 			(show_name no)
@@ -2281,17 +1703,17 @@
 			)
 		)
 		(pin "1"
-			(uuid "7d2f4d2f-cc66-4dbb-8d84-76005b707629")
+			(uuid "4dad4bb5-87c5-4b91-b0a1-b64f59d91ee4")
 		)
 		(pin "2"
-			(uuid "a88f6799-6ffd-4cee-bf78-cf113001e1c1")
+			(uuid "dfda38dc-122c-4ad6-aab7-b40e6f95e591")
 		)
 		(pin "3"
-			(uuid "aa6a22f7-878a-4a72-a59c-ded4bd6c2cbe")
+			(uuid "3d95adc0-ac41-4291-9f33-348729c04d11")
 		)
 		(instances
 			(project "frontplatine"
-				(path "/5e987fee-f2f5-451f-8897-67e29cea4ece"
+				(path "/e883fc66-fdca-4bfc-b72a-d74bbd0e6b32"
 					(reference "J3")
 					(unit 1)
 				)
@@ -2308,7 +1730,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "7a7063a6-f2b3-4ead-8047-6cfa74fe1f60")
+		(uuid "146b4559-b540-41f0-9670-200cfe19771a")
 		(property "Reference" "#FLG03"
 			(at 60.96 67.31 0)
 			(hide yes)
@@ -2365,12 +1787,564 @@
 			)
 		)
 		(pin "1"
-			(uuid "78f2617a-7b61-4079-a015-6db352e09330")
+			(uuid "5992fafb-5b29-48e6-81a1-51b7ab213315")
 		)
 		(instances
 			(project "frontplatine"
-				(path "/5e987fee-f2f5-451f-8897-67e29cea4ece"
+				(path "/e883fc66-fdca-4bfc-b72a-d74bbd0e6b32"
 					(reference "#FLG03")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:PWR_FLAG")
+		(at 60.96 53.34 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "33b7ac1b-4923-4a63-931a-5ae6e97df6ab")
+		(property "Reference" "#FLG04"
+			(at 60.96 46.99 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "PWR_FLAG"
+			(at 60.96 49.53 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 60.96 53.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 60.96 53.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Special symbol for telling ERC where power comes from"
+			(at 60.96 53.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "4e80eabe-de5e-4f6d-8d5b-91817a01b50e")
+		)
+		(instances
+			(project "frontplatine"
+				(path "/e883fc66-fdca-4bfc-b72a-d74bbd0e6b32"
+					(reference "#FLG04")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+3V3")
+		(at 154.94 60.96 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "359e4252-1025-4d28-a9b4-bb8546b7e9fa")
+		(property "Reference" "#PWR08"
+			(at 148.59 58.42 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+3V3"
+			(at 148.59 60.96 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 154.94 60.96 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 154.94 60.96 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+3V3\""
+			(at 154.94 60.96 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "06f40fd2-21e0-4edd-b4c5-cd337f0f05a9")
+		)
+		(instances
+			(project "frontplatine"
+				(path "/e883fc66-fdca-4bfc-b72a-d74bbd0e6b32"
+					(reference "#PWR08")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+3V3")
+		(at 50.8 53.34 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "3ec1aa7d-8497-47f2-a090-a6b5135c8036")
+		(property "Reference" "#PWR01"
+			(at 50.8 46.99 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+3V3"
+			(at 50.8 49.53 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 50.8 53.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 50.8 53.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+3V3\""
+			(at 50.8 53.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "4b43bedd-225b-4c88-86cd-5ac385017a4c")
+		)
+		(instances
+			(project "frontplatine"
+				(path "/e883fc66-fdca-4bfc-b72a-d74bbd0e6b32"
+					(reference "#PWR01")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 154.94 86.36 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "4280901e-44b0-4d59-9df7-dab37a485e23")
+		(property "Reference" "#PWR09"
+			(at 148.59 83.82 270)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 148.59 86.36 270)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 154.94 86.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 154.94 86.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 154.94 86.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "861971a7-71e7-4cfe-afdd-6071a2684157")
+		)
+		(instances
+			(project "frontplatine"
+				(path "/e883fc66-fdca-4bfc-b72a-d74bbd0e6b32"
+					(reference "#PWR09")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 154.94 55.88 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "482b6a27-0e55-46b3-b844-bec14caca5a1")
+		(property "Reference" "#PWR07"
+			(at 148.59 53.34 270)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 148.59 55.88 270)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 154.94 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 154.94 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 154.94 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "52b13317-828a-464b-abc6-508ac2983789")
+		)
+		(instances
+			(project "frontplatine"
+				(path "/e883fc66-fdca-4bfc-b72a-d74bbd0e6b32"
+					(reference "#PWR07")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector:Conn_01x03_Socket")
+		(at 165.1 88.9 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "57358c8f-4f1e-40be-a0ba-61ee1effb9ad")
+		(property "Reference" "J4"
+			(at 167.64 83.82 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "TTP223-Modul rechts"
+			(at 167.64 93.98 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "waage:Modul_TTP223_11x14mm"
+			(at 165.1 88.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 165.1 88.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Generic connector, single row, 01x03, script generated"
+			(at 165.1 88.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "37b81b73-1ccf-40d8-9dd4-a698b0dfa015")
+		)
+		(pin "2"
+			(uuid "dbc458d7-af6a-445a-b221-4b8c10495cfd")
+		)
+		(pin "3"
+			(uuid "b1ef683b-5fc4-40f8-b19a-eb5cc23e9168")
+		)
+		(instances
+			(project "frontplatine"
+				(path "/e883fc66-fdca-4bfc-b72a-d74bbd0e6b32"
+					(reference "J4")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+3V3")
+		(at 154.94 91.44 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "70af0fd1-5d2a-4025-90fd-07a3eaff6083")
+		(property "Reference" "#PWR10"
+			(at 148.59 88.9 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+3V3"
+			(at 148.59 91.44 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 154.94 91.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 154.94 91.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+3V3\""
+			(at 154.94 91.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "82e591fc-ad8b-4451-89e6-c27eb9c4e8cd")
+		)
+		(instances
+			(project "frontplatine"
+				(path "/e883fc66-fdca-4bfc-b72a-d74bbd0e6b32"
+					(reference "#PWR10")
 					(unit 1)
 				)
 			)
@@ -2386,7 +2360,7 @@
 		(on_board yes)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "a322bbf1-5ad3-4713-b6ee-d09530e66bd3")
+		(uuid "78157a96-6063-4fbd-bb22-ea7b65baac9d")
 		(property "Reference" "H2"
 			(at 58.42 138.43 0)
 			(show_name no)
@@ -2444,242 +2418,8 @@
 		)
 		(instances
 			(project "frontplatine"
-				(path "/5e987fee-f2f5-451f-8897-67e29cea4ece"
+				(path "/e883fc66-fdca-4bfc-b72a-d74bbd0e6b32"
 					(reference "H2")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:+3V3")
-		(at 35.56 101.6 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "ab119dd7-5ef9-4009-a2b6-aa35681f7710")
-		(property "Reference" "#PWR06"
-			(at 29.21 99.06 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "+3V3"
-			(at 29.21 101.6 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" ""
-			(at 35.56 101.6 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 35.56 101.6 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"+3V3\""
-			(at 35.56 101.6 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "b395d331-5501-4d8f-b052-19cb26d7b674")
-		)
-		(instances
-			(project "frontplatine"
-				(path "/5e987fee-f2f5-451f-8897-67e29cea4ece"
-					(reference "#PWR06")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:+3V3")
-		(at 154.94 91.44 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "bb31ee80-a137-405c-9210-78202613adcf")
-		(property "Reference" "#PWR10"
-			(at 148.59 88.9 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "+3V3"
-			(at 148.59 91.44 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" ""
-			(at 154.94 91.44 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 154.94 91.44 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"+3V3\""
-			(at 154.94 91.44 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "bb8458a0-64d5-4d10-9934-562bf3072e61")
-		)
-		(instances
-			(project "frontplatine"
-				(path "/5e987fee-f2f5-451f-8897-67e29cea4ece"
-					(reference "#PWR10")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 50.8 66.04 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "cfe2fe08-e637-4b23-b710-e0925baa2edd")
-		(property "Reference" "#PWR02"
-			(at 50.8 67.31 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 50.8 69.85 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" ""
-			(at 50.8 66.04 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 50.8 66.04 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 50.8 66.04 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "2b18c3dc-d4e7-40b6-b373-05c1b1eb3ed9")
-		)
-		(instances
-			(project "frontplatine"
-				(path "/5e987fee-f2f5-451f-8897-67e29cea4ece"
-					(reference "#PWR02")
 					(unit 1)
 				)
 			)
@@ -2695,7 +2435,7 @@
 		(on_board yes)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "d5e22845-f8d4-49db-a104-2e929c4916b0")
+		(uuid "85745b36-8d73-452c-92c7-c62673ec0900")
 		(property "Reference" "J2"
 			(at 48.26 96.52 0)
 			(show_name no)
@@ -2752,20 +2492,20 @@
 			)
 		)
 		(pin "1"
-			(uuid "c5a05fe4-b5e5-40cf-bfb3-51f856a51261")
+			(uuid "dfa5c266-de50-4f7a-b180-b251a2f2d441")
 		)
 		(pin "2"
-			(uuid "c9cd801e-937e-42ad-b16a-c7f67c097c64")
+			(uuid "413ffa49-37af-4ed1-9442-09ac98c74b77")
 		)
 		(pin "3"
-			(uuid "3ea0c535-207e-4177-9828-92468a16ec69")
+			(uuid "8ab2afa9-4ddf-4195-829d-865c9d1f171b")
 		)
 		(pin "4"
-			(uuid "931e92c3-a764-4185-b4fd-6f18355eee8a")
+			(uuid "e4b55038-1135-4dc0-8541-982dfc6c243a")
 		)
 		(instances
 			(project "frontplatine"
-				(path "/5e987fee-f2f5-451f-8897-67e29cea4ece"
+				(path "/e883fc66-fdca-4bfc-b72a-d74bbd0e6b32"
 					(reference "J2")
 					(unit 1)
 				)
@@ -2773,8 +2513,8 @@
 		)
 	)
 	(symbol
-		(lib_id "power:PWR_FLAG")
-		(at 60.96 53.34 0)
+		(lib_id "Connector:Conn_01x06_Pin")
+		(at 40.64 58.42 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2782,20 +2522,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "d83dcaa7-18a2-4a85-b2ed-b8e82a81e6aa")
-		(property "Reference" "#FLG04"
-			(at 60.96 46.99 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "PWR_FLAG"
-			(at 60.96 49.53 0)
+		(uuid "9a20fb28-c872-4f8c-a74b-668932beebf3")
+		(property "Reference" "J1"
+			(at 39.37 50.8 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2805,8 +2534,19 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
-			(at 60.96 53.34 0)
+		(property "Value" "Haupt 1x06"
+			(at 39.37 68.58 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "waage:PinHeader_1x06_P2.54mm_Vertical"
+			(at 40.64 58.42 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2817,7 +2557,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 60.96 53.34 0)
+			(at 40.64 58.42 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2827,8 +2567,19 @@
 				)
 			)
 		)
-		(property "Description" "Special symbol for telling ERC where power comes from"
-			(at 60.96 53.34 0)
+		(property "Description" "Generic connector, single row, 01x06, script generated"
+			(at 40.64 58.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C37208"
+			(at 40.64 58.42 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2839,12 +2590,183 @@
 			)
 		)
 		(pin "1"
-			(uuid "55a038fd-1d4f-411e-930d-997d5e9b483b")
+			(uuid "6c27d2a5-0969-416e-ad9a-db0b455feeea")
+		)
+		(pin "2"
+			(uuid "0b5b8ee0-2424-4c92-ba27-8858acdb9dbd")
+		)
+		(pin "3"
+			(uuid "885e94ee-a3e0-4432-8fe4-91b81469f3e8")
+		)
+		(pin "4"
+			(uuid "59084968-3f5f-46d2-826c-400f5357f6e7")
+		)
+		(pin "5"
+			(uuid "bab626ca-0262-4719-a8ee-f7961d4efea9")
+		)
+		(pin "6"
+			(uuid "c5fdcf93-80be-48b0-a3b6-35ed2846dea2")
 		)
 		(instances
 			(project "frontplatine"
-				(path "/5e987fee-f2f5-451f-8897-67e29cea4ece"
-					(reference "#FLG04")
+				(path "/e883fc66-fdca-4bfc-b72a-d74bbd0e6b32"
+					(reference "J1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 35.56 99.06 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "bf65f8a3-9349-4179-92a7-9e0bbf267abf")
+		(property "Reference" "#PWR05"
+			(at 29.21 96.52 270)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 29.21 99.06 270)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 35.56 99.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 35.56 99.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 35.56 99.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "efe6dd6f-b8d8-4ecf-8c67-2e036b0c8431")
+		)
+		(instances
+			(project "frontplatine"
+				(path "/e883fc66-fdca-4bfc-b72a-d74bbd0e6b32"
+					(reference "#PWR05")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 50.8 66.04 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "c0b119dd-14a4-4543-b63f-7fbaa2c2332f")
+		(property "Reference" "#PWR02"
+			(at 50.8 67.31 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 50.8 69.85 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 50.8 66.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 50.8 66.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 50.8 66.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "4fbde0b6-4a03-4d60-ac3c-8257a2b6b8e5")
+		)
+		(instances
+			(project "frontplatine"
+				(path "/e883fc66-fdca-4bfc-b72a-d74bbd0e6b32"
+					(reference "#PWR02")
 					(unit 1)
 				)
 			)
@@ -2860,7 +2782,7 @@
 		(on_board yes)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "fb141f91-7724-4670-91a3-13546cff51ef")
+		(uuid "c7eab597-4903-447c-925c-ccbb81925cdc")
 		(property "Reference" "H1"
 			(at 43.18 138.43 0)
 			(show_name no)
@@ -2918,8 +2840,86 @@
 		)
 		(instances
 			(project "frontplatine"
-				(path "/5e987fee-f2f5-451f-8897-67e29cea4ece"
+				(path "/e883fc66-fdca-4bfc-b72a-d74bbd0e6b32"
 					(reference "H1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+3V3")
+		(at 35.56 101.6 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "e887c2fe-8539-41da-8eda-7ac3dee6dbd4")
+		(property "Reference" "#PWR06"
+			(at 29.21 99.06 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+3V3"
+			(at 29.21 101.6 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 35.56 101.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 35.56 101.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+3V3\""
+			(at 35.56 101.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "d3ad55fe-766d-40ca-9443-d27ec827d375")
+		)
+		(instances
+			(project "frontplatine"
+				(path "/e883fc66-fdca-4bfc-b72a-d74bbd0e6b32"
+					(reference "#PWR06")
 					(unit 1)
 				)
 			)

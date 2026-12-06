@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Erzeugt den Schaltplan der Front-Platine (pcb/frontplatine). Einmalig; danach in KiCad pflegen.
 
-Front-Platine steht senkrecht auf der Hauptplatine und trägt:
-- J1: 1x6 Winkel-Stiftleiste, steckt in J1 (1x6 Buchse) der Hauptplatine
+Front-Platine steht senkrecht vor der Hauptplatine und trägt:
+- J1: 1x6 gerade Stiftleiste (Abstandshalter hinten), steckt in die liegende 1x6-Buchse J1 der Hauptplatine
 - J2: fertiges 0,91"-OLED-Modul (SSD1306/SSD1315 128x32, I2C), direkt eingelötet
 - J3/J4: fertige TTP223-Touchmodule links/rechts, Ausgang aktiv high (wie der alte Taster)
 """
@@ -45,14 +45,14 @@ def main():
         s.append(symbol(lib, ref, val, at, rot, project=PROJECT, path=path,
                         ref_off=(d[0], d[1] - 2.54), val_off=d, field_rot=rot if rot in (90, 270) else 0))
 
-    s.append(text('Front-Platine 100waage: steht senkrecht auf der Hauptplatine (J1 steckt in deren J1).\n'
+    s.append(text('Front-Platine 100waage: steht senkrecht vor der Hauptplatine (J1 steckt in deren liegende Buchse J1).\n'
                   'Belegung J1 = Hauptplatine J1: 1 +3V3, 2 SDA, 3 SCL, 4 TOUCH_L, 5 TOUCH_R, 6 GND.\n'
                   'I2C-Pull-ups sitzen auf der Hauptplatine (R21/R22).', (25.4, 22.86)))
 
     # J1 Winkelstecker
     j1 = (40.64, 58.42)
-    s.append(symbol(PIN, 'J1', 'Haupt 1x06', j1, footprint='waage:PinHeader_1x06_P2.54mm_Horizontal',
-                    lcsc='C56816', project=PROJECT, path=path, ref_off=(-1.27, -7.62), val_off=(-1.27, 10.16)))
+    s.append(symbol(PIN, 'J1', 'Haupt 1x06', j1, footprint='waage:PinHeader_1x06_P2.54mm_Vertical',
+                    lcsc='C37208', project=PROJECT, path=path, ref_off=(-1.27, -7.62), val_off=(-1.27, 10.16)))
     p = {i: pin_end(PIN, j1, i) for i in range(1, 7)}
     for i, name in ((2, 'SDA'), (3, 'SCL'), (4, 'TOUCH_L'), (5, 'TOUCH_R')):
         s.append(glabel(name, p[i], 0))
@@ -87,7 +87,7 @@ def main():
 
     # Touch: fertige TTP223-Module (11 x 14 mm, GND I/O VCC), Werkseinstellung A/B offen:
     # Ausgang aktiv high, Taster-Modus. Modul sitzt auf der Rückseite, Sensorfläche zeigt durch die Platine nach vorn.
-    s.append(text('Touch: fertige TTP223-Module (11 x 14 mm, Pins GND I/O VCC), auf der Rueckseite eingeloetet.\n'
+    s.append(text('Touch: fertige TTP223-Module (11 x 14 mm, Pins GND I/O VCC), hinten OHNE Abstandshalter flach aufgeloetet.\n'
                   'Sensorflaeche des Moduls zeigt durch die Front-Platine nach vorn (dort kein Kupfer).\n'
                   'Loetbruecken A/B offen lassen: Ausgang aktiv high, Taster-Modus (wie der alte Taster).', (114.3, 22.86)))
     for k, (ref, side) in enumerate((('J3', 'TOUCH_L'), ('J4', 'TOUCH_R'))):

@@ -11,7 +11,7 @@
 "D5","B5819W","waage:D_SOD-123","C8598","1",""
 "D6,D7","WS2812B-V6","waage:LED_WS2812B_PLCC4_5.0x5.0mm_P3.2mm","C52917433","2",""
 "FB1","120R@100MHz","waage:L_0805_2012Metric","C304323","1",""
-"J1","Front 1x06","waage:PinSocket_1x06_P2.54mm_Vertical","C40877","1",""
+"J1","Front 1x06","waage:PinSocket_1x06_P2.54mm_Horizontal","C2897388","1",""
 "J5","TYPE-C-31-M-12","waage:USB_C_Receptacle_HRO_TYPE-C-31-M-12","C165948","1",""
 "JP1","Rate","waage:SolderJumper-2_P1.3mm_Bridged2Bar_Pad1.0x1.5mm","","1",""
 "Q1","FS8205A","waage:SOT-23-6","C2830320","1",""
