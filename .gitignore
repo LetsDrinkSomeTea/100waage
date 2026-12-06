@@ -1,2 +1,13 @@
+# Firmware
 build/
-waage/version_gen.h
+firmware/waage/version_gen.h
+
+# KiCad: lokale Einstellungen, Caches, Backups, Sperrdateien
+*.kicad_prl
+fp-info-cache
+*-backups/
+_autosave-*
+\#auto_saved_files\#
+*.lck
+*.bak
+.kicad_mcp_checkpoints/

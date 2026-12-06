@@ -20,10 +20,10 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Host-Tests
-        run: ./test/run.sh
+        run: ./firmware/test/run.sh
 
       - name: Host-Tests (ASan/UBSan)
-        run: SANITIZE=1 ./test/run.sh
+        run: SANITIZE=1 ./firmware/test/run.sh
 
   build:
     needs: test
@@ -48,19 +48,19 @@ jobs:
           path: |
             ~/.arduino15
             ~/Arduino
-          key: arduino-${{ hashFiles('waage/sketch.yaml') }}
+          key: arduino-${{ hashFiles('firmware/waage/sketch.yaml') }}
 
       - name: Firmware-Version
         id: version
-        run: ./tools/gen_version.sh | tee -a "$GITHUB_OUTPUT"
+        run: ./firmware/tools/gen_version.sh | tee -a "$GITHUB_OUTPUT"
 
-      # Feste Versionen kommen aus dem Profil in waage/sketch.yaml.
+      # Feste Versionen kommen aus dem Profil in firmware/waage/sketch.yaml.
       # Erneuter Versuch nur bei Download-Problemen, nicht bei Compile-Fehlern.
       - name: Compile
         shell: bash
         run: |
           for i in 1 2 3; do
-            if arduino-cli compile --profile c3 --warnings default --output-dir build_output waage/ > compile.log 2>&1; then
+            if arduino-cli compile --profile c3 --warnings default --output-dir build_output firmware/waage/ > compile.log 2>&1; then
               cat compile.log
               exit 0
             fi
