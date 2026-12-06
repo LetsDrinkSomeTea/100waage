@@ -42,12 +42,11 @@ Wird üblicherweise in Kombination mit DW01A Als Schutzschaltung verwendet
 
 ## Kondensatoren (MLCC)
 
-- [CL10B104KB8NNNC](https://jlcpcb.com/partdetail/1943-CL10B104KB8NNNC/C1591) (Extended Part): 100nF 50V X7R ±10%; 0603 Package
+- [CC0603KRX7R9BB104](https://jlcpcb.com/partdetail/YAGEO-CC0603KRX7R9BB104/C14663) (Basic Part): 100nF 50V X7R ±10%; 0603 Package
 - [CL10A105KB8NNNC](https://jlcpcb.com/partdetail/16531-CL10A105KB8NNNC/C15849) (Basic Part): 1uF 50V X5R ±10%; 0603 Package
 - [CL21A106KAYNNNE](https://jlcpcb.com/partdetail/16532-CL21A106KAYNNNE/C15850) (Basic Part): 10uF 25V X5R ±10%; 0805 Package
 - [CL21A226MAQNNNE](https://jlcpcb.com/partdetail/46786-CL21A226MAQNNNE/C45783) (Basic Part): 22uF 25V X5R ±20%; 0805 Package
 
-Hinweis: der 100-nF-Typ C1591 ist inzwischen Extended Part; ein Basic-100-nF in 0603 spart die Rüstgebühr.
 
 ## Ferrit
 
