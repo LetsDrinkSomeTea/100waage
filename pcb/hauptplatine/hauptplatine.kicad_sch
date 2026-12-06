@@ -15100,7 +15100,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "waage:SW_Slide_SK12D07VG4_RightAngle"
+		(property "Footprint" "waage:SW_Slide_SK12D07VG6_RightAngle"
 			(at 21.59 29.21 0)
 			(hide yes)
 			(show_name no)
@@ -15122,7 +15122,7 @@
 				)
 			)
 		)
-		(property "Description" "Ein/Aus-Schiebeschalter SK12D07VG4, 90 Grad an der Platinenkante (Pad 2 = gemeinsamer Kontakt, Pad 3 frei)"
+		(property "Description" "Ein/Aus-Schiebeschalter SK12D07VG6 (Hebel 6 mm), 90 Grad an der Platinenkante (Pad 2 = gemeinsamer Kontakt, Pad 3 frei)"
 			(at 21.59 29.21 0)
 			(hide yes)
 			(show_name no)
@@ -15133,7 +15133,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C393937"
+		(property "LCSC" "C7272161"
 			(at 21.59 29.21 0)
 			(hide yes)
 			(show_name no)
