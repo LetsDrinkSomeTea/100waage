@@ -4,6 +4,15 @@ Trinkspiel-Waage auf Basis eines ESP32-C3: Ziel ist, möglichst genau eine
 vorgegebene Menge aus dem Glas zu trinken. Mehrere Waagen können im
 Duell-Modus per Funk gegeneinander antreten. Technische Details stehen in [Specs.md](Specs.md).
 
+## Repo-Struktur
+
+| Ordner                   | Inhalt                                                          |
+| ------------------------ | --------------------------------------------------------------- |
+| [`firmware/`](firmware/) | Arduino-Sketch (`waage/`), Host-Tests, Docker-Build             |
+| [`pcb/`](pcb/)           | KiCad-Projekt der Platine, siehe [pcb/README.md](pcb/README.md) |
+| [`model/`](model/)       | 3D-Druck-Gehäuse, siehe [model/README.md](model/README.md)      |
+| `tools/`, `.githooks/`   | Formatierung für das ganze Repo                                 |
+
 ## Hardware
 
 | Komponente | Details                                                          |
@@ -234,7 +243,7 @@ Neustart. Außerdem:
   zurücksetzen und gelöscht wiederherstellen. Gespeichert werden nur die
   Abweichungen; ein Firmware-Update bringt neue Standardgläser mit, eigene
   Änderungen bleiben. **„Als Firmware-Liste exportieren“** liefert
-  `glasses_default.h`: ins Repo übernehmen, flashen, dann sind die Gläser auf
+  `glasses_default.h`: nach `firmware/waage/` übernehmen, flashen, dann sind die Gläser auf
   allen Waagen Standard (doppelte Einträge fallen beim Start automatisch weg).
 - **Statistik zurücksetzen** (mit Rückfrage). Nach einer Kalibrierung weist
   die Seite darauf hin, weil alte Werte dann nicht mehr vergleichbar sind.
@@ -246,25 +255,25 @@ dem alten Speicherformat übernommen.
 ## Build
 
 Feste Versionen (ESP32-Core 3.3.12, Bibliotheken) stehen im Profil
-`c3` in `waage/sketch.yaml`.
+`c3` in `firmware/waage/sketch.yaml`.
 
 ```bash
-./tools/gen_version.sh                       # Firmware-Version aus git describe
-arduino-cli compile --profile c3 waage
-arduino-cli upload  --profile c3 -p /dev/ttyACM0 waage
+./firmware/tools/gen_version.sh              # Firmware-Version aus git describe
+arduino-cli compile --profile c3 firmware/waage
+arduino-cli upload  --profile c3 -p /dev/ttyACM0 firmware/waage
 ```
 
-Alternativ per Docker (ohne lokale Installation): `./compile.sh` →
-`build/waage.ino.bin`.
+Alternativ per Docker (ohne lokale Installation): `./firmware/compile.sh` →
+`firmware/build/waage.ino.bin`.
 
 ## Tests
 
-Die Logik (`waage/*_core.*`) ist ohne Arduino auf dem PC testbar, inklusive
+Die Logik (`firmware/waage/*_core.*`) ist ohne Arduino auf dem PC testbar, inklusive
 Simulation mehrerer Waagen mit Paketverlust:
 
 ```bash
-./test/run.sh                 # alle Host-Tests
-SANITIZE=1 ./test/run.sh      # zusätzlich mit AddressSanitizer/UBSan
+./firmware/test/run.sh             # alle Host-Tests
+SANITIZE=1 ./firmware/test/run.sh  # zusätzlich mit AddressSanitizer/UBSan
 ```
 
 ## Formatierung
