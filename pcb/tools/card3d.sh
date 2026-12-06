@@ -11,7 +11,9 @@ for b in hauptplatine frontplatine; do
     --include-soldermask -D KICAD10_3DMODEL_DIR="$M" -D KICAD8_3RD_PARTY="$M/3rdparty" -o "$T/$b.glb" "$b/$b.kicad_pcb" \
     | grep -E "Could not|not found" || true
 done
-~/work/werkbank/card3d ${1:+--card "$1"} --title "3D Hauptplatine mit Front-Platine" --front 180 \
+# Link in den cad-Editor (startet ihn bei Bedarf)
+CAD=$(~/work/werkbank/cad-viewer hauptplatine/hauptplatine.kicad_pcb | sed -n 2p | tr -d ' ')
+~/work/werkbank/card3d ${1:+--card "$1"} ${CAD:+--cad "$CAD"} --title "3D Hauptplatine mit Front-Platine" --front 180 \
   --note "Front-Platine an der Vorderkante eingesteckt (Lage aus front_layout.py, Rückseite bündig angenommen). Ohne 3D-Modell: SW2, J6 sowie alles auf der Front-Platine (OLED, TTP223, SMD-Stiftleiste). USB-C und SOIC-8 sind ähnliche Ersatzmodelle." \
   "$T/hauptplatine.glb@Hauptplatine" "$T/frontplatine.glb@Front-Platine:285,115,98.4:90,0,180"
 rm -rf "$T"
