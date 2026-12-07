@@ -233,7 +233,7 @@
 		(uuid "1dd9b978-b912-45e0-83fd-c616325b2a91")
 		(effects
 			(font
-				(size 0.8 0.8)
+				(size 1 1)
 				(thickness 0.15)
 			)
 		)

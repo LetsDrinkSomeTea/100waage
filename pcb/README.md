@@ -12,6 +12,9 @@ Stand nach dem Review (2026-12-07):
 - WS2812 aus VSW (Akku 3,0–4,2 V bzw. USB ~4,65 V, hinter SW1) statt +3V3, weil die WS2812B-V6 mindestens 3,5 V
   brauchen (kicad-happy-Review). Q6 schaltet über den NPN-Treiber Q7 (LED_EN an GPIO4, high = an, R31 hält aus).
   GPIO2 (Strapping, R19 high) liefert die Daten (LED_DIN), U8 (SN74LV1T34, aus LED_VCC versorgt) hebt den Pegel.
+- Bestückungsdruck nach JLCPCB-Standard: Schrift mindestens 1,0 mm hoch, 0,15 mm Strich (vorher teils 0,8 mm,
+  das braucht den Hochpräzisionsdruck). C11, Q4 und R8 haben dafür keinen Platz für ihre Gruppennummer, sie stehen
+  im Bestückungszettel.
 - JP1 ist offen: HX711 mit 10 Messungen/s. Für 80/s mit Lötzinn brücken.
 - Ladestrom 120 mA (R2 10k). Am Buzzer-Transistor sitzt ein Pull-down (R28).
 - Touchmodule vorn auf der Front-Platine, Sensor nach außen. Vor der ESP-Antenne liegt auf der Front-Platine eine

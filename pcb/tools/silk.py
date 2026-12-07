@@ -21,7 +21,8 @@ import pcbnew
 mm, MM = pcbnew.ToMM, pcbnew.FromMM
 NCOL = 3                             # Spalten für Texte auf der Rückseite
 NUM_H = 1.0                          # Höhe der Gruppennummern
-H, W, T = 0.8, 0.75, 0.15            # Texthöhe, -breite, Strichstärke (JLC: >= 0,8 / 0,15)
+NUM_W_MIN = 0.7                      # schmalste Zeichenbreite, wenn sonst kein Platz (Höhe bleibt 1,0)
+H, W, T = 1.0, 0.9, 0.15             # Texthöhe, -breite, Strichstärke (JLC Standard: >= 1,0 / 0,15)
 PAD_GAP, SILK_GAP, EDGE_GAP, HOLE_GAP = 0.15, 0.12, 0.3, 0.3
 
 path = sys.argv[1]
@@ -240,11 +241,11 @@ for silk, cu in ((FS, FC), (BS, BC)):
                     break
             if best:
                 break
-        for size in (NUM_H, H):   # Stufe 4: Raster bis 2,5 mm, fremde Bauteilflächen erlaubt, notfalls kleiner
+        for w in (NUM_H * 0.9, NUM_W_MIN):   # Stufe 4: Raster bis 3 mm, fremde Bauteilflächen erlaubt, notfalls schmaler
             if best:
                 break
-            ref.SetTextSize(pcbnew.VECTOR2I(MM(size * 0.9), MM(size)))
-            grid = sorted(((math.hypot(gx, gy), gx, gy) for gx in range(-10, 11) for gy in range(-10, 11)))
+            ref.SetTextSize(pcbnew.VECTOR2I(MM(w), MM(NUM_H)))
+            grid = sorted(((math.hypot(gx, gy), gx, gy) for gx in range(-12, 13) for gy in range(-12, 13)))
             for _, gx, gy in grid:
                 x, y = int(cx + gx * MM(0.25)), int(cy + gy * MM(0.25))
                 ref.SetPosition(pcbnew.VECTOR2I(x, y))

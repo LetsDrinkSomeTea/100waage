@@ -42,4 +42,4 @@ gleiche Teile (Wert und Bauform) haben dieselbe Zahl. Erzeugt von `tools/silk.py
 |  35 | TYPE-C-31-M-12     | USB_C_Receptacle_HRO_TYPE-C-31-M-12                   |     1 | J5                                     | C165948   |
 |  36 | 10440 Li-Ion       | BAT-SMD_BH-AAA-B5BA021                                |     1 | BT1                                    | C7525446  |
 
-Ohne Zahl auf der Platine (kein Platz): C5 C6 C7 C11 R8 R10
+Ohne Zahl auf der Platine (kein Platz): C11 Q4 R8
