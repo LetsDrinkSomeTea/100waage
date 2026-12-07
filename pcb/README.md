@@ -96,8 +96,8 @@ DRC mit KiCad 10 und `--schematic-parity`: keine Fehler und keine offenen Verbin
   - `lib_footprint_mismatch` bei J3/J4.
 - Hauptplatine:
   - `net_conflict` A2/A3/A10/A11/B2/B3/B10/B11 an J5. Das Symbol hat USB-3-Pins, die die 16-polige USB-2-Buchse nicht besitzt.
-  - `lib_footprint_mismatch` bei BT1/U6 (lokal angepasste Footprints).
-  - Bestückungsdruck an der Kante (5×).
+  - `lib_footprint_mismatch` bei U6 (Pad 14 bewusst massiv an GND angebunden).
+  - Bestückungsdruck an der Kante bei U6 und J5.
 
 ## Externe Bibliotheken
 

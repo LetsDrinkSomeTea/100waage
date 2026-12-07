@@ -36,7 +36,7 @@ mit Rev.-2-Waagen spielen können.
 | Taste links / rechts | 5 / 1  |
 | Akku-ADC             | 0      |
 | Laden / voll         | 3 / 20 |
-| LED-Versorgung/Daten | 2 / 4  |
+| LED-Versorgung/Daten | 4 / 2  |
 | Buzzer               | 10     |
 
 Details zur Platine: [pcb/README.md](pcb/README.md#pinbelegung-esp32-c3-rev-2).
