@@ -8,12 +8,12 @@ Der Benutzer steht bei +Y vor dem Display.
 Aufbau
 - Wanne: Boden mit drei Schraubdomen für die Hauptplatine, Stützstiften und dem Sockel für das feste Ende der
   Wägezelle (durch die U-Aussparung der Platine, M4 von unten). Vorderwand mit Kanal für das OLED-Modul
-  (von oben eingeschoben), Sichtfenster und zwei Touch-Mulden (Wand dort 1,4 mm).
+  (von oben eingeschoben), Sichtfenster und zwei Taschen für die Touchmodule (von oben offen, davor 1,4 mm PLA).
   Links eine niedrige Brüstung bis unter USB-C und Schalter.
 - Seitenblende: steckt von oben in Nuten der Vorder-/Rückwand und schließt die linke Seite; USB-C-Öffnung mit
   Steckertasche, Schlitz für den Schiebeschalter. Erst nach den Platinen einsetzen.
 - Wägeschale: liegt als Deckel mit umlaufender Schürze über der Wanne, nur am freien Ende der Wägezelle
-  verschraubt (M4 von oben). 1,2 mm Luft über den Wänden = Überlastanschlag.
+  verschraubt (M4 von oben). 0,5 mm Luft über den Wänden = Überlastanschlag.
   Oberseite mit Einleger (zweite Farbe, nur die obersten 0,6 mm) und Lichtfenstern über den LEDs D6/D7.
 
 Platinen werden senkrecht eingesetzt (Front-Platine vorher auf J1 gesteckt).
@@ -34,24 +34,29 @@ CELL_Z0 = BOARD_Z + PCB_T + CELL_GAP     # 6,1
 CELL_Z1 = CELL_Z0 + CELL_H               # 18,8
 CUTOUT = (0.0, 32.0, -37.5, -22.5)       # U-Aussparung der Platine
 HOLES_M25 = [(74.0, -20.0), (80.8, -56.4), (4.0, -42.0)]   # H1 H2 H3
-OLED_PCB = (23.5, 61.5, 5.0, 17.0)       # X0 X1 Z0 Z1 (Modul 38 x 12, liegt flach vorn auf der Front-Platine)
-OLED_GLASS = (25.0, 55.0, 5.6, 16.4)
+OLED_PCB = (18.5, 56.5, 5.0, 17.0)       # X0 X1 Z0 Z1 (Modul 38 x 12, liegt flach vorn auf der Front-Platine)
+OLED_GLASS = (20.0, 50.0, 5.6, 16.4)
 OLED_PCB_T, OLED_GLASS_T = 1.2, 1.5
-TOUCH = [(76.0, 13.7), (9.0, 13.7)]      # Sensormitte (X, Z) J3 links / J4 rechts (von vorn gesehen umgekehrt)
-TOUCH_PINS = [81.5, 3.5]                 # Stiftreihen der TTP223 (X), Z 11,2-16,2: Lötstellen vorn auf der Front-Platine
+# TTP223-Module vorn auf der Front-Platine (Sensor nach außen), auf Stiftleiste mit 2,5-mm-Kunststoff-Abstandshalter,
+# hochkant 11 x 14, Stiftreihe oben (Z 16,5). J3 X 57,5-68,5 (> 10 mm neben der ESP-Antenne X 78,9), J4 symmetrisch zum Fenster.
+TOUCH = [(63.0, 11.0), (7.0, 11.0)]      # Modulmitte (X, Z) J3 / J4 (von vorn gesehen umgekehrt)
+TOUCH_W, TOUCH_Z = 11.0, (4.0, 18.0)
+TOUCH_SPACER, TOUCH_PCB_MAX = 2.5, 1.6  # Abstandshalter der Stiftleiste, Modul-Leiterplatte bis 1,6 mm
+TOUCH_PIN_Z = 16.5
 USB = (-11.27, -2.33, 4.65, 7.91)        # Y0 Y1 Z0 Z1 des Steckergehäuses (Mund bei X = -1,28)
 SWITCH = (-17.05, 7.45)                  # Hebel Y, Z (Mitte des Hebelwegs, aus dem 3D-Modell)
 LEDS = [(40.0, -17.6), (64.0, -42.0)]    # Lichtfenster über D6, D7 (D7: Fenster 4 mm versetzt, neben dem Schalenbock)
 
 # --- Gehäuse ---
 WALL = 3.0
-FRONT_WALL = 4.0
+FRONT_WALL = 5.6           # Touch-Taschen: Modul bis Y 6,0, davor 1,4 mm PLA
 SIDE_WALL = 3.0            # Seitenblende
 FLOOR = 2.0
 GAP = 0.2                  # Luft Platine - Wand
 IN_X = (-0.2, 85.0 + 0.3)  # links: Schalterkörper liegt an der Blende an
 IN_Y = (-60.0 - 0.3, FRONT_T + GAP)
-TUB_TOP = CELL_Z1 + 2.0 - 1.2            # 19,6: Schalenunterseite 20,8, Überlastweg 1,2 mm
+OVERLOAD = 0.5             # Überlastweg: Schale setzt nach 0,5 mm auf der Wanne auf (Zelle 3 kg biegt sich bei Nennlast ~0,2-0,3 mm)
+TUB_TOP = CELL_Z1 + 2.0 - OVERLOAD      # 20,3: Schalenunterseite 20,8
 SILL_TOP = 4.35            # Brüstung links bis unter USB/Schalter
 R_OUT = 3.0
 OUT_X = (IN_X[0] - SIDE_WALL, IN_X[1] + WALL)
@@ -115,7 +120,7 @@ def wanne_body():
     # Schraubdome für die Hauptplatine (M2,5 x 5 selbstschneidend, Kernloch 2,2, 4 mm tief)
     for x, y in HOLES_M25:
         body += bd.Pos(x, y, 0) * bd.Cylinder(2.9, BOARD_Z, align=(bd.Align.CENTER, bd.Align.CENTER, bd.Align.MIN))
-        body -= bd.Pos(x, y, -1.0) * bd.Cylinder(1.1, BOARD_Z + 1.0, align=(bd.Align.CENTER, bd.Align.CENTER, bd.Align.MIN))
+        body -= bd.Pos(x, y, -0.8) * bd.Cylinder(1.1, BOARD_Z + 0.8, align=(bd.Align.CENTER, bd.Align.CENTER, bd.Align.MIN))
     # Stützstifte unter Akkuhalter und vorn
     for x, y in ((25.0, -53.0), (50.0, -53.0), (60.0, -6.0)):
         body += bd.Pos(x, y, 0) * bd.Cylinder(2.0, BOARD_Z, align=(bd.Align.CENTER, bd.Align.CENTER, bd.Align.MIN))
@@ -137,15 +142,19 @@ def wanne_body():
     win = bd.loft([bd.Plane.XZ.offset(-(wy0 - 0.01)) * bd.Pos(cx, cz) * bd.Rectangle(win_w, win_h),
                    bd.Plane.XZ.offset(-(OUT_Y[1] + 0.01)) * bd.Pos(cx, cz) * bd.Rectangle(win_w + 2 * skin, win_h + 2 * skin)])
     body -= win
-    # Freisparung für die Lötstellen der Touch-Stifte (vorn auf der Front-Platine), 0,6 tief (Stifte bündig kürzen)
-    for x in TOUCH_PINS:
-        body -= box(x - 1.3, x + 1.3, fy - 0.1, fy + 0.6, 10.2, 17.2)
-    # Touch-Mulden außen (Restwand 1,4 mm vor der Sensorfläche)
+    # Touch-Taschen (von oben offen wie der OLED-Kanal): Abstandshalter + Modul, davor 1,4 mm PLA
+    ty = FRONT_T + TOUCH_SPACER + TOUCH_PCB_MAX + 0.3          # 6,0
     for x, z in TOUCH:
-        d = FRONT_WALL - 1.4
-        zc = min(z, PAN_Z0 - PAN_SKIRT_H - 5.2)   # Mulde Ø 10 ganz unter der Schalenschürze sichtbar
-        mul = bd.Plane.XZ.offset(-(OUT_Y[1] - d)) * bd.Pos(x, zc) * bd.extrude(bd.Circle(5.0), -d - 1)
-        body -= mul
+        xa, xb = x - TOUCH_W / 2 - 0.4, x + TOUCH_W / 2 + 0.4
+        # an den OLED-Kanal anschließen statt einen Steg von 0,1 mm stehen zu lassen
+        if 0 <= xa - (OLED_PCB[1] + 0.5) < 1.5: xa = OLED_PCB[1] + 0.4
+        if 0 <= (OLED_PCB[0] - 0.5) - xb < 1.5: xb = OLED_PCB[0] - 0.4
+        body -= box(xa, xb, fy - 0.1, ty, TOUCH_Z[0] - 0.4, TUB_TOP + 1)
+        # Lötstellen der Stiftleiste vorn auf dem Modul (Stifte bündig kürzen)
+        body -= box(x - 4.0, x + 4.0, ty - 0.1, ty + 0.6, TOUCH_PIN_Z - 1.5, TUB_TOP + 1)
+        # flache Markierung außen (0,4 tief), mittig vor der Sensorfläche
+        mark = bd.Plane.XZ.offset(-(OUT_Y[1] - 0.4)) * bd.Pos(x, z - 1.0) * bd.extrude(bd.Circle(5.0), -1.0)
+        body -= mark
     # USB-C-Steckertasche und Schalter-Mulde reichen in die Brüstung
     body -= usb_pocket()
     body -= switch_recess()
@@ -242,10 +251,10 @@ def schale():
 
 
 def kappen_body():
-    """Abdeckkappen für die Schraubensenkungen der Schale (Presssitz 0,05), Sichtseite unten liegend gedruckt."""
+    """Abdeckkappen für die Schraubensenkungen der Schale (0,075 Spiel je Seite, bei Bedarf einkleben), Sichtseite unten liegend gedruckt."""
     out = []
     for i, (a, b) in enumerate(M4_SLOTS):
-        k = slot_z(0, b - a, 0, 8.2 + 0.1, 0, CAP_T) if b > a else None
+        k = slot_z(0, b - a, 0, 8.2 - 0.15, 0, CAP_T) if b > a else None
         k = bd.Pos(0, i * 12.0, 0) * k
         out.append(k)
     return out[0] + out[1]
@@ -288,7 +297,10 @@ def stand_ins():
     oled.label = "oled"; oled.color = "#2b4a7a"
     touch = []
     for i, (x, z) in enumerate(TOUCH):
-        t = box(x - 7, x + 7, -2.7, 0, z - 5.5, z + 5.5)
+        y0 = FRONT_T + TOUCH_SPACER
+        t = box(x - TOUCH_W / 2, x + TOUCH_W / 2, y0, y0 + 1.0, TOUCH_Z[0], TOUCH_Z[1])          # Modul (1,0 mm)
+        t += box(x - 3.8, x + 3.8, FRONT_T, y0, TOUCH_PIN_Z - 1.25, TOUCH_PIN_Z + 1.25)          # Abstandshalter
+        t += box(x - 1.5, x + 1.5, y0 - 1.2, y0, 8.0, 11.0)                                       # Chip
         t.label = f"ttp223_{i + 1}"; t.color = "#c03030"
         touch.append(t)
     return [cell, oled] + touch

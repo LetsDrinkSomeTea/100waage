@@ -1252,7 +1252,7 @@
 			(do_not_autoplace no)
 			(effects (font (size 1.27 1.27)) (justify left))
 		)
-		(property "Value" "1M"
+		(property "Value" "100k"
 			(at 62.23 78.74 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1279,7 +1279,7 @@
 			(do_not_autoplace no)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "LCSC" "C22935"
+		(property "LCSC" "C25803"
 			(at 59.69 77.47 0)
 			(hide yes)
 			(show_name no)
@@ -1749,7 +1749,7 @@
 			(do_not_autoplace no)
 			(effects (font (size 1.27 1.27)) (justify left))
 		)
-		(property "Value" "1M"
+		(property "Value" "100k"
 			(at 62.23 58.42 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1776,7 +1776,7 @@
 			(do_not_autoplace no)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "LCSC" "C22935"
+		(property "LCSC" "C25803"
 			(at 59.69 57.15 0)
 			(hide yes)
 			(show_name no)

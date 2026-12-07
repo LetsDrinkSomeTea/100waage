@@ -7,10 +7,10 @@ Gedruckt wird auf einem Bambu Lab P2S in PLA mit drei Farben und nur wenigen Far
 | --- | --- |
 | `src/gehaeuse.py` | Modell: Wanne, Seitenblende, Wägeschale + Einleger, Abdeckkappen, Baugruppe mit Platinen |
 | `platinen/*.step` | Platinen mit Bauteilen (Export aus KiCad, Ursprung 100/100 mm) |
-| `druck/1_wanne_blende_P2S.gcode.3mf` | **Druckplatte 1**: Wanne und Seitenblende, PLA Matte Kohlschwarz, ca. 50 min, ca. 35 g |
-| `druck/2_schale_P2S.gcode.3mf` | **Druckplatte 2**: Wägeschale und 2 Kappen in PLA Basic Sonnenblumen-Gelb, Einleger in PLA Matte Elfenbeinweiß, ca. 36 min, ca. 21 g + 1 g |
+| `druck/1_wanne_blende_P2S.gcode.3mf` | **Druckplatte 1**: Wanne und Seitenblende, PLA Matte Kohlschwarz, ca. 52 min, ca. 39 g |
+| `druck/2_schale_P2S.gcode.3mf` | **Druckplatte 2**: Wägeschale und 2 Kappen in PLA Basic Sonnenblumen-Gelb, Einleger in PLA Matte Elfenbeinweiß, ca. 36 min, ca. 22 g + 1 g |
 | `druck/stl/` | Einzelteile als STL, schon in Druckrichtung gedreht |
-| `export/` | STEP der Teile und der Baugruppe, Baugruppe als GLB |
+| `export/` | STEP der Teile, Baugruppe als GLB (die Baugruppe als STEP, 25 MB, ist nicht im Git: `cad model export <baugruppe-id> export/100waage_baugruppe.step`) |
 | `tools/` | `export_druck.py` (STLs), `druck.sh` (Slicen mit der Kommandozeile von Bambu Studio), `bambu_presets.py` |
 | `100Waage_test_Platine.3mf` | altes Gehäuse für die Testplatine (Rev. 1) |
 
@@ -44,29 +44,39 @@ Pro Gerät braucht man:
 - 3 Schrauben M2,5×5 für Kunststoff
 - 2 Schrauben M4×10 und 2 M4×6 mit Linsenkopf (ISO 7380)
 - 4 Gummifüße Ø 8 mm
+- 2 TTP223-Module mit je einer geraden Stiftleiste 1×3
 
-1. **Wägezelle** von unten mit 2× M4×10 durch die Langlöcher im Boden an den Sockel schrauben (festes Ende, Kabelseite).
-   Die Langlöcher decken 4,5–7,5 mm und 17,5–21 mm vom Zellenende ab.
-2. **Kabel** der Zelle an das JST-ZH-Kabel löten und in J6 stecken.
-3. **Front-Platine** auf J1 der Hauptplatine stecken. Beide zusammen senkrecht in die Wanne setzen: das OLED gleitet
-   von oben in seinen Kanal hinter dem Fenster, die Wägezelle ragt durch den Ausschnitt der Hauptplatine.
-4. Hauptplatine mit 3× M2,5×5 auf die Dome schrauben.
+Vorbereitung der Front-Platine: Die Touchmodule kommen **vorn** auf die Front-Platine, die Sensorseite nach außen
+und die Bauteilseite zur Platine. Als Abstandshalter dient die Kunststoffleiste der Stiftleiste (2,5 mm).
+Die Stifte vorn am Modul bündig kürzen. Pinfolge prüfen: von der Bauteilseite gesehen, Pins oben, GND I/O VCC
+(auf der Platine beschriftet).
+
+1. **Front-Platine** auf J1 der Hauptplatine stecken. Beide zusammen senkrecht in die Wanne setzen: OLED und
+   Touchmodule gleiten von oben in ihre Taschen in der Vorderwand. Der Sockel für die Wägezelle ragt durch den
+   Ausschnitt der Hauptplatine.
+2. Hauptplatine mit 3× M2,5×5 auf die Dome schrauben.
+3. **Wägezelle** von oben auf den Sockel legen (festes Ende links, über der Platine bleiben 1,5 mm Luft). Von unten
+   mit 2× M4×10 durch die Langlöcher verschrauben. Die Langlöcher decken 4,5–7,5 mm und 17,5–21 mm vom Zellenende ab.
+4. **Kabel** der Zelle an das JST-ZH-Kabel löten und in J6 stecken.
 5. Akku 10440 einsetzen und die **Seitenblende** von oben in die Nuten schieben (Öffnungen für USB-C und Schalter).
 6. **Wägeschale** aufsetzen und mit 2× M4×6 am freien Ende der Zelle verschrauben, dabei nicht zu fest ziehen.
-   Die zwei **Kappen** in die Senkungen drücken.
+   Die zwei **Kappen** in die Senkungen drücken (0,075 mm Spiel je Seite, sitzen sie zu locker: ein Tropfen Kleber).
 7. **Gummifüße** in die Mulden am Boden kleben.
 
-Die Schale hat rundum 0,8 mm Luft zur Wanne. Sie liegt nur auf der Zelle auf und schlägt bei Überlast nach 1,2 mm
-auf der Wanne auf. Die Touch-Flächen sind 2,6 mm tiefe Mulden in der Frontwand, die WS2812-LEDs leuchten durch die
-weißen Fenster in der Schale.
+Die Schale hat rundum 0,8 mm Luft zur Wanne. Sie liegt nur auf der Zelle auf und setzt bei Überlast nach 0,5 mm
+auf der Wanne auf. Vor den Touchmodulen bleiben 1,4 mm PLA; eine flache Mulde außen zeigt, wo man tippt. Die
+WS2812-LEDs leuchten durch die weißen Fenster in der Schale.
 
 ## Annahmen
 
 - **Wägezelle** 75×12,7×12,7 mm mit M4-Gewinden.
   - Die Lochabstände schwanken je nach Hersteller, deshalb gibt es Langlöcher.
   - Liegen die Löcher der Zelle außerhalb dieser Bereiche, `M4_SLOTS` in `gehaeuse.py` anpassen.
+  - Der Sockel trägt die Zelle 26 mm weit. Berührt er bei der echten Zelle den Biegebereich (die Bohrung in der
+    Mitte), den Sockel kürzen.
+  - Der Überlastweg von 0,5 mm (`OVERLOAD`) passt zu einer 3-kg-Zelle; bei einer anderen Zelle anpassen.
 - **OLED-Modul** 38×12 mm (Glas 30×10,8 mm).
-- **TTP223-Module** ca. 11×15 mm, 2,7 mm dick.
+- **TTP223-Module** 11×14 mm, Leiterplatte bis 1,6 mm dick, Bauteile unter 2,5 mm hoch (Abstandshalter).
 - Die Prüfungen aus text-to-cad (`cad model dfm --process printing --technology fdm --material pla` und
   `cad model interference`) melden nichts außer dem Haltestift des Akkuhalters in der Platine, und der ist gewollt.
   Sie folgen allgemeiner FDM-Praxis und ersetzen keinen Probedruck.

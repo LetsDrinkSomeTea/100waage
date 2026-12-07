@@ -40,7 +40,7 @@ STEPS = {
         {'net': n, 'layers': BOTH, 'width': 0.2} for n in
         ('BAT_SENSE', 'TOUCH_R', 'Buzzer', 'LED_EN', 'TOUCH_L', 'HX_CLK', 'HX_DAT', 'DP_SDA', 'DP_SCK',
          'LED_DIN', 'CHRG_IO', '/ESP_EN', 'STDBY_IO', 'DBG_TX',
-         'Net-(U2-PROG)', 'Net-(J5-CC1)', 'Net-(J5-CC2)', 'Net-(D2-K)', 'Net-(D3-K)', '/OD', '/OC', '/CS',
+         'Net-(U2-PROG)', 'Net-(J5-CC1)', 'Net-(J5-CC2)', '/OD', '/OC', '/CS',
          'Net-(Q2-B)', 'Net-(D6-DIN)', 'Net-(D6-DOUT)', 'CHRG', 'STDBY')
     ],
     'usb': [

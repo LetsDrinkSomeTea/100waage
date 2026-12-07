@@ -24,8 +24,6 @@ Wird üblicherweise in Kombination mit DW01A Als Schutzschaltung verwendet
 
 ## LEDs
 
-- [KT-0603R](https://jlcpcb.com/partdetail/Hubei_KENTOElec-KT0603R/C2286) (Basic Part): 1.6mm x 0.8mm square LED 1.8V~2.4V 120° 20mA 300mcd 40mW 615nm~630nm 645nm Discrete Diode Red Water Clear; 0603 Package
-- [XL-1608UGC-04](https://jlcpcb.com/partdetail/XINGLIGHT-XL_1608UGC04/C965804) (Extended Part): 120° 20mA 3.3V 515nm~535nm 525nm 70mW 810mcd Discrete Diode Emerald Green Top-mount Water Clear; 0603 Package
 - [WS2812B-V6](https://jlcpcb.com/partdetail/Worldsemi-WS2812BV6/C52917433) (Extended Part): RGB-LED mit integriertem Controller (WS2812B-Protokoll), 5050-4P; SMD5050-4P Package
 
 ## Widerstände (0603, ±1 %, 100 mW)
@@ -33,12 +31,12 @@ Wird üblicherweise in Kombination mit DW01A Als Schutzschaltung verwendet
 - [0603WAF1000T5E](https://jlcpcb.com/partdetail/23502-0603WAF1000T5E/C22775) (Basic Part): 100mW 100Ω 75V Thick Film Resistor ±1% ±100ppm/℃; 0603 Package
 - [0603WAF1001T5E](https://jlcpcb.com/partdetail/21904-0603WAF1001T5E/C21190) (Basic Part): 100mW 1kΩ 75V Thick Film Resistor ±1% ±100ppm/℃; 0603 Package
 - [0603WAF5101T5E](https://jlcpcb.com/partdetail/23913-0603WAF5101T5E/C23186) (Basic Part): 100mW 5.1kΩ 75V Thick Film Resistor ±1% ±100ppm/℃; 0603 Package
+- [0603WAF4702T5E](https://jlcpcb.com/partdetail/C25819) (Basic Part): 100mW 47kΩ 75V Thick Film Resistor ±1% ±100ppm/℃; 0603 Package (Pull-ups CHRG/STDBY an +5V)
 - [0603WAF4700T5E](https://jlcpcb.com/partdetail/23906-0603WAF4700T5E/C23179) (Basic Part): 100mW 470Ω 75V Thick Film Resistor ±1% ±100ppm/℃; 0603 Package
 - [0603WAF8201T5E](https://jlcpcb.com/partdetail/26724-0603WAF8201T5E/C25981) (Basic Part): 100mW 75V 8.2kΩ Thick Film Resistor ±1% ±100ppm/℃; 0603 Package
 - [0603WAF1002T5E](https://jlcpcb.com/partdetail/26547-0603WAF1002T5E/C25804) (Basic Part): 100mW 10kΩ 75V Thick Film Resistor ±1% ±100ppm/℃; 0603 Package
 - [0603WAF1003T5E](https://jlcpcb.com/partdetail/26546-0603WAF1003T5E/C25803) (Basic Part): 100kΩ 100mW 75V Thick Film Resistor ±1% ±100ppm/℃; 0603 Package
 - [0603WAF4703T5E](https://jlcpcb.com/partdetail/23905-0603WAF4703T5E/C23178) (Basic Part): 100mW 470kΩ 75V Thick Film Resistor ±1% ±100ppm/℃; 0603 Package
-- [0603WAF1004T5E](https://jlcpcb.com/partdetail/23662-0603WAF1004T5E/C22935) (Basic Part): 100mW 1MΩ 75V Thick Film Resistor ±1% ±100ppm/℃; 0603 Package
 
 ## Kondensatoren (MLCC)
 

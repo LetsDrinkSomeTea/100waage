@@ -11,19 +11,22 @@ EXTRA = """## JLCPCB: Platinen und Schablone (ohne Bestückung)
 
 | Teil | Datei | Einstellungen |
 |---|---|---|
-| Hauptplatine | `hauptplatine-gerber.zip` | 4 Lagen, 85 x 60 mm, 1,6 mm FR-4, Stack-up JLC04161H-7628 (Standard), HASL bleifrei, {n} Stück, Mindestbohrung 0,3 mm / Leiterbahn 0,15 mm (Standard ohne Aufpreis) |
-| Front-Platine | `frontplatine-gerber.zip` | 2 Lagen, 85 x 17,5 mm, **1,6 mm** (Maß geht in die Steckverbindung ein), HASL bleifrei, {n} Stück |
+| Hauptplatine | `hauptplatine-gerber.zip` | 4 Lagen, 85 x 60 mm, 1,6 mm FR-4, Stack-up JLC04161H-7628 (Standard), **ENIG** (eben für USB-C mit 0,5 mm Raster und die Pads unter dem ESP-Modul), {n} Stück, Mindestbohrung 0,3 mm / Leiterbahn 0,15 mm (Standard ohne Aufpreis) |
+| Front-Platine | `frontplatine-gerber.zip` | 2 Lagen, 85 x 17,5 mm, **1,6 mm** (Maß geht in die Steckverbindung ein), HASL bleifrei reicht (nur Stiftleisten), {n} Stück |
 | Schablone | aus `hauptplatine-gerber.zip` (F_Paste) | "Stencil", nur Oberseite, ohne Rahmen, 0,12 mm, Größe "customized" klein (spart Versand) |
 
 Die Front-Platine braucht keine Schablone (nur die SMD-Stiftleiste J1, von Hand gelötet).
 Hilfe beim Bestücken: `hauptplatine_ibom.html` (interaktive Stückliste, im Browser öffnen, Teile abhaken).
+Löten: Paste mit der Schablone auftragen, bestücken, auf einer **Hotplate** (oder mit Heißluft) aufschmelzen. Das ESP-Modul
+(Pads unten) und das Massepad des TP4056 gehen nicht mit dem Lötkolben. Danach J1, J6 und SW1 von Hand.
+JP1 bleibt offen (10 Messungen/s); nur für 80/s mit Lötzinn brücken.
 
 ## Sonstiges (nicht bei LCSC), für {n} Geräte
 
 | Menge | Teil | Hinweis |
 |--:|---|---|
 | {n} | OLED-Modul 0,91" 128x32 I2C (SSD1306 oder SSD1315), 4 Pins | Pinfolge **GND VCC SCL SDA** (es gibt Module mit VCC/GND vertauscht – nicht nehmen) |
-| {n2} | TTP223-Touchmodul 11 x 15 mm, 3 Pins | Pinfolge **GND I/O VCC**; Lötbrücken A/B offen lassen. Wird flach mit der Sensorseite auf die Rückseite der Front-Platine gelötet |
+| {n2} | TTP223-Touchmodul ca. 11 x 15 mm, 3 Pins, mit gerader Stiftleiste 1x3 (liegt meist bei) | Pinfolge **von der Bauteilseite gesehen (Pins oben) GND I/O VCC** – vor dem Einlöten prüfen. Lötbrücken A/B offen lassen. Sitzt **vorn** auf der Front-Platine: Sensorseite nach außen, Bauteilseite zur Platine, die Kunststoffleiste der Stiftleiste (2,5 mm) ist der Abstandshalter; Stifte vorn bündig kürzen |
 | {n} | Wägezelle 75 x 12,7 x 12,7 mm, **3 kg** (2 kg geht auch) | Halbe/Krügle wiegen voll bis ~1,2 kg. Gewinde M4 (bei M4/M5-Zellen: M5-Seite nicht nutzen oder 2 Schrauben M5 kaufen) |
 | {n} | Li-Ion-Akku 10440 (AAA-Größe), 3,7 V, ~350 mAh, flacher Pluspol | Schutzschaltung ist auf der Platine (DW01A/FS8205A) |
 | {n} | JST-ZH-1,5-mm-Kabel 4-polig, einseitig vorgecrimpt, ~10 cm | Wägezelle an J6 (Stiftleiste B4B-ZR ist in der LCSC-Liste). J6 Pin 1 grün A+, 2 weiß A-, 3 schwarz E- (GND), 4 rot E+ (Adern der Zelle an das Kabel löten, Schrumpfschlauch) |
@@ -36,8 +39,8 @@ Hilfe beim Bestücken: `hauptplatine_ibom.html` (interaktive Stückliste, im Bro
 
 | Teil | Filament | Menge |
 |---|---|--:|
-| Wanne + Seitenblende | PLA Matte Kohlschwarz | ~35 g |
-| Wägeschale + Kappen | PLA Basic Sonnenblumen-Gelb | ~21 g |
+| Wanne + Seitenblende | PLA Matte Kohlschwarz | ~39 g |
+| Wägeschale + Kappen | PLA Basic Sonnenblumen-Gelb | ~22 g |
 | Einleger (Linie, "100", Lichtfenster) | PLA Matte Elfenbeinweiß | ~1 g |
 """
 for b in ('hauptplatine', 'frontplatine'):

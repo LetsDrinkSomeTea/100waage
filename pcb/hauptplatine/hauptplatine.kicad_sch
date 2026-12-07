@@ -4910,20 +4910,6 @@
 			(effects (font (size 1.27 1.27)) (justify left))
 		)
 	)
-	(global_label "LED_DIN"
-		(shape bidirectional)
-		(at 114.3 184.15 270)
-		(fields_autoplaced yes)
-		(effects (font (size 1.27 1.27)) (justify right))
-		(uuid "4630c90e-6635-41d9-99da-21ab146a2d7d")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 114.3 184.15 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects (font (size 1.27 1.27)) (justify right))
-		)
-	)
 	(global_label "LED_EN"
 		(shape input)
 		(at 259.08 132.08 0)
@@ -5190,7 +5176,7 @@
 			(effects (font (size 1.27 1.27)) (justify left))
 		)
 	)
-	(global_label "LED_EN"
+	(global_label "LED_DIN"
 		(shape output)
 		(at 130.81 132.08 0)
 		(fields_autoplaced yes)
@@ -5274,7 +5260,7 @@
 			(effects (font (size 1.27 1.27)) (justify right))
 		)
 	)
-	(global_label "LED_DIN"
+	(global_label "LED_EN"
 		(shape output)
 		(at 130.81 127 0)
 		(fields_autoplaced yes)
@@ -5378,80 +5364,6 @@
 			(project "hauptplatine"
 				(path "/be341d02-7473-4d5b-acb2-decf1de2542c"
 					(reference "H3")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:LED")
-		(at 127 52.07 180)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "03e21b73-8358-4527-8252-4b9edea6b08b")
-		(property "Reference" "D3"
-			(at 128.5875 44.45 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects (font (size 1.27 1.27)))
-		)
-		(property "Value" "GREEN"
-			(at 128.5875 46.99 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects (font (size 1.27 1.27)))
-		)
-		(property "Footprint" "waage:LED_0603_1608Metric"
-			(at 127 52.07 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects (font (size 1.27 1.27)))
-		)
-		(property "Datasheet" ""
-			(at 127 52.07 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects (font (size 1.27 1.27)))
-		)
-		(property "Description" "Light emitting diode"
-			(at 127 52.07 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects (font (size 1.27 1.27)))
-		)
-		(property "Sim.Pins" "1=K 2=A"
-			(at 127 52.07 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects (font (size 1.27 1.27)))
-		)
-		(property "LCSC" "C965804"
-			(at 127 52.07 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects (font (size 1.27 1.27)))
-		)
-		(pin "2"
-			(uuid "97aeeaa5-ba80-499f-9d99-9b4f98fee2d8")
-		)
-		(pin "1"
-			(uuid "2c2b8776-9d32-40af-a7e4-91941c92bb49")
-		)
-		(instances
-			(project "hauptplatine"
-				(path "/be341d02-7473-4d5b-acb2-decf1de2542c"
-					(reference "D3")
 					(unit 1)
 				)
 			)
@@ -6500,80 +6412,6 @@
 			(project "hauptplatine"
 				(path "/be341d02-7473-4d5b-acb2-decf1de2542c"
 					(reference "#PWR025")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:LED")
-		(at 127 39.37 180)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "25ea224b-19b2-4d86-aea8-53436dfc7227")
-		(property "Reference" "D2"
-			(at 128.5875 31.75 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects (font (size 1.27 1.27)))
-		)
-		(property "Value" "RED"
-			(at 128.5875 34.29 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects (font (size 1.27 1.27)))
-		)
-		(property "Footprint" "waage:LED_0603_1608Metric"
-			(at 127 39.37 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects (font (size 1.27 1.27)))
-		)
-		(property "Datasheet" ""
-			(at 127 39.37 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects (font (size 1.27 1.27)))
-		)
-		(property "Description" "Light emitting diode"
-			(at 127 39.37 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects (font (size 1.27 1.27)))
-		)
-		(property "Sim.Pins" "1=K 2=A"
-			(at 127 39.37 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects (font (size 1.27 1.27)))
-		)
-		(property "LCSC" "C2286"
-			(at 127 39.37 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects (font (size 1.27 1.27)))
-		)
-		(pin "2"
-			(uuid "bf7d19ee-0484-44dd-8a11-866db18d4e7f")
-		)
-		(pin "1"
-			(uuid "16be14bd-f4d6-407f-b46b-98c16b4cd9aa")
-		)
-		(instances
-			(project "hauptplatine"
-				(path "/be341d02-7473-4d5b-acb2-decf1de2542c"
-					(reference "D2")
 					(unit 1)
 				)
 			)
@@ -8220,73 +8058,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:R")
-		(at 114.3 180.34 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "6a8e697e-37e0-4d0a-8f24-6ab7071b9bb2")
-		(property "Reference" "R20"
-			(at 116.84 179.07 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects (font (size 1.27 1.27)) (justify left))
-		)
-		(property "Value" "10k"
-			(at 116.84 181.61 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects (font (size 1.27 1.27)) (justify left))
-		)
-		(property "Footprint" "waage:R_0603_1608Metric"
-			(at 114.3 180.34 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects (font (size 1.27 1.27)))
-		)
-		(property "Datasheet" ""
-			(at 114.3 180.34 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects (font (size 1.27 1.27)))
-		)
-		(property "Description" "Resistor"
-			(at 114.3 180.34 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects (font (size 1.27 1.27)))
-		)
-		(property "LCSC" "C25804"
-			(at 114.3 180.34 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects (font (size 1.27 1.27)))
-		)
-		(pin "1"
-			(uuid "491f440b-a06b-4235-ab5d-c0ea05b08734")
-		)
-		(pin "2"
-			(uuid "41b2dc1a-194b-4cf5-bbf3-a35a222f52e8")
-		)
-		(instances
-			(project "hauptplatine"
-				(path "/be341d02-7473-4d5b-acb2-decf1de2542c"
-					(reference "R20")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "power:GND")
 		(at 50.8 48.26 0)
 		(unit 1)
@@ -9603,7 +9374,7 @@
 			(do_not_autoplace no)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "Value" "1k"
+		(property "Value" "47k"
 			(at 137.16 48.26 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9630,7 +9401,7 @@
 			(do_not_autoplace no)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "LCSC" "C21190"
+		(property "LCSC" "C25819"
 			(at 137.16 52.07 0)
 			(hide yes)
 			(show_name no)
@@ -10241,7 +10012,7 @@
 			(do_not_autoplace no)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "Value" "1k"
+		(property "Value" "47k"
 			(at 137.16 35.56 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10268,7 +10039,7 @@
 			(do_not_autoplace no)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "LCSC" "C21190"
+		(property "LCSC" "C25819"
 			(at 137.16 39.37 0)
 			(hide yes)
 			(show_name no)
@@ -10827,7 +10598,7 @@
 			(do_not_autoplace no)
 			(effects (font (size 1.27 1.27)) (justify left))
 		)
-		(property "Value" "5k1"
+		(property "Value" "10k"
 			(at 175.26 59.6899 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10854,7 +10625,7 @@
 			(do_not_autoplace no)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "LCSC" "C23186"
+		(property "LCSC" "C25804"
 			(at 172.72 58.42 0)
 			(hide yes)
 			(show_name no)
@@ -10987,64 +10758,6 @@
 			(project "hauptplatine"
 				(path "/be341d02-7473-4d5b-acb2-decf1de2542c"
 					(reference "#PWR40")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:+3V3")
-		(at 114.3 176.53 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "dc815c0e-5286-4fc3-b4d3-52236a17776d")
-		(property "Reference" "#PWR45"
-			(at 114.3 170.18 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects (font (size 1.27 1.27)))
-		)
-		(property "Value" "+3V3"
-			(at 114.3 172.72 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects (font (size 1.27 1.27)))
-		)
-		(property "Footprint" ""
-			(at 114.3 176.53 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects (font (size 1.27 1.27)))
-		)
-		(property "Datasheet" ""
-			(at 114.3 176.53 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects (font (size 1.27 1.27)))
-		)
-		(property "Description" "Power symbol creates a global label with name \"+3V3\""
-			(at 114.3 176.53 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects (font (size 1.27 1.27)))
-		)
-		(pin "1"
-			(uuid "cba777d5-d3af-4fae-988d-f348163d27b8")
-		)
-		(instances
-			(project "hauptplatine"
-				(path "/be341d02-7473-4d5b-acb2-decf1de2542c"
-					(reference "#PWR45")
 					(unit 1)
 				)
 			)
@@ -11891,5 +11604,21 @@
 				)
 			)
 		)
+	)
+	(wire
+		(pts
+			(xy 123.19 39.37)
+			(xy 130.81 39.37)
+		)
+		(stroke (width 0) (type default))
+		(uuid "b57338cc-ed56-4b5a-acc0-35e3de3c58b0")
+	)
+	(wire
+		(pts
+			(xy 123.19 52.07)
+			(xy 130.81 52.07)
+		)
+		(stroke (width 0) (type default))
+		(uuid "738aeede-052f-4bbb-8312-640c88c1fc02")
 	)
 )

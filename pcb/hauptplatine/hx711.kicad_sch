@@ -3154,13 +3154,13 @@
 			(do_not_autoplace no)
 			(effects (font (size 1.27 1.27)) (justify right))
 		)
-		(property "Value" "Rate"
+		(property "Value" "Rate (offen 10 SPS)"
 			(at 201.93 69.8499 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects (font (size 1.27 1.27)) (justify right))
 		)
-		(property "Footprint" "waage:SolderJumper-2_P1.3mm_Bridged2Bar_Pad1.0x1.5mm"
+		(property "Footprint" "waage:SolderJumper-2_P1.3mm_Open_Pad1.0x1.5mm"
 			(at 200.66 68.58 0)
 			(hide yes)
 			(show_name no)
