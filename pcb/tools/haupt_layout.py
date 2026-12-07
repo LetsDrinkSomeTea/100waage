@@ -34,7 +34,10 @@ P = {
     'C14': (122.6, 117.4, 0, 'F'), 'FB1': (122.6, 120.0, 0, 'F'),
     # --- vorne Mitte: Front-Stecker, LED-Schalter ---
     'J1': (148.85, 112.5, 270, 'F'),    # liegende Buchse, Einführung 2,5 mm hinter der Vorderkante (Abstandshalter der Front-Stiftleiste liegt auf)
-    'Q6': (128.6, 103.4, 0, 'F'), 'R19': (128.6, 106.6, 0, 'F'),
+    'Q6': (128.6, 103.4, 0, 'F'),
+    # LED-Schalter aus VSW (Review kicad-happy): NPN-Treiber Q7, Gate-Pull-up R29, Basis R30/R31
+    'Q7': (132.6, 103.8, 90, 'F'), 'R29': (128.0, 107.4, 0, 'F'), 'R30': (132.6, 107.4, 180, 'F'),
+    'R31': (132.6, 109.2, 0, 'F'),
     # --- vorne rechts: ESP32 (Antenne an der rechten Kante), Beschaltung, BOOT ---
     'U6': (176.5, 108.0, 270, 'F'),
     'C13': (166.8, 105.8, 90, 'F'),   # EN-Kondensator an der Modulecke (kurz zum EN-Pin)
@@ -49,7 +52,9 @@ P = {
     'SW2': (159.0, 119.0, 0, 'F'),
     'H1': (174.0, 120.0, 0, 'F'),
     # --- LED vorne (Mitte rechts) ---
-    'D6': (140.0, 117.6, 0, 'F'), 'C17': (146.0, 116.0, 0, 'F'), 'R27': (146.0, 118.0, 0, 'F'),
+    'D6': (140.0, 117.6, 0, 'F'),
+    'U8': (133.2, 117.6, 0, 'F'), 'C21': (133.2, 120.2, 180, 'F'), 'R19': (130.0, 117.6, 90, 'F'),  # Pegelwandler DIN, Strapping-Pull-up GPIO2
+    'C17': (146.0, 116.0, 0, 'F'), 'R27': (146.0, 118.0, 0, 'F'),
     # --- hinten, über dem Akku: Wägezellen-Stecker und HX711 ---
     'H3': (104.0, 142.0, 0, 'F'),
     # HX711 nach Datenblatt-Layout (Avia Fig. 5): Analogseite (Pins 1-8) unten, alles dicht am Pin.

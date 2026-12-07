@@ -63,6 +63,8 @@ Wird üblicherweise in Kombination mit DW01A Als Schutzschaltung verwendet
 - [USBLC6-2SC6](https://jlcpcb.com/partdetail/STMicroelectronics-USBLC62SC6/C7519) (Extended Part): ESD-Schutz für USB-Datenleitungen, 2 Kanäle, 3,5pF; SOT-23-6L Package
 - [ESP32-C3-MINI-1-H4](https://jlcpcb.com/partdetail/EspressifSystems-ESP32_C3_MINI_1H4/C2934569) (Extended Part): WLAN/BLE-Modul ESP32-C3 mit PCB-Antenne, 4MB Flash, 3,3V; SMD,16.6x13.2mm Package
 
+- [SN74LV1T34DBVR](https://jlcpcb.com/partdetail/TexasInstruments-SN74LV1T34DBVR/C100024) (Extended Part): Puffer mit Pegelanpassung (1,6–5,5 V, Eingang 5,5-V-tolerant, max. ±1 µA Eingangsstrom auch bei VCC = 0 V), hebt die WS2812-Daten von 3,3 V auf LED_VCC; SOT-23-5 Package
+
 ## Steckverbinder
 
 - [TYPE-C-31-M-12](https://jlcpcb.com/partdetail/Korean_HropartsElec-TYPE_C_31_M12/C165948) (Extended Part): USB-C-Buchse 16P, SMD, liegend, 5A; SMD Package

@@ -23,7 +23,7 @@ EE = sys.argv[1] if len(sys.argv) > 1 else None  # easyeda2kicad-Ausgabe (Ordner
 STOCK = [
     'Resistor_SMD:R_0603_1608Metric', 'Capacitor_SMD:C_0603_1608Metric', 'Capacitor_SMD:C_0805_2012Metric',
     'Inductor_SMD:L_0805_2012Metric', 'LED_SMD:LED_0603_1608Metric', 'Diode_SMD:D_SOD-123',
-    'Package_TO_SOT_SMD:SOT-23', 'Package_TO_SOT_SMD:SOT-23-6', 'Package_TO_SOT_SMD:TSOT-23-5',
+    'Package_TO_SOT_SMD:SOT-23', 'Package_TO_SOT_SMD:SOT-23-6', 'Package_TO_SOT_SMD:TSOT-23-5', 'Package_TO_SOT_SMD:SOT-23-5',
     'Package_SO:SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.41x3.3mm_ThermalVias', 'Package_SO:SOIC-16_3.9x9.9mm_P1.27mm',
     'Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12', 'Button_Switch_SMD:SW_Push_1P1T_XKB_TS-1187A',
     'Connector_JST:JST_ZH_B4B-ZR_1x04_P1.50mm_Vertical', 'Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical',

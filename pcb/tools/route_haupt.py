@@ -3,7 +3,7 @@ Innenlagen sind Ebenen (In1 GND, In2 +3V3) und bleiben frei; geroutet wird auf F
 GND/+3V3 laufen über die Ebenen (Vias: fanout_haupt.py).
 
 Ausführen im Ordner pcb/hauptplatine: cad run ../tools/route_haupt.py <schritt> [<schritt> ...]
-Schritte: hx, power, signal, usb, fix, rip:<netz>, net:<netz>
+Schritte: hx, power, signal, usb, led, fix, rip:<netz>, net:<netz>
 """
 import re
 import sys
@@ -32,7 +32,7 @@ STEPS = {
     # Leistung: 0,5 mm (Netzklasse Power), Spitzen bis ca. 0,7 A
     'power': [
         {'net': n, 'layers': BOTH, 'width': 0.5} for n in
-        ('/Drain', '-BATT', 'Net-(U3-VCC)', '+BATT', 'VSYS', 'Net-(SW1-B)', 'Net-(U1-EN)', '+5V',
+        ('/Drain', '-BATT', 'Net-(U3-VCC)', '+BATT', 'VSYS', '/VSW', 'Net-(U1-EN)', '+5V',
          'LED_VCC', 'Net-(BZ1--)')
     ],
     # ESP-Netze zuerst, in Pin-Reihenfolge an der dichten linken Modulkante (Pins 12-23), dann der Rest
@@ -41,8 +41,12 @@ STEPS = {
         ('BAT_SENSE', 'TOUCH_R', 'Buzzer', 'LED_EN', 'TOUCH_L', 'HX_CLK', 'HX_DAT', 'DP_SDA', 'DP_SCK',
          'LED_DIN', 'CHRG_IO', '/ESP_EN', 'STDBY_IO', 'DBG_TX',
          'Net-(U2-PROG)', 'Net-(J5-CC1)', 'Net-(J5-CC2)', '/OD', '/OC', '/CS',
-         'Net-(Q2-B)', 'Net-(D6-DIN)', 'Net-(D6-DOUT)', 'CHRG', 'STDBY')
+         'Net-(Q2-B)', 'Net-(D6-DIN)', 'Net-(D6-DOUT)', 'CHRG', 'STDBY',
+         'Net-(Q6-G)', 'Net-(Q7-B)', 'Net-(U8-Y)')
     ],
+    # WS2812 aus VSW (rev2_led_vsys.py): Versorgung, Treiber, Pegelwandler
+    'led': [{'net': n, 'layers': BOTH, 'width': 0.5} for n in ('/VSW', 'LED_VCC')] +
+           [{'net': n, 'layers': BOTH, 'width': 0.2} for n in ('Net-(Q6-G)', 'Net-(Q7-B)', 'LED_EN', 'Net-(U8-Y)', 'LED_DIN')],
     'usb': [
         {'net': n, 'layers': BOTH, 'width': 0.25} for n in ('USB_DPOS', 'USB_DNEG')
     ],

@@ -15,7 +15,7 @@ static bool haveLast = false;
 
 void leds_begin() {
   pinMode(pins::LED_EN, OUTPUT);
-  digitalWrite(pins::LED_EN, HIGH); // aus
+  digitalWrite(pins::LED_EN, LOW); // aus
   ready = rmtInit(pins::LED_DIN, RMT_TX_MODE, RMT_MEM_NUM_BLOCKS_1, RMT_HZ);
   haveLast = false;
   powered = false;
@@ -25,7 +25,7 @@ static void power(bool on) {
   if (on == powered)
     return;
   powered = on;
-  digitalWrite(pins::LED_EN, on ? LOW : HIGH);
+  digitalWrite(pins::LED_EN, on ? HIGH : LOW);
   if (on)
     delayMicroseconds(POWER_UP_US);
 }
@@ -58,7 +58,7 @@ void leds_show(const led::Frame &f) {
   last = f;
   haveLast = true;
   if (!f.on) {
-    // Daten low halten, sonst speist die Datenleitung die abgeschalteten LEDs
+    // dunkel schicken, dann Versorgung (und damit den Pegelwandler U8) abschalten
     led::Frame dark = {};
     if (powered)
       send(dark);

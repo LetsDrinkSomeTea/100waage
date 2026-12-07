@@ -9,7 +9,9 @@ Stand nach dem Review (2026-12-07):
 
 - Keine Lade-LEDs mehr: CHRG/STDBY des TP4056 gehen über einen Teiler (47k/10k/100k) an GPIO3/GPIO20,
   den Ladestatus zeigt das Display.
-- GPIO2 (Strapping-Pin) schaltet die LED-Versorgung (LED_EN), GPIO4 liefert die WS2812-Daten (LED_DIN).
+- WS2812 aus VSW (Akku 3,0–4,2 V bzw. USB ~4,65 V, hinter SW1) statt +3V3, weil die WS2812B-V6 mindestens 3,5 V
+  brauchen (kicad-happy-Review). Q6 schaltet über den NPN-Treiber Q7 (LED_EN an GPIO4, high = an, R31 hält aus).
+  GPIO2 (Strapping, R19 high) liefert die Daten (LED_DIN), U8 (SN74LV1T34, aus LED_VCC versorgt) hebt den Pegel.
 - JP1 ist offen: HX711 mit 10 Messungen/s. Für 80/s mit Lötzinn brücken.
 - Ladestrom 120 mA (R2 10k). Am Buzzer-Transistor sitzt ein Pull-down (R28).
 - Touchmodule vorn auf der Front-Platine, Sensor nach außen. Vor der ESP-Antenne liegt auf der Front-Platine eine
@@ -19,18 +21,18 @@ Stand nach dem Review (2026-12-07):
 
 Die Firmware übernimmt diese Pins aus `firmware/waage/board.h` (Build-Profil `c3`).
 
-| Funktion             | GPIO    | Netz                | Hinweis                                                    |
-| -------------------- | ------- | ------------------- | ---------------------------------------------------------- |
-| OLED SDA / SCL       | 8 / 9   | DP_SDA / DP_SCK     |                                                            |
-| HX711 DAT / CLK      | 7 / 6   | HX_DAT / HX_CLK     | CLK im Deep-Sleep per GPIO-Hold high halten                |
-| Touch links / rechts | 5 / 1   | TOUCH_L / TOUCH_R   | TTP223, aktiv high, Wake-up-Quelle                         |
-| Akkuspannung (ADC)   | 0       | BAT_SENSE           | Spannungsteiler                                            |
-| Laden / voll         | 3 / 20  | CHRG_IO / STDBY_IO  | aktiv low (TP4056 über Teiler), ohne USB beide low         |
-| LED-Versorgung       | 2       | LED_EN              | low = WS2812 an (R19 hält GPIO2 beim Reset high, LEDs aus) |
-| LED-Daten            | 4       | LED_DIN             | 2× WS2812                                                  |
-| Buzzer               | 10      | Buzzer              | high = an, R28 Pull-down                                   |
-| USB D− / D+          | 18 / 19 | USB_DNEG / USB_DPOS | USB-Serial-JTAG des ESP32-C3                               |
-| Debug-UART TX        | 21      | DBG_TX              | Testpunkt                                                  |
+| Funktion             | GPIO    | Netz                | Hinweis                                                        |
+| -------------------- | ------- | ------------------- | -------------------------------------------------------------- |
+| OLED SDA / SCL       | 8 / 9   | DP_SDA / DP_SCK     |                                                                |
+| HX711 DAT / CLK      | 7 / 6   | HX_DAT / HX_CLK     | CLK im Deep-Sleep per GPIO-Hold high halten                    |
+| Touch links / rechts | 5 / 1   | TOUCH_L / TOUCH_R   | TTP223, aktiv high, Wake-up-Quelle                             |
+| Akkuspannung (ADC)   | 0       | BAT_SENSE           | Spannungsteiler                                                |
+| Laden / voll         | 3 / 20  | CHRG_IO / STDBY_IO  | aktiv low (TP4056 über Teiler), ohne USB beide low             |
+| LED-Versorgung       | 4       | LED_EN              | high = WS2812 an (Q7, R31 Pull-down: beim Booten/Schlafen aus) |
+| LED-Daten            | 2       | LED_DIN             | 2× WS2812 über Pegelwandler U8; R19 hält GPIO2 beim Reset high |
+| Buzzer               | 10      | Buzzer              | high = an, R28 Pull-down                                       |
+| USB D− / D+          | 18 / 19 | USB_DNEG / USB_DPOS | USB-Serial-JTAG des ESP32-C3                                   |
+| Debug-UART TX        | 21      | DBG_TX              | Testpunkt                                                      |
 
 ## Dateien
 
