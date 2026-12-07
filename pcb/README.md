@@ -71,6 +71,10 @@ Jumper-Hinweis und die Aderfarben der Wägezelle an J6.
 **JLC-DFM:** Vias halten mindestens 0,15 mm (meist 0,2 mm) Abstand zu allen Pads, die Kupferflächen haben echte
 Wärmefallen (Spalt 0,25 mm, Steg 0,4 mm). Eng umbaute GND-Pads sind massiv angeschlossen.
 
+**Kosmetik:** Leiterbahnen laufen in 0/45/90 Grad; Stiche von Pads zu Vias sind ausgerichtet
+(`tools/stiche_ausrichten.py`, jede Änderung mit DRC geprüft). Am ESP liegen die GND-Vias in einer geraden Reihe
+neben den Pins 36–48 und über/unter der Mittelfläche (`tools/esp_gnd_vias.py`).
+
 Neu erzeugen (Docker-Image `kicad/kicad:10.0`):
 
 ```sh
@@ -78,6 +82,7 @@ cd pcb
 K="docker run --rm -u $(id -u):$(id -g) -e HOME=/tmp -v $PWD:/p -w /p kicad/kicad:10.0"
 $K python3 tools/dfm_fix.py hauptplatine/hauptplatine.kicad_pcb   # Vias weg von Pads, Wärmefallen (--check: nur prüfen)
 $K python3 tools/silk.py hauptplatine/hauptplatine.kicad_pcb      # Gruppennummern, Bestückungszettel, Rückseite
+$K python3 tools/zonen_fuellen.py hauptplatine/hauptplatine.kicad_pcb  # Kupferflächen neu füllen
 sh tools/fertigung.sh        # Gerber, Bohrdaten, Positionen, Stücklisten, STEP für das Gehäuse
 python3 tools/einkauf.py     # Einkaufsliste und Warenkorb mit aktuellen LCSC-Preisen
 ```
