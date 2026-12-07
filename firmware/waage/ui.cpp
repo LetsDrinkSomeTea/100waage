@@ -25,7 +25,7 @@ static void drawIcons(const ui::Frame &f) {
   int x = SCREEN_WIDTH;
   if (f.battIcon) {
     x -= 14;
-    drawBatteryIcon(x, 0, f.battPercent, f.lowBatt);
+    drawBatteryIcon(x, 0, f.battPercent, f.lowBatt, f.battCharge);
   }
   if (f.duelIcon) {
     x -= f.peers > 9 ? 28 : 22;
@@ -60,7 +60,7 @@ static void draw(const ui::Frame &f) {
       drawModeText(f);
     else if (f.text.lines > 0)
       drawCentered(f.text.line[0], f.text.size, 0, 22);
-    drawHoldBar(f.barPx, f.tickPx[0], f.tickPx[1], f.tickPx[2]);
+    drawHoldBar(f.barPx);
     break;
   case ui::Kind::Anim:
     drawLoadingAnimation(f.animFrame);

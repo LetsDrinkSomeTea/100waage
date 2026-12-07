@@ -17,10 +17,12 @@ void drawLayout(const text::Layout &l);
 void drawCentered(const char *cp437, int textSize, int y, int h);
 
 void drawLoadingAnimation(int frame);
-void drawHoldBar(int filledPx, int tickA, int tickB, int tickC);
+void drawHoldBar(int filledPx);
 
 // low: Ausrufezeichen statt Fuellung (Akku-Warnung)
-void drawBatteryIcon(int16_t x, int16_t y, int percentage, bool low);
+// charge: 0 = Fuellstand, 1 = Blitz (laedt), 2 = voll
+void drawBatteryIcon(int16_t x, int16_t y, int percentage, bool low,
+                     uint8_t charge = 0);
 void drawWifiIcon(int16_t x, int16_t y);
 void drawDuellIcon(int16_t x, int16_t y, int peerCount);
 // n Punkte mittig um y = 17 (zwischen Text und Haltebalken), Punkt filled

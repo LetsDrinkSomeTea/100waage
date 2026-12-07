@@ -558,7 +558,7 @@
 		(effects (font (size 1.27 1.27)) (justify left))
 		(uuid "25ddb4c9-5b98-42b7-bdbc-a7a1d3098956")
 	)
-	(text "Ladestatus TP4056 (Issue #13)\nCHRG/STDBY sind Open-Drain; die Status-LEDs ziehen sie auf ~5 V.\n10k in Reihe begrenzen den Strom in den GPIO, 1M zieht ohne USB sicher auf 0.\nGPIO ohne internen Pull-up lesen:  CHRG_IO/STDBY_IO = 0/1 laedt, 1/0 voll, 0/0 kein USB."
+	(text "Ladestatus TP4056 (Issue #13)\nCHRG/STDBY sind Open-Drain; R3/R4 (47k) ziehen sie auf +5V (USB).\n10k/100k teilen auf ~3,2 V fuer den GPIO; ohne USB zieht 100k sicher auf 0.\nGPIO ohne internen Pull-up lesen:  CHRG_IO/STDBY_IO = 0/1 laedt, 1/0 voll, 0/0 kein USB."
 		(exclude_from_sim no)
 		(at 25.4 22.86 0)
 		(effects (font (size 1.27 1.27)) (justify left))
@@ -570,7 +570,7 @@
 		(effects (font (size 1.27 1.27)) (justify left))
 		(uuid "747dceb4-0c08-4e10-83c7-5cfa563bb1ea")
 	)
-	(text "Unterleuchtung: 2x WS2812B-V6 an beiden Enden der Platine (optional bestueckbar)\nLED_VCC = +3V3 ueber P-FET Q6 (LED_EN low = an). Datenblatt: VDD typ. ab 3,7 V,\nan 3,3 V meist funktionsfaehig, aber dunkler. Pull-up R20 auf LED_DIN (Strapping IO2)."
+	(text "Unterleuchtung: 2x WS2812B-V6 an beiden Enden der Platine (optional bestueckbar)\nLED_VCC = +3V3 ueber P-FET Q6 (LED_EN low = an). Datenblatt: VDD typ. ab 3,7 V,\nan 3,3 V meist funktionsfaehig, aber dunkler. Daten an IO4, LED_EN an IO2 (Strapping, R19 high)."
 		(exclude_from_sim no)
 		(at 127 22.86 0)
 		(effects (font (size 1.27 1.27)) (justify left))

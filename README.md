@@ -15,58 +15,77 @@ Duell-Modus per Funk gegeneinander antreten. Technische Details stehen in [Specs
 
 ## Hardware
 
-| Komponente | Details                                                          |
-| ---------- | ---------------------------------------------------------------- |
-| MCU        | ESP32-C3 Super Mini                                              |
-| Wägezelle  | HX711-Verstärker (10 Messungen/s, 80/s bei umgelötetem RATE-Pin) |
-| Display    | SSD1306 OLED 128×32, I2C                                         |
-| Taster     | GPIO 5 (HIGH = gedrückt, weckt aus dem Deep-Sleep)               |
-| Akku       | Li-Ion mit Schutzschaltung, Spannungsteiler an GPIO 0 (optional) |
+Die Firmware auf diesem Stand läuft nur auf der eigenen Platine Rev. 2 ([`pcb/`](pcb/)). Die Pins stehen in
+`firmware/waage/board.h`. Für den alten Aufbau mit Modulen (Rev. 1, ESP32-C3 Super Mini, ein Taster) gibt es den
+Wartungszweig `v1` ab v1.6.1. Dort kommen nur noch Änderungen am Duell-Protokoll hinzu, damit v1-Waagen
+mit Rev.-2-Waagen spielen können.
 
-Diese Tabellen beschreiben den Aufbau mit ESP32-C3 Super Mini, für den die Firmware geschrieben ist. Die eigene
-Platine (Rev. 2, [`pcb/`](pcb/)) hat zwei Touch-Tasten, WS2812-LEDs, Buzzer und Ladestatus und eine andere
-Pinbelegung, siehe [pcb/README.md](pcb/README.md#pinbelegung-esp32-c3-rev-2). Die Firmware ist dafür noch nicht angepasst.
+| Komponente | Rev. 2                                                        |
+| ---------- | ------------------------------------------------------------- |
+| MCU        | ESP32-C3-MINI-1                                               |
+| Wägezelle  | HX711 (10 Messungen/s, 80/s mit gebrücktem JP1)               |
+| Display    | SSD1306 OLED 128×32, I2C                                      |
+| Bedienung  | zwei Touch-Tasten (TTP223), links und rechts                  |
+| Akku       | Li-Ion 10440, Laden per USB-C (TP4056), Ladestatus im Display |
+| Extras     | Buzzer, 2× WS2812 in der Waagschale                           |
 
-| Funktion        | GPIO    |
-| --------------- | ------- |
-| OLED SDA / SCL  | 8 / 9   |
-| HX711 DAT / CLK | 21 / 20 |
-| Taster          | 5       |
-| Akku-ADC        | 0       |
+| Funktion             | GPIO   |
+| -------------------- | ------ |
+| OLED SDA / SCL       | 8 / 9  |
+| HX711 DAT / CLK      | 7 / 6  |
+| Taste links / rechts | 5 / 1  |
+| Akku-ADC             | 0      |
+| Laden / voll         | 3 / 20 |
+| LED-Versorgung/Daten | 2 / 4  |
+| Buzzer               | 10     |
+
+Details zur Platine: [pcb/README.md](pcb/README.md#pinbelegung-esp32-c3-rev-2).
 
 ## Bedienung
 
-### Taster
+### Tasten
 
-| Aktion            | Wirkung                                                                                                          |
-| ----------------- | ---------------------------------------------------------------------------------------------------------------- |
-| Drücken < 0,75 s  | Zurücksetzen **und tarieren** (immer, auch mit Glas auf der Waage)                                               |
-| Halten            | Ab 0,3 s erscheint ein Balken mit Marken bei 0,75 s, 2 s und 3,25 s; der Text zeigt, was beim Loslassen passiert |
-| Halten 0,75–2 s   | Nächster Modus: Game → Duell → Standard → Game                                                                   |
-| Halten 2–3,25 s   | Config-AP an/aus                                                                                                 |
-| Halten 3,25–4,5 s | **Klassik** an bzw. zurück (siehe unten)                                                                         |
-| Halten ≥ 4,5 s    | Abbrechen, nichts passiert                                                                                       |
+Zwei Touch-Tasten, jede kennt **Tippen** und **Halten** (Standard 0,6 s, im Admin 0,3–1,5 s). Beim Halten
+füllt sich unten ein Balken, der Text zeigt, was beim Erreichen passiert. Ein Klick bestätigt jede Berührung,
+ein Ton das Halten. Beide Tasten wecken die Waage aus dem Deep-Sleep.
 
-Die Zeiten sind Standardwerte: „Tara bis“ (0,75 s) und „Je weitere Stufe“
-(1,25 s für Modus, AP und Klassik) lassen sich im Admin-Bereich einstellen.
+| Taste            | Im Spiel                                                                                                               |
+| ---------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| Links tippen     | Zurücksetzen **und tarieren** (immer, auch mit Glas auf der Waage)                                                     |
+| Rechts tippen    | Infoseiten blättern: Bester Treffer, Schnellste, Runden, Stufen, letzte Runden, Akku, WLAN (falls an); nach 5 s zurück |
+| Links halten     | **Ziel ändern**: links −, rechts +, halten = schnell; nach 2 s ohne Taste übernommen                                   |
+| Rechts halten    | **Menü**                                                                                                               |
+| Beide 2 s halten | **Ausschalten** (Deep-Sleep, sobald beide Tasten losgelassen sind)                                                     |
 
-Beim Moduswechsel zeigt der Balken den Zielmodus mit drei Punkten darunter
-(Game, Duell, Standard, der Zielmodus ist gefüllt). Nach dem Loslassen
-erscheinen Name und Punkte noch einmal kurz.
+Im **Menü** blättert rechts tippen zum nächsten Punkt, links tippen ändert ihn. Links halten oder 10 s ohne
+Taste schließt das Menü.
+
+| Menüpunkt   | Links tippen                                                |
+| ----------- | ----------------------------------------------------------- |
+| Modus       | Game → Duell → Standard                                     |
+| Ziel        | öffnet den Ziel-Editor                                      |
+| Ziel in     | Gramm / Prozent                                             |
+| Zufall      | an / aus                                                    |
+| Klassik     | Klassik an bzw. zurück (siehe unten)                        |
+| Glas        | Glas festlegen: automatisch → erstes Glas → … → automatisch |
+| WLAN        | Config-AP an/aus, das Display zeigt den WLAN-Namen          |
+| Ton         | aus / leise / laut                                          |
+| Licht       | Helligkeit der LEDs in 20-%-Schritten, 0 = aus              |
+| Info        | Firmware-Version und Akku                                   |
+| Ausschalten | Deep-Sleep                                                  |
 
 ### Klassik
 
 Wer mit den Einstellungen herumgespielt hat und wieder das klassische Spiel
-will: 3,25 s halten, bis `Klassik` erscheint. Die Waage stellt dann auf
-Game-Modus, Ziel 100 g (Firmware-Standard, in Gramm statt Prozent) und
-Zufall aus. Alles andere bleibt, wie es ist.
+will: im Menü `Klassik` wählen. Die Waage stellt dann auf Game-Modus, Ziel 100 g
+(Firmware-Standard, in Gramm statt Prozent) und Zufall aus. Alles andere bleibt,
+wie es ist.
 
 Die vorherigen Einstellungen (Modus, Ziel, Prozent an/aus, Zufall an/aus)
-merkt sich die Waage, auch über Deep-Sleep und Ausschalten. Nochmal 3,25 s
-halten (der Balken zeigt dann `Zurück`) springt dorthin zurück, solange
-seitdem nichts an Modus, Ziel, Prozent oder Zufall geändert wurde, ob per
-Taster oder im Web. Wie beim Moduswechsel endet eine laufende Runde, die
-Waage tariert.
+merkt sich die Waage, auch über Deep-Sleep und Ausschalten. Nochmal `Klassik`
+(das Menü zeigt dann `Zurück`) springt dorthin zurück, solange seitdem nichts an
+Modus, Ziel, Prozent oder Zufall geändert wurde, ob per Taste oder im Web. Wie
+beim Moduswechsel endet eine laufende Runde, die Waage tariert.
 
 ### Modi
 
@@ -97,7 +116,7 @@ AP aus schaltet im Duell-Modus nur den AP ab, das Duell läuft weiter.
 | zu viel             | Zu gierig! |
 
 **Ergebnis stehen lassen:** Ein gutes Ergebnis (innerhalb des Auto-Reset-Bereichs,
-Standard ±10 %) bleibt zum Prahlen stehen, bis jemand den Taster drückt. Ein
+Standard ±10 %) bleibt zum Prahlen stehen, bis jemand eine Taste drückt. Ein
 schlechtes verschwindet, wenn das Glas abgehoben wird; die Waage tariert dabei
 die leere Waage.
 
@@ -106,27 +125,31 @@ Waage nach 1 s selbst.
 
 ### Duell
 
-Voraussetzung: Duell-Modus (0,75 s halten, bis „Duell-Modus“ erscheint). Das
+Voraussetzung: Duell-Modus (Menü → Modus). Das
 Symbol `Vs n` zeigt, wie viele andere Waagen im Duell-Modus sichtbar sind. Ist
 keine da, spielt man ganz normal solo.
 
 - Glas aufstellen → `Warte... 2/3 bereit`. Die Runde startet, sobald **alle**
   sichtbaren Waagen bereit sind. Das Ziel wird aus den Zielen der Teilnehmer
-  gewürfelt und angezeigt.
+  gewürfelt.
+- **Countdown** `3`, `2`, `1`, `Los!` (je 1 s, LEDs rot, rot, gelb, grün), dann
+  steht das Ziel da. Wer das Glas vor `Los!` abhebt, macht einen **Fehlstart**:
+  `Fehlstart!`, die Runde ist für diese Waage verloren (zählt wie Aufgeben).
 - Nach dem eigenen Trinken erscheint sofort ein vorläufiger Platz (`~2. Platz`,
   im Wechsel mit `2/3 fertig`), final dann `2. Platz!`.
-- Es gelten dieselben Regeln wie solo: gutes Ergebnis bleibt bis zum Taster,
+- Es gelten dieselben Regeln wie solo: gutes Ergebnis bleibt bis zur Taste,
   schlechtes verschwindet beim Abheben (frühestens 3 s nach dem Endergebnis).
 - **Nicht warten wollen:** Glas während `Warte...` einfach abheben und
   trinken. Die Waage spielt dann solo, die anderen warten nicht mehr auf sie.
 - Eine Waage, die nicht bereit ist (z. B. noch ihr Ergebnis zeigt), hält den Start
   auf; nach 60 s Warten spielt man solo. Ein Wechsel auf Solo wird mit `Solo!`
   angezeigt.
-- Alle Waagen müssen dieselbe Firmware haben (Protokoll v3, `0xD3`).
+- Alle Waagen brauchen dasselbe Duell-Protokoll (v3, `0xD3`). v1-Waagen ab v1.6.1
+  spielen mit; sie kennen den Countdown nicht und zeigen das Ziel sofort.
 
 ### Prozent-Ziel und Gläser
 
-Statt eines Ziels in Gramm lässt sich im Web „Ziel in Prozent“ einschalten:
+Statt eines Ziels in Gramm lässt sich im Menü oder im Web „Ziel in Prozent“ einschalten:
 Getrunken werden soll ein Anteil vom Glasinhalt, z. B. 50 %. Das gilt nur im
 Game-Modus; im Duell bleibt das Ziel in Gramm.
 
@@ -190,7 +213,7 @@ Die Werte bleiben über Deep-Sleep und Updates erhalten.
   `Schnellste Zeit!`.
 - **Im Ruhezustand:** Steht 15 s kein Glas auf der Waage, zeigt das Display je
   4 s besten Treffer, schnellste Zeit, Runden, Stufen und die letzten Runden,
-  danach 6 s das Ziel, dann wieder von vorn. Glas aufstellen oder Taster
+  danach 6 s das Ziel, dann wieder von vorn. Glas aufstellen oder Taste
   drücken bringt sofort das Ziel zurück. Abschaltbar auf der Startseite, die
   Zeiten sind im Admin-Bereich einstellbar.
 - **Im Web:** Startseite mit allen Werten und den letzten 10 Runden seit dem
@@ -198,20 +221,47 @@ Die Werte bleiben über Deep-Sleep und Updates erhalten.
 
 ### Symbole
 
-| Symbol        | Bedeutung                                   |
-| ------------- | ------------------------------------------- |
-| 🔀 oben links | Zufallsziel aktiv                           |
-| WLAN-Bogen    | Config-Access-Point läuft                   |
-| `Vs n`        | Duell-Modus, n andere Duell-Waagen sichtbar |
-| Akku          | Ladezustand                                 |
-| Akku mit `!`  | Akku unter 10 %                             |
+| Symbol         | Bedeutung                                   |
+| -------------- | ------------------------------------------- |
+| 🔀 oben links  | Zufallsziel aktiv                           |
+| WLAN-Bogen     | Config-Access-Point läuft                   |
+| `Vs n`         | Duell-Modus, n andere Duell-Waagen sichtbar |
+| Akku           | Ladezustand                                 |
+| Akku mit `!`   | Akku unter 10 %                             |
+| Akku mit Blitz | lädt per USB (voll: volles Symbol)          |
+
+Beim Einstecken und wenn der Akku voll ist, zeigt das Display kurz „Lädt“ bzw.
+„Akku voll“.
+
+### Licht und Ton
+
+| Situation                 | LEDs in der Schale                 | Buzzer                    |
+| ------------------------- | ---------------------------------- | ------------------------- |
+| Ruhe, Tara, Standard      | aus                                | –                         |
+| Duell: warten             | schwach blau                       | –                         |
+| Bereit                    | weiß                               | kurzer Ton                |
+| Duell-Countdown           | rot, rot, gelb, grün               | Ton je Zahl, hoch bei Los |
+| Fehlstart                 | rot                                | tiefer Ton                |
+| Trinken                   | blau pulsierend                    | –                         |
+| Ergebnis Perfekt          | grün                               | drei Töne                 |
+| Ergebnis Not Bad / ok     | gelbgrün / gelb                    | ein Ton                   |
+| Schüchtern / Zu gierig    | rot                                | tiefer Ton                |
+| Duell gewonnen / verloren | grün / orange (aufgegeben: rot)    | drei Töne / tiefer Ton    |
+| USB eingesteckt, lädt     | orange pulsierend (wenn sonst aus) | aufsteigend               |
+| Akku voll                 | 60 s grün                          | zwei Töne                 |
+| Akku schwach              | aus                                | zwei tiefe Töne           |
+
+Ton und Licht lassen sich fein einstellen: am Gerät im Menü Lautstärke (aus/leise/laut) und Helligkeit, im
+Admin-Bereich zusätzlich jedes Ereignis einzeln (Ton: Tastenklick, Start-Signal, Ergebnis, USB/Laden, Akku
+schwach; Licht: Spielphase und Ergebnis, Duell-Countdown, Ladeanzeige). Standard: alles an, laut, Licht 60 %.
 
 ### Energie
 
 - Nach `Deep-Sleep`-Minuten ohne Gewichtsänderung oder Tastendruck schläft die
   Waage, in jedem Zustand. Ausnahmen: der Config-AP läuft oder die eigene
   Duell-Runde ist noch nicht entschieden.
-- Aufwecken mit dem Taster. Im Duell-Modus ist der Funk danach sofort wieder
+- Ausschalten von Hand: beide Tasten 2 s halten oder Menü → Ausschalten.
+- Aufwecken mit einer der Tasten. Im Duell-Modus ist der Funk danach sofort wieder
   an, der Config-AP bleibt aus.
 - Der Config-AP geht nach `AP-Auto-Aus` Minuten ohne Web-Zugriff aus. Im
   Duell-Modus läuft der Funk weiter.
@@ -220,7 +270,7 @@ Die Werte bleiben über Deep-Sleep und Updates erhalten.
 
 ## Weboberfläche
 
-1. 2 s halten, das Display zeigt den WLAN-Namen (`100-Waage-XXXX`, eindeutig pro Waage).
+1. Menü (rechts halten) → WLAN, das Display zeigt den WLAN-Namen (`100-Waage-XXXX`, eindeutig pro Waage).
 2. Mit dem Handy verbinden (offenes WLAN), die Seite öffnet sich als Captive
    Portal, sonst `http://192.168.4.1` bzw. `http://waage.local` aufrufen.
 
@@ -231,7 +281,7 @@ Festlegen und „wäre X g drin“ für jedes Glas, dazu die Statistik. Änderun
 während einer laufenden Runde ab der nächsten).
 
 **Admin** (Passwort, Standard `admin`): WLAN-Name, Toleranz, Auto-Reset-Bereich, Tauschzeit,
-Timeouts, Auto-Zero, Taster-Zeiten, Zeiten der Statistik-Anzeige, Passwort; alles ohne
+Timeouts, Auto-Zero, Haltezeit der Tasten, Ton und Licht je Ereignis, Zeiten der Statistik-Anzeige, Passwort; alles ohne
 Neustart. Außerdem:
 
 - **Akku vorhanden:** für Waagen ohne Akku (Netzbetrieb) ausschalten; dann
@@ -258,8 +308,8 @@ dem alten Speicherformat übernommen.
 
 ## Build
 
-Feste Versionen (ESP32-Core 3.3.12, Bibliotheken) stehen im Profil
-`c3` in `firmware/waage/sketch.yaml`.
+Feste Versionen (ESP32-Core 3.3.12, Bibliotheken) stehen in
+`firmware/waage/sketch.yaml` (Profil `c3`).
 
 ```bash
 ./firmware/tools/gen_version.sh              # Firmware-Version aus git describe
@@ -267,8 +317,8 @@ arduino-cli compile --profile c3 firmware/waage
 arduino-cli upload  --profile c3 -p /dev/ttyACM0 firmware/waage
 ```
 
-Alternativ per Docker (ohne lokale Installation): `./firmware/compile.sh` →
-`firmware/build/waage.ino.bin`.
+Alternativ per Docker (ohne lokale Installation): `./firmware/compile.sh` → `firmware/build/waage.ino.bin`.
+Das `.bin` läuft nur auf Rev. 2; Firmware für Rev.-1-Waagen kommt aus dem Zweig `v1`.
 
 ## Tests
 

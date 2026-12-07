@@ -1,5 +1,5 @@
 #pragma once
-#include "button_core.h"
+#include "keys_core.h"
 #include <stddef.h>
 #include <stdint.h>
 
@@ -54,8 +54,27 @@ struct Config {
   uint8_t statsAfterS;  // [s] ohne Glas bis zur ersten Statistik
   uint8_t statsGoalS;   // [s] Anzeigedauer des Ziels in der Rotation
   uint8_t statsStepS;   // [s] Anzeigedauer je Statistik-Bildschirm
-  uint16_t holdTaraMs;  // [ms] Taster: kuerzer = Tara, ab hier Moduswechsel
-  uint16_t holdStepMs;  // [ms] Taster: Breite jeder weiteren Zone
+  uint16_t holdMs;      // [ms] Tasten: ab hier gilt Beruehren als Halten
+  uint8_t soundLevel;   // Buzzer: 0 aus, 1 leise, 2 laut
+  uint8_t soundMask;    // SND_*: welche Ereignisse klingen
+  uint8_t ledLevel;     // [%] Helligkeit der LEDs, 0 = aus
+  uint8_t ledMask;      // LED_*: welche Anzeigen leuchten
+};
+
+// Ereignisse fuer Ton und Licht (einzeln abschaltbar)
+enum SoundBit : uint8_t {
+  SND_KEYS = 1u << 0,    // Beruehren, Halten erreicht
+  SND_START = 1u << 1,   // Bereit, Duell-Countdown
+  SND_RESULT = 1u << 2,  // Ergebnis, Duell-Platz
+  SND_CHARGE = 1u << 3,  // USB eingesteckt, Akku voll
+  SND_LOWBATT = 1u << 4, // Akku schwach
+  SND_ALL = 0x1F
+};
+enum LedBit : uint8_t {
+  LED_GAME = 1u << 0,      // Spielphase und Ergebnis
+  LED_COUNTDOWN = 1u << 1, // Duell-Countdown
+  LED_CHARGE = 1u << 2,    // Laden / voll
+  LED_ALL = 0x07
 };
 
 // Bereiche (gelten fuer sanitize und validate)
@@ -74,17 +93,14 @@ constexpr uint8_t STATS_GOAL_DEFAULT = 6, STATS_STEP_DEFAULT = 4;
 constexpr uint8_t GOAL_PCT_MIN = 1, GOAL_PCT_MAX = 100;
 constexpr uint8_t GOAL_PCT_DEFAULT = 50, RANDOM_MIN_PCT_DEFAULT = 20;
 constexpr uint8_t GLASS_SWAP_MAX = 60, GLASS_SWAP_DEFAULT = 5;
-constexpr uint16_t HOLD_TARA_MIN = 300, HOLD_TARA_MAX = 3000,
-                   HOLD_TARA_DEFAULT = button::DEFAULT_TARA_MS;
-constexpr uint16_t HOLD_STEP_MIN = 500, HOLD_STEP_MAX = 3000,
-                   HOLD_STEP_DEFAULT = button::DEFAULT_STEP_MS;
-static_assert(HOLD_TARA_MIN <= HOLD_TARA_DEFAULT &&
-                  HOLD_TARA_DEFAULT <= HOLD_TARA_MAX &&
-                  HOLD_STEP_MIN <= HOLD_STEP_DEFAULT &&
-                  HOLD_STEP_DEFAULT <= HOLD_STEP_MAX,
-              "Taster-Defaults ausserhalb der Bereiche");
-static_assert(HOLD_TARA_MIN >= button::OVERLAY_MS,
-              "Haltebalken soll nicht erst nach der Tara-Zone erscheinen");
+constexpr uint16_t HOLD_MIN = 300, HOLD_MAX = 1500,
+                   HOLD_DEFAULT = keys::DEFAULT_HOLD_MS;
+static_assert(HOLD_MIN <= HOLD_DEFAULT && HOLD_DEFAULT <= HOLD_MAX,
+              "Haltezeit-Default ausserhalb des Bereichs");
+static_assert(HOLD_MIN > keys::OVERLAY_MS && HOLD_MAX < keys::BOTH_MS,
+              "Haltezeit muss zwischen Balken und beiden Tasten liegen");
+constexpr uint8_t SOUND_LEVEL_MAX = 2, SOUND_LEVEL_DEFAULT = 2;
+constexpr uint8_t LED_LEVEL_MAX = 100, LED_LEVEL_DEFAULT = 60;
 
 Config defaults();
 
@@ -97,8 +113,9 @@ Config defaults();
 // (sonst 0). battDividerRatio 1..6 (sonst 2). scaleMode 0..2 (sonst Game).
 // statsAfterS 1..255 (sonst 15), statsGoalS/statsStepS 1..60 (sonst 6/4).
 // goalPct 1..100 (sonst 50), randomMinPct auf [1, goalPct] geklemmt.
-// glassSwapMin 0..60 (sonst 5). holdTaraMs 300..3000 (sonst 750),
-// holdStepMs 500..3000 (sonst 1250).
+// glassSwapMin 0..60 (sonst 5). holdMs 300..1500 (sonst 600). soundLevel
+// 0..2 (sonst 2), ledLevel 0..100 (sonst 60), unbekannte Bits in soundMask
+// und ledMask werden geloescht.
 // Strings werden terminiert; leere oder nicht druckbare SSID → Default-SSID,
 // leeres Passwort → "admin" (kurze alte Passwoerter bleiben erhalten).
 // Liefert true, wenn etwas korrigiert wurde.
@@ -144,7 +161,8 @@ enum Change : uint32_t {
   CH_AUTOZERO = 1u << 9, // autoZero*
   CH_BATT = 1u << 10,    // battDividerRatio, batteryPresent
   CH_STATS = 1u << 11,   // statsRotation, statsAfterS/GoalS/StepS
-  CH_BUTTON = 1u << 12,  // holdTaraMs, holdStepMs
+  CH_BUTTON = 1u << 12,  // holdMs
+  CH_OUTPUT = 1u << 13,  // soundLevel, soundMask, ledLevel, ledMask
 };
 uint32_t diff(const Config &a, const Config &b);
 

@@ -1,5 +1,5 @@
 #pragma once
-#include "button_core.h"
+#include "charge_core.h"
 #include "config_core.h"
 #include "game_core.h"
 #include "stats_core.h"
@@ -26,8 +26,8 @@ constexpr uint32_t TOAST_MS = 1500;
 constexpr int MODE_DOTS = 3; // Game, Duell, Standard
 constexpr int BAR_W = 128;   // Haltebalken ueber cancelMs
 
-// Breite des Haltebalkens fuer ms (0..BAR_W, ab cancelMs voll).
-uint8_t barPx(uint32_t ms, const button::Timing &t);
+// Breite des Haltebalkens fuer ms (0..BAR_W, ab targetMs voll).
+uint8_t barPx(uint32_t ms, uint32_t targetMs);
 
 enum class Kind : uint8_t {
   Text, // Textzeilen (+ ggf. Symbole)
@@ -47,36 +47,17 @@ struct Frame {
   bool duelIcon; // Duell-Modus, auch mit 0 Gegnern
   uint8_t peers;
   bool apIcon;
-  bool lowBatt; // Akku-Warnung: Akkusymbol mit "!" statt Fuellung
+  bool lowBatt;       // Akku-Warnung: Akkusymbol mit "!" statt Fuellung
+  uint8_t battCharge; // 0 = kein USB, 1 = laedt (Blitz), 2 = voll
   // Modus-Punkte (Game, Duell, Standard) unter einer Zeile in Groesse 1:
   // 0 = keine, sonst 1 + Position des gefuellten Punkts
   uint8_t modeDots;
   uint8_t barPx;     // Hold: gefuellte Breite 0..BAR_W
-  uint8_t tickPx[3]; // Hold: Marken bei Mode, Radio, Classic
   uint8_t animFrame; // Anim: 0..4
 };
 
 // Byteweiser Vergleich; build() initialisiert jedes Frame vollstaendig mit 0.
 bool sameFrame(const Frame &a, const Frame &b);
-
-struct Status {
-  bool apOn;
-  int peers;      // sichtbare Duell-Waagen (nur im Duell-Modus relevant)
-  bool battShown; // Akku angeschlossen
-  int battPercent;
-  bool battLow;
-  cfg::ScaleMode mode;
-  const stats::Tracker *stats; // nullptr = keine Statistik
-  bool statsRotation;          // Info-Rotation im Ruhezustand
-  uint32_t statsAfterMs;       // ohne Glas bis zur ersten Statistik
-  uint32_t statsGoalMs;        // Ziel in der Rotation
-  uint32_t statsStepMs;        // je Statistik-Bildschirm
-  stats::Achievement ach;      // Erfolg der Runde achSeq (View::roundSeq)
-  uint32_t achSeq;
-  // Klassik-Zone: true = "Zurück" in classicMode, false = "Klassik" (Game)
-  bool classicBack;
-  cfg::ScaleMode classicMode;
-};
 
 // Statistik-Bildschirme der Info-Rotation (nach dem Ziel, in dieser Folge)
 enum class StatsScreen : uint8_t {
@@ -88,22 +69,33 @@ enum class StatsScreen : uint8_t {
   Recent // nur mit Verlauf
 };
 
+struct Status {
+  bool apOn;
+  int peers;      // sichtbare Duell-Waagen (nur im Duell-Modus relevant)
+  bool battShown; // Akku angeschlossen
+  int battPercent;
+  bool battLow;
+  charge::State charge; // Ladestatus (Rev. 2), sonst Unknown
+  cfg::ScaleMode mode;
+  const stats::Tracker *stats; // nullptr = keine Statistik
+  bool statsRotation;          // Info-Rotation im Ruhezustand
+  uint32_t statsAfterMs;       // ohne Glas bis zur ersten Statistik
+  uint32_t statsGoalMs;        // Ziel in der Rotation
+  uint32_t statsStepMs;        // je Statistik-Bildschirm
+  stats::Achievement ach;      // Erfolg der Runde achSeq (View::roundSeq)
+  uint32_t achSeq;
+  // Info-Seite (rechte Taste): diese Statistik statt Spiel, None = keine
+  StatsScreen info;
+};
+
 struct Hold {
-  bool active; // Taster gedrueckt und >= OVERLAY_MS
-  button::Zone zone;
-  uint32_t heldMs;
-  button::Timing timing; // Zonengrenzen fuer Balken und Marken
+  bool active;       // Taste(n) gehalten, Balken zeigen
+  const char *label; // was beim Erreichen passiert (UTF-8), z. B. "Menü"
+  uint32_t heldMs, targetMs;
 };
 
 // Anzeigename eines Modus (UTF-8), z. B. "Duell-Modus".
 const char *modeName(cfg::ScaleMode m);
-
-// Aktionstext beim Loslassen in der jeweiligen Zone (UTF-8):
-// Short "Tara", Mode Name des naechsten Modus (Game → Duell → Standard),
-// Radio "AP aus" / "AP an", Classic "Klassik" / "Zurück" (classicBack),
-// Cancel "Abbrechen".
-const char *holdLabel(button::Zone z, cfg::ScaleMode mode, bool apOn,
-                      bool classicBack = false);
 
 // Texte der Bewertung (UTF-8), z. B. "Schüchtern".
 const char *ratingText(game::Rating r);

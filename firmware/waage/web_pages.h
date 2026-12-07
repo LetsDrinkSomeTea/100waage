@@ -271,9 +271,20 @@ input[type=file]::file-selector-button{font:inherit;margin-right:10px;padding:7p
 <label class="sw"><span>Auto-Zero<i>Nullabgleich, wenn die Waage stabil leer ist</i></span><input type="checkbox" name="autoZeroEnabled"></label>
 <div class="gruppe"><label class="r"><span>Gilt als leer bis</span><span class="ein"><input type="number" step="0.1" name="autoZeroThreshold"><span>g</span></span></label>
 <label class="r"><span>Stabil leer für</span><span class="ein"><input type="number" min="1" max="60" name="autoZeroDelay"><span>s</span></span></label></div></fieldset>
-<fieldset><legend>Taster</legend>
-<label class="r"><span>Tara bis<i>Kürzer drücken tariert, länger halten wechselt den Modus (0,3–3)</i></span><span class="ein"><input type="number" step="0.05" min="0.3" max="3" name="holdTaraS"><span>s</span></span></label>
-<label class="r"><span>Je weitere Stufe<i>Haltezeit für Modus, AP und Klassik, danach Abbruch (0,5–3)</i></span><span class="ein"><input type="number" step="0.05" min="0.5" max="3" name="holdStepS"><span>s</span></span></label></fieldset>
+<fieldset><legend>Tasten</legend>
+<label class="r"><span>Haltezeit<i>Ab dieser Dauer gilt ein Tipp als Halten: links Ziel ändern, rechts Menü (0,3–1,5)</i></span><span class="ein"><input type="number" step="0.05" min="0.3" max="1.5" name="holdS"><span>s</span></span></label></fieldset>
+<fieldset><legend>Ton</legend>
+<label class="r"><span>Lautstärke<i>0 = aus, 1 = leise, 2 = laut</i></span><span class="ein"><input type="number" min="0" max="2" name="soundLevel"></span></label>
+<div class="gruppe"><label class="sw"><span>Tastenklick</span><input type="checkbox" name="sndKeys"></label>
+<label class="sw"><span>Start-Signal<i>Bereit und Duell-Countdown</i></span><input type="checkbox" name="sndStart"></label>
+<label class="sw"><span>Ergebnis</span><input type="checkbox" name="sndResult"></label>
+<label class="sw"><span>USB und Laden</span><input type="checkbox" name="sndCharge"></label>
+<label class="sw"><span>Akku schwach</span><input type="checkbox" name="sndLowBatt"></label></div></fieldset>
+<fieldset><legend>Licht</legend>
+<label class="r"><span>Helligkeit<i>0 = aus (0–100)</i></span><span class="ein"><input type="number" min="0" max="100" step="20" name="ledLevel"><span>%</span></span></label>
+<div class="gruppe"><label class="sw"><span>Spielphase und Ergebnis</span><input type="checkbox" name="ledGame"></label>
+<label class="sw"><span>Duell-Countdown</span><input type="checkbox" name="ledCountdown"></label>
+<label class="sw"><span>Ladeanzeige</span><input type="checkbox" name="ledCharge"></label></div></fieldset>
 <fieldset><legend>Energie</legend>
 <label class="r"><span>Deep-Sleep nach<i>Ohne Aktivität, 0 = nie</i></span><span class="ein"><input type="number" min="0" max="255" name="sleepTimeout"><span>min</span></span></label>
 <label class="sw"><span>Akku vorhanden<i>Aus bei Netzbetrieb: keine Akkumessung, kein Akkusymbol</i></span><input type="checkbox" name="batteryPresent"></label></fieldset>

@@ -17,7 +17,7 @@ Stand nach dem Review (2026-12-07):
 
 ## Pinbelegung ESP32-C3 (Rev. 2)
 
-Die Firmware in `firmware/` ist noch für den Aufbau mit ESP32-C3 Super Mini (Rev. 1) geschrieben. Für Rev. 2 gilt:
+Die Firmware übernimmt diese Pins aus `firmware/waage/board.h` (Build-Profil `c3`).
 
 | Funktion             | GPIO    | Netz                | Hinweis                                                    |
 | -------------------- | ------- | ------------------- | ---------------------------------------------------------- |
@@ -25,7 +25,7 @@ Die Firmware in `firmware/` ist noch für den Aufbau mit ESP32-C3 Super Mini (Re
 | HX711 DAT / CLK      | 7 / 6   | HX_DAT / HX_CLK     | CLK im Deep-Sleep per GPIO-Hold high halten                |
 | Touch links / rechts | 5 / 1   | TOUCH_L / TOUCH_R   | TTP223, aktiv high, Wake-up-Quelle                         |
 | Akkuspannung (ADC)   | 0       | BAT_SENSE           | Spannungsteiler                                            |
-| Laden / voll         | 3 / 20  | CHRG_IO / STDBY_IO  | aktiv low (TP4056 über Teiler), ohne USB beide high        |
+| Laden / voll         | 3 / 20  | CHRG_IO / STDBY_IO  | aktiv low (TP4056 über Teiler), ohne USB beide low         |
 | LED-Versorgung       | 2       | LED_EN              | low = WS2812 an (R19 hält GPIO2 beim Reset high, LEDs aus) |
 | LED-Daten            | 4       | LED_DIN             | 2× WS2812                                                  |
 | Buzzer               | 10      | Buzzer              | high = an, R28 Pull-down                                   |

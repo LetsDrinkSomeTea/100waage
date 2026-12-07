@@ -1,10 +1,15 @@
 #include "app.h"
 #include "battery.h"
-#include "button_core.h"
+#include "board.h"
+#include "buzzer.h"
+#include "charge.h"
 #include "config.h"
 #include "duell.h"
 #include "game_core.h"
 #include "glass.h"
+#include "keys_core.h"
+#include "leds.h"
+#include "menu_core.h"
 #include "power_core.h"
 #include "radio.h"
 #include "scale.h"
@@ -23,10 +28,6 @@
 constexpr bool RESET_CONFIG_ENABLED =
     false; // Werksreset: Taster beim Einschalten 3 s halten
 
-constexpr int PIN_OLED_SDA = 8;
-constexpr int PIN_OLED_SCL = 9;
-constexpr int PIN_BTN = 5;
-
 constexpr uint32_t SENSOR_GRACE_MS =
     2000; // so lange nach dem Start keine Fehlermeldung
 constexpr uint32_t AP_NAME_TOAST_MS = 3000;
@@ -35,7 +36,13 @@ constexpr uint32_t CAL_ERROR_SHOW_MS =
 
 static game::Game theGame;
 static scale::Calibrator cal;
-static button::Button btn;
+static keys::Pad pad;                // Touch-Tasten links/rechts
+static menu::Controller ctl;         // Spiel, Info-Seiten, Menue, Ziel-Editor
+static bool powerOffPending = false; // schlafen, sobald beide Tasten frei sind
+// fuer Toene bei Wechseln
+static game::Screen lastScreen = game::Screen::IdleGame;
+static int8_t lastCountdown = -1;
+static bool lastLowBatt = false;
 static power::SleepPolicy sleepPolicy;
 static ui::Model uiModel;
 static uint32_t bootAt = 0;
@@ -49,6 +56,9 @@ static stats::Achievement lastAch = stats::Achievement::None;
 static uint32_t lastAchSeq = 0;
 
 static uint32_t randomWord(void *) { return esp_random(); }
+
+// Taste beruehrt (TTP223, aktiv high)
+static bool keyDown(int pin) { return digitalRead(pin) == HIGH; }
 
 static float stableSpreadFor(const cfg::Config &c) {
   float s = c.tolerance / 5.0f;
@@ -146,7 +156,9 @@ static ApplyResult applyConfig(cfg::Config next, bool fromWeb,
   if (ch & cfg::CH_BATT)
     battery_configure(c.batteryPresent, c.battDividerRatio);
   if (ch & cfg::CH_BUTTON)
-    btn.setTiming(button::makeTiming(c.holdTaraMs, c.holdStepMs));
+    pad.setHoldMs(c.holdMs);
+  if (ch & cfg::CH_OUTPUT)
+    buzzer_configure(c.soundLevel, c.soundMask);
   if (ch & cfg::CH_SCALE)
     scale_core().setFactor(c.scaleFactor);
   if ((ch & cfg::CH_SSID) && radio_apOn()) {
@@ -206,50 +218,155 @@ static void toggleClassic(uint32_t now) {
     uiModel.modeToast(n.scaleMode, millis());
 }
 
-// Was "Klassik" beim Loslassen taete (fuer den Haltetext): zurueck, und in
-// welchen Modus.
-static bool classicBack(const cfg::Config &c, cfg::ScaleMode *target) {
-  const cfg::ClassicBackup &b = config_classicBackup();
-  if (cfg::classicAction(c, b) == cfg::ClassicAction::Back) {
-    *target = cfg::restoreClassic(c, b).scaleMode;
-    return true;
-  }
-  *target = cfg::ScaleMode::Game;
-  return false;
+// ── Bedienung ─────────────────────────────────────────────────────────────────
+
+static void nextMode() {
+  cfg::Config n = config_get();
+  n.scaleMode = cfg::nextMode(n.scaleMode);
+  app_applyConfig(n, false);
+  uiModel.modeToast(n.scaleMode, millis());
 }
 
-// ── Taster ────────────────────────────────────────────────────────────────────
+static void toggleWifi(uint32_t now) {
+  if (radio_apOn()) {
+    radio_stopAP();
+    syncRadio(config_get()); // Funk bleibt nur im Duell-Modus an
+    uiModel.toast("WLAN aus", now);
+  } else {
+    radio_startAP(config_get());
+    uiModel.toast(radio_apName(), millis(), AP_NAME_TOAST_MS);
+  }
+}
 
-static void handleButton(button::Zone z, uint32_t now) {
-  switch (z) {
-  case button::Zone::Short:
+// Glas festlegen: automatisch → jedes Glas der Liste → automatisch
+static void nextGlass() {
+  const glass::List &l = glass_list();
+  const uint16_t cur = theGame.detector().manual();
+  uint16_t next = l.count() > 0 ? l.at(0).id : 0;
+  if (cur != 0) {
+    next = 0;
+    for (int i = 0; i + 1 < l.count(); i++)
+      if (l.at(i).id == cur)
+        next = l.at(i + 1).id;
+  }
+  app_glassSelect(next);
+}
+
+static menu::Ctx menuCtx(const cfg::Config &c) {
+  menu::Ctx x = {};
+  const game::Phase p = theGame.phase();
+  x.idle = (p == game::Phase::Idle || p == game::Phase::Result) &&
+           !cal.active() && !otaActive && !otaDone && !powerOffPending;
+  x.canPlay = cfg::playsGame(c.scaleMode);
+  x.percent = cfg::percentGoal(c);
+  x.goal = x.percent ? (float)c.goalPct : c.goal;
+  x.goalMin = x.percent ? (float)cfg::GOAL_PCT_MIN : c.tolerance + 1.0f;
+  x.goalMax = x.percent ? (float)cfg::GOAL_PCT_MAX : cfg::GOAL_MAX;
+  x.hasRecent = stats_tracker().recentCount() > 0;
+  x.apOn = radio_apOn();
+  x.soundLevel = c.soundLevel;
+  x.ledLevel = c.ledLevel;
+  return x;
+}
+
+static void handleAction(const menu::Action &a, uint32_t now) {
+  if (a.suppress)
+    pad.suppress();
+  cfg::Config n = config_get();
+  switch (a.act) {
+  case menu::Act::None:
+    break;
+  case menu::Act::Tare:
     resetGame(now);
     break;
-  case button::Zone::Mode: {
-    cfg::Config n = config_get();
-    n.scaleMode = cfg::nextMode(n.scaleMode);
+  case menu::Act::NextMode:
+    nextMode();
+    break;
+  case menu::Act::SetGoal:
+    if (cfg::percentGoal(n))
+      n.goalPct = (uint8_t)(a.value + 0.5f);
+    else
+      n.goal = a.value;
     app_applyConfig(n, false);
-    uiModel.modeToast(n.scaleMode, millis());
     break;
-  }
-  case button::Zone::Radio:
-    if (radio_apOn()) {
-      radio_stopAP();
-      syncRadio(config_get()); // Funk bleibt nur im Duell-Modus an
-      uiModel.toast("AP aus", now);
-    } else {
-      radio_startAP(config_get());
-      uiModel.toast(radio_apName(), millis(), AP_NAME_TOAST_MS);
-    }
+  case menu::Act::ToggleGoalUnit:
+    n.goalPercent = !n.goalPercent;
+    app_applyConfig(n, false);
     break;
-  case button::Zone::Classic:
+  case menu::Act::ToggleRandom:
+    n.randomModeEnabled = !n.randomModeEnabled;
+    app_applyConfig(n, false);
+    break;
+  case menu::Act::Classic:
     toggleClassic(now);
     break;
-  case button::Zone::Cancel:
-    uiModel.toast("Abgebrochen", now);
+  case menu::Act::NextGlass:
+    nextGlass();
     break;
-  case button::Zone::None:
+  case menu::Act::ToggleWifi:
+    toggleWifi(now);
     break;
+  case menu::Act::SetSound:
+    n.soundLevel = (uint8_t)a.value;
+    app_applyConfig(n, false);
+    break;
+  case menu::Act::SetLight:
+    n.ledLevel = (uint8_t)a.value;
+    app_applyConfig(n, false);
+    break;
+  case menu::Act::PowerOff:
+    powerOffPending = true; // erst nach dem Loslassen, sonst weckt die Taste
+    break;
+  }
+}
+
+static void handleKeys(const cfg::Config &c, uint32_t now) {
+  const keys::Ev e =
+      pad.update(keyDown(pins::KEY_L), keyDown(pins::KEY_R), now);
+  if (pad.takeEdge())
+    sleepPolicy.activity(now);
+  if (pad.takePress())
+    buzzer_play(sound::Cue::Click, now);
+  if ((e == keys::Ev::HoldL || e == keys::Ev::HoldR || e == keys::Ev::Both) &&
+      ctl.state() != menu::State::GoalEdit)
+    buzzer_play(sound::Cue::Hold, now);
+  const menu::Ctx x = menuCtx(c);
+  handleAction(ctl.onKey(e, x, now), now);
+  handleAction(ctl.tick(menuCtx(config_get()), now), now);
+}
+
+// Toene bei Wechseln im Spiel und am Akku
+static void gameSounds(uint32_t now) {
+  const game::View &v = theGame.view();
+  if (v.screen != lastScreen) {
+    if (v.screen == game::Screen::Ready)
+      buzzer_play(sound::Cue::Ready, now);
+    else if (v.screen == game::Screen::FalseStart)
+      buzzer_play(sound::Cue::Bad, now);
+  }
+  if (v.screen == game::Screen::DuelStart && v.countdown != lastCountdown &&
+      v.countdown >= 0)
+    buzzer_play(v.countdown == 0 ? sound::Cue::Go : sound::Cue::Count, now);
+  lastScreen = v.screen;
+  lastCountdown = v.countdown;
+
+  const batt::Gauge &g = battery_gauge();
+  const bool low =
+      battery_present() && g.valid() && g.low() && !charge::usb(charge_state());
+  if (low && !lastLowBatt)
+    buzzer_play(sound::Cue::LowBatt, now);
+  lastLowBatt = low;
+}
+
+static sound::Cue roundCue(const game::View &v) {
+  switch (v.rating) {
+  case game::Rating::Perfect:
+    return sound::Cue::Good;
+  case game::Rating::NotBad:
+  case game::Rating::Ok:
+    return sound::Cue::Ok;
+  default:
+    return sound::Cue::Bad;
   }
 }
 
@@ -571,6 +688,7 @@ void app_writeStatus(web::JsonWriter &j) {
   j.key("radio").flag(radio_isOn());
   j.key("ap").flag(radio_apOn());
   j.key("scaleOk").flag(scale_ok());
+  j.key("charge").str(charge::key(charge_state()));
   j.key("battery");
   const batt::Gauge &g = battery_gauge();
   if (battery_present() && g.valid()) {
@@ -637,6 +755,153 @@ static bool systemScreen(uint32_t now, const char *sys[3]) {
   return false;
 }
 
+// Text beim Halten oder nullptr (dann kein Balken)
+static const char *holdLabel(keys::Holding w, const menu::Ctx &x) {
+  const menu::State st = ctl.state();
+  const bool game = st == menu::State::Game || st == menu::State::Info;
+  switch (w) {
+  case keys::Holding::Both:
+    return "Ausschalten";
+  case keys::Holding::L:
+    if (st == menu::State::Menu)
+      return "Schließen";
+    return game && x.idle && x.canPlay ? "Ziel ändern" : nullptr;
+  case keys::Holding::R:
+    return game && x.idle ? "Menü" : nullptr;
+  case keys::Holding::None:
+    break;
+  }
+  return nullptr;
+}
+
+static void fmtGoal(const menu::Ctx &x, float v, char *out, size_t n) {
+  if (x.percent)
+    snprintf(out, n, "%d %%", (int)(v + 0.5f));
+  else
+    snprintf(out, n, "%.1f g", v);
+}
+
+static void batteryLine(char *out, size_t n) {
+  const batt::Gauge &g = battery_gauge();
+  const char *chg = charge_state() == charge::State::Charging ? ", lädt"
+                    : charge_state() == charge::State::Full   ? ", voll"
+                                                              : "";
+  if (battery_present() && g.valid())
+    snprintf(out, n, "%.2f V%s", g.voltage(), chg);
+  else
+    snprintf(out, n, "%s", *chg ? chg + 2 : "kein Akku");
+}
+
+// Menue-, Editor- und Info-Bildschirm als Textzeilen; false = keiner
+static bool menuScreen(const cfg::Config &c, const menu::Ctx &x,
+                       ui::StatsScreen *stats, const char *out[3],
+                       char buf[2][40]) {
+  out[0] = out[1] = out[2] = nullptr;
+  *stats = ui::StatsScreen::None;
+  switch (ctl.state()) {
+  case menu::State::Game:
+    return false;
+  case menu::State::GoalEdit: {
+    char v[16];
+    fmtGoal(x, ctl.editValue(), v, sizeof v);
+    snprintf(buf[0], 40, "- %s +", v);
+    out[0] = "Ziel";
+    out[1] = buf[0];
+    return true;
+  }
+  case menu::State::Info:
+    switch (ctl.page()) {
+    case menu::Page::Best:
+      *stats = ui::StatsScreen::Best;
+      return false;
+    case menu::Page::Fastest:
+      *stats = ui::StatsScreen::Fastest;
+      return false;
+    case menu::Page::Rounds:
+      *stats = ui::StatsScreen::Rounds;
+      return false;
+    case menu::Page::Levels:
+      *stats = ui::StatsScreen::Levels;
+      return false;
+    case menu::Page::Recent:
+      *stats = ui::StatsScreen::Recent;
+      return false;
+    case menu::Page::Battery: {
+      const batt::Gauge &g = battery_gauge();
+      if (battery_present() && g.valid())
+        snprintf(buf[0], 40, "Akku %d %%", g.percent());
+      else
+        snprintf(buf[0], 40, "Akku");
+      batteryLine(buf[1], 40);
+      out[0] = buf[0];
+      out[1] = buf[1];
+      return true;
+    }
+    case menu::Page::Wifi:
+      out[0] = "WLAN";
+      out[1] = radio_apName();
+      return true;
+    }
+    return false;
+  case menu::State::Menu:
+    break;
+  }
+  const menu::Item it = ctl.item();
+  out[0] = menu::itemTitle(it);
+  out[1] = buf[0];
+  buf[0][0] = 0;
+  switch (it) {
+  case menu::Item::Mode:
+    out[1] = ui::modeName(c.scaleMode);
+    break;
+  case menu::Item::Goal:
+    if (x.canPlay)
+      fmtGoal(x, x.goal, buf[0], 40);
+    else
+      out[1] = "nur Game/Duell";
+    break;
+  case menu::Item::GoalUnit:
+    out[1] = c.goalPercent ? "Prozent" : "Gramm";
+    break;
+  case menu::Item::Random:
+    out[1] = c.randomModeEnabled ? "an" : "aus";
+    break;
+  case menu::Item::Classic: {
+    const cfg::ClassicAction a = cfg::classicAction(c, config_classicBackup());
+    out[1] = a == cfg::ClassicAction::Back      ? "L: zurück"
+             : a == cfg::ClassicAction::Already ? "aktiv"
+                                                : "L: an";
+    break;
+  }
+  case menu::Item::Glass: {
+    const glass::Glass *g = glass_list().find(theGame.detector().manual());
+    out[1] = g ? g->name : "automatisch";
+    break;
+  }
+  case menu::Item::Wifi:
+    out[1] = radio_apOn() ? radio_apName() : "aus";
+    break;
+  case menu::Item::Sound:
+    out[1] = menu::soundName(c.soundLevel);
+    break;
+  case menu::Item::Light:
+    if (c.ledLevel == 0)
+      out[1] = "aus";
+    else
+      snprintf(buf[0], 40, "%u %%", (unsigned)c.ledLevel);
+    break;
+  case menu::Item::Info:
+    snprintf(buf[0], 40, "%s", FW_VERSION);
+    batteryLine(buf[1], 40);
+    out[2] = buf[1];
+    break;
+  case menu::Item::PowerOff:
+    out[1] = "L: jetzt";
+    break;
+  }
+  return true;
+}
+
 static void render(const cfg::Config &c, uint32_t now) {
   const batt::Gauge &g = battery_gauge();
   ui::Status st = {};
@@ -647,6 +912,7 @@ static void render(const cfg::Config &c, uint32_t now) {
   st.battShown = battery_present() && g.valid();
   st.battPercent = g.percent();
   st.battLow = battery_present() && g.valid() && g.low();
+  st.charge = charge_state();
   st.mode = c.scaleMode;
   st.stats = &stats_tracker();
   st.statsRotation = c.statsRotation;
@@ -655,17 +921,26 @@ static void render(const cfg::Config &c, uint32_t now) {
   st.statsStepMs = c.statsStepS * 1000u;
   st.ach = lastAch;
   st.achSeq = lastAchSeq;
-  // nur fuer den Haltetext gebraucht; sonst bleibt Game/false
-  st.classicBack = btn.overlay(now) && classicBack(c, &st.classicMode);
 
+  const menu::Ctx x = menuCtx(c);
+  const keys::Progress p = pad.progress(now);
   ui::Hold h = {};
-  h.active = btn.overlay(now);
-  h.zone = btn.zone(now);
-  h.heldMs = btn.heldMs(now);
-  h.timing = btn.timing();
+  h.label = holdLabel(p.what, x);
+  h.active = h.label != nullptr;
+  h.heldMs = p.heldMs;
+  h.targetMs = p.targetMs;
 
   const char *sys[3];
+  char buf[2][40];
   bool hasSys = systemScreen(now, sys);
+  if (!hasSys && powerOffPending) {
+    sys[0] = "Aus";
+    sys[1] = "Tasten loslassen";
+    sys[2] = nullptr;
+    hasSys = true;
+  }
+  if (!hasSys)
+    hasSys = menuScreen(c, x, &st.info, sys, buf);
   ui_render(uiModel.build(theGame.view(), st, h, hasSys ? sys : nullptr, now),
             now);
 }
@@ -675,8 +950,11 @@ static void render(const cfg::Config &c, uint32_t now) {
 static void enterDeepSleep() {
   radio_stop(); // verlaesst eine finale Runde und sendet das vorher
   ui_off();
+  leds_off();
+  buzzer_off();
   scale_powerDown();
-  esp_deep_sleep_enable_gpio_wakeup(1ULL << PIN_BTN, ESP_GPIO_WAKEUP_GPIO_HIGH);
+  esp_deep_sleep_enable_gpio_wakeup(
+      (1ULL << pins::KEY_L) | (1ULL << pins::KEY_R), ESP_GPIO_WAKEUP_GPIO_HIGH);
   Serial.flush();
   esp_deep_sleep_start();
 }
@@ -686,7 +964,7 @@ static void updateSleep(const cfg::Config &c, const scale::Reading &r,
   power::Blockers b = {};
   b.apOn = radio_apOn();
   b.ownRoundOpen = theGame.ownRoundOpen();
-  b.buttonBusy = btn.pressed() || digitalRead(PIN_BTN) == HIGH;
+  b.buttonBusy = pad.anyDown() || keyDown(pins::KEY_L) || keyDown(pins::KEY_R);
   b.calibrating = cal.active();
   b.actionPending = radio_actionPending() || otaActive;
   if (sleepPolicy.update(now, r.grams, r.valid && scale_ok(), b,
@@ -697,11 +975,11 @@ static void updateSleep(const cfg::Config &c, const scale::Reading &r,
 // ── Setup / Loop ──────────────────────────────────────────────────────────────
 
 static void factoryResetGesture() {
-  if (!RESET_CONFIG_ENABLED || digitalRead(PIN_BTN) != HIGH)
+  if (!RESET_CONFIG_ENABLED || !keyDown(pins::KEY_L))
     return;
   ui_force("Reset?", "Halten...");
   uint32_t t = millis();
-  while (digitalRead(PIN_BTN) == HIGH && millis() - t < 3000)
+  while (keyDown(pins::KEY_L) && millis() - t < 3000)
     delay(10);
   if (millis() - t >= 3000) {
     config_factoryReset();
@@ -712,8 +990,10 @@ static void factoryResetGesture() {
 
 void app_setup() {
   Serial.begin(115200);
-  Wire.begin(PIN_OLED_SDA, PIN_OLED_SCL);
-  pinMode(PIN_BTN, INPUT);
+  Wire.begin(pins::OLED_SDA, pins::OLED_SCL);
+  pinMode(pins::KEY_L, INPUT);
+  pinMode(pins::KEY_R, INPUT);
+  leds_begin(); // LED-Versorgung aus, bis etwas zu zeigen ist
 
   config_begin();
   const cfg::Config &boot = config_get();
@@ -725,8 +1005,10 @@ void app_setup() {
 
   uint32_t now = millis();
   bootAt = now;
-  btn.begin(digitalRead(PIN_BTN) == HIGH, now); // Weck-Druck ignorieren
-  btn.setTiming(button::makeTiming(c.holdTaraMs, c.holdStepMs));
+  // Weck-Beruehrung ignorieren
+  pad.begin(keyDown(pins::KEY_L), keyDown(pins::KEY_R), now);
+  pad.setHoldMs(c.holdMs);
+  buzzer_begin(c.soundLevel, c.soundMask);
   scale_begin(c.scaleFactor);
   scale_core().setStableSpread(stableSpreadFor(c));
   scale_core().setEmptyTolerance(c.tolerance);
@@ -740,6 +1022,7 @@ void app_setup() {
       scale_core().setEmptyOffset(rtc.emptyOffset);
   }
   battery_begin(c.batteryPresent, c.battDividerRatio);
+  charge_begin(now);
   stats_begin();
   theGame.begin(&duell_port(), randomWord, nullptr);
   resetGame(now);
@@ -757,14 +1040,21 @@ void app_loop() {
   uint32_t now = millis();
   const cfg::Config &c = config_get();
 
-  button::Zone z = btn.update(digitalRead(PIN_BTN) == HIGH, now);
-  if (btn.takeEdge())
-    sleepPolicy.activity(now);
-
   scale_poll(now);
   if (scale_takeRecovered())
     resetGame(now);
   battery_poll(now);
+  charge_poll(now);
+  if (charge_takeChanged()) {
+    const charge::State cs = charge_state();
+    const char *t = charge::toastText(cs);
+    if (t)
+      uiModel.toast(t, now);
+    if (cs == charge::State::Charging)
+      buzzer_play(sound::Cue::ChargeIn, now);
+    else if (cs == charge::State::Full)
+      buzzer_play(sound::Cue::ChargeFull, now);
+  }
 
   switch (radio_loop(c, now)) {
   case RadioEvent::ApTimedOut:
@@ -804,16 +1094,39 @@ void app_loop() {
   if (theGame.takeRound(&round)) {
     lastAch = stats_record(round);
     lastAchSeq = theGame.view().roundSeq;
+    if (!round.duel)
+      buzzer_play(roundCue(theGame.view()), now);
   }
   game::DuelFinal duelFinal;
-  if (theGame.takeDuelFinal(&duelFinal))
+  if (theGame.takeDuelFinal(&duelFinal)) {
     stats_duelFinal(duelFinal);
+    buzzer_play(duelFinal.rank == 1 && !duelFinal.forfeit ? sound::Cue::Good
+                                                          : sound::Cue::Bad,
+                now);
+  }
 
-  if (z != button::Zone::None)
-    handleButton(z, now);
+  // Tasten nach dem Spiel-Update: Tara wirkt auf den aktuellen Zustand
+  handleKeys(config_get(), millis());
+  gameSounds(now);
 
-  updateSleep(c, r, now);
+  if (powerOffPending && !pad.anyDown() && !keyDown(pins::KEY_L) &&
+      !keyDown(pins::KEY_R))
+    enterDeepSleep();
+  updateSleep(config_get(), r, now);
   render(config_get(), now);
+  buzzer_poll(millis());
+
+  const cfg::Config &cc = config_get();
+  const batt::Gauge &g = battery_gauge();
+  led::Input li = {};
+  li.view = &theGame.view();
+  li.lowBatt = battery_present() && g.valid() && g.low();
+  li.mask = cc.ledMask;
+  li.level = cc.ledLevel;
+  li.charge = charge_state();
+  li.chargeSince = charge_since();
+  li.now = millis();
+  leds_show(led::compute(li));
   glass_rtcStore({theGame.detector().memory(), scale_core().emptyKnown(),
                   scale_core().emptyOffset()});
 }

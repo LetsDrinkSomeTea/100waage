@@ -8,24 +8,36 @@ benannte Konstanten in ms; die Namen stehen in Klammern.
 
 | Komponente | Details                                                                                                                                                       |
 | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| MCU        | ESP32-C3 Super Mini (FQBN `esp32:esp32:nologo_esp32c3_super_mini`)                                                                                            |
+| MCU        | ESP32-C3-MINI-1 (Profil `c3`, FQBN `esp32:esp32:esp32c3:CDCOnBoot=cdc,PartitionScheme=min_spiffs`)                                                            |
 | Wägezelle  | HX711, 10 Samples/s (RATE-Pin auf GND). Ein auf 80 SPS umgelötetes Modul wird automatisch erkannt (gemessene Sample-Rate), alle Fenster sind in ms definiert. |
 | Display    | SSD1306 128×32, I2C-Adresse `0x3C`, kein Reset-Pin (`OLED_RESET = -1`)                                                                                        |
-| Taster     | GPIO 5, HIGH = gedrückt, Wake-up-Quelle für den Deep-Sleep                                                                                                    |
-| Akku       | Li-Ion mit Schutzschaltung (Tiefentladeschutz in Hardware), Spannungsteiler an GPIO 0                                                                         |
+| Tasten     | zwei TTP223 (links GPIO 5, rechts GPIO 1), aktiv high, beide Wake-up-Quellen                                                                                  |
+| Akku       | Li-Ion mit Schutzschaltung (Tiefentladeschutz in Hardware), Spannungsteiler an GPIO 0 (470k/470k, Verhältnis 2,0)                                             |
+| Laden      | TP4056, CHRG/STDBY über Teiler an GPIO 3/20                                                                                                                   |
+| Licht, Ton | 2× WS2812 (Versorgung per P-FET an GPIO 2, Daten GPIO 4), passiver Buzzer MLT-8530 an GPIO 10 (NPN, PWM)                                                      |
 
-| Funktion        | GPIO    |
-| --------------- | ------- |
-| OLED SDA / SCL  | 8 / 9   |
-| HX711 DAT / CLK | 21 / 20 |
-| Taster          | 5       |
-| Akku-ADC        | 0       |
+Die Pins stehen in `board.h` (nur Rev. 2). Rev. 1 (ESP32-C3 Super Mini, ein
+Taster, HX711 an GPIO 21/20) pflegt der Zweig `v1` ab v1.6.1; dort kommen nur
+noch Änderungen am Duell-Protokoll hinzu.
+
+| Funktion             | GPIO   |
+| -------------------- | ------ |
+| OLED SDA / SCL       | 8 / 9  |
+| HX711 DAT / CLK      | 7 / 6  |
+| Taste links / rechts | 5 / 1  |
+| Akku-ADC             | 0      |
+| CHRG / STDBY         | 3 / 20 |
+| LED_EN / LED_DIN     | 2 / 4  |
+| Buzzer               | 10     |
 
 ### Compile-Schalter
 
-| Schalter               | Datei     | Wert    | Wirkung                                        |
-| ---------------------- | --------- | ------- | ---------------------------------------------- |
-| `RESET_CONFIG_ENABLED` | `app.cpp` | `false` | Werksreset: Taster beim Einschalten 3 s halten |
+| Schalter               | Datei     | Wert    | Wirkung                                             |
+| ---------------------- | --------- | ------- | --------------------------------------------------- |
+| `RESET_CONFIG_ENABLED` | `app.cpp` | `false` | Werksreset: linke Taste beim Einschalten 3 s halten |
+
+Ton und Licht sind keine Compile-Schalter mehr, sondern Einstellungen
+(`soundLevel`/`soundMask`, `ledLevel`/`ledMask`).
 
 ## Modulstruktur
 
@@ -40,8 +52,12 @@ Queue legt.
 | `scale_core`   | Sample-Puffer, adaptiver Filter, Stabilität, nicht blockierende Tara, Nullung aus dem Fenster, Kalibrier-Assistent                                          |
 | `game_core`    | Solo- und Duell-Ablauf, Bewertung, Ergebnisregeln, Auto-Zero/NegZero-Auslöser                                                                               |
 | `duell_core`   | Duell-Protokoll v3: Nachrichtenformat, Rundentabelle, Merge, Ranking                                                                                        |
-| `button_core`  | Entprellung, Haltezonen, Overlay                                                                                                                            |
+| `keys_core`    | zwei Tasten: Entprellung, Tippen/Halten/Wiederholen, Akkord beider Tasten, Fortschritt für den Haltebalken                                                  |
+| `menu_core`    | Bedienzustände Spiel/Info/Menü/Ziel-Editor, Menüpunkte, Zeitlimits, Aktionen                                                                                |
 | `battery_core` | Spannung → Prozent, Glättung, Hysterese, Warnung, Teiler-Abgleich                                                                                           |
+| `charge_core`  | Ladestatus aus CHRG/STDBY, Entprellung, Toasts                                                                                                              |
+| `led_core`     | Farben der WS2812 aus Spielbildschirm, Countdown und Ladestatus, Maske und Helligkeit                                                                       |
+| `sound_core`   | Tonmuster, Ereignis-Bit je Ton, Abspieler für den Buzzer                                                                                                    |
 | `power_core`   | wrap-sichere Zeiten, Sleep-Policy, AP-Auto-Aus                                                                                                              |
 | `text_core`    | UTF-8 → CP437, Zeilenlayout, Zahlformate, Trinksprüche                                                                                                      |
 | `stats_core`   | Statistik: Stufen, Bestwert, schnellste Zeit, Erfolg der Runde, Duell-Siege, Verlauf                                                                        |
@@ -49,21 +65,25 @@ Queue legt.
 | `ui_model`     | baut pro Loop ein vergleichbares Bild (Ebenen, Symbole, Texte)                                                                                              |
 | `web_core`     | JSON-Writer, Cookie-Parser, konstantzeitiger Vergleich, Token, Login-Bremse                                                                                 |
 
-| Adapter               | Inhalt                                                                       |
-| --------------------- | ---------------------------------------------------------------------------- |
-| `waage.ino`           | nur `app_setup()` / `app_loop()`                                             |
-| `app`                 | verbindet alle Module, Taster-Aktionen, Kalibrierung, OTA-Status, Deep-Sleep |
-| `config`              | NVS-Speicher (Preferences), Import beim ersten Start                         |
-| `scale`               | HX711-Ansteuerung, Sensorfehler, Power-Down                                  |
-| `battery`             | ADC-Messung                                                                  |
-| `stats`               | Statistik im NVS (Namespace `stats`), JSON für das Web                       |
-| `glass`               | Gläser-Abweichungen im NVS (Namespace `glass`), Gedächtnis im RTC-Speicher   |
-| `glasses_default.h`   | Standardgläser der Firmware (Export aus dem Web)                             |
-| `display` / `ui`      | Zeichenprimitive / rendert nur bei Änderung                                  |
-| `duell`               | ESP-NOW, Empfangs-Queue, Ausstieg mit Flush, `DuelPort` für `game_core`      |
-| `radio`               | Funk- und AP-Lebenszyklus, verzögerter AP-Neustart und Reboot                |
-| `web` / `web_pages.h` | Webserver, JSON-API, statische Seiten                                        |
-| `version.h`           | `FW_VERSION` aus `version_gen.h` (erzeugt) oder `dev-<Datum>`                |
+| Adapter               | Inhalt                                                                     |
+| --------------------- | -------------------------------------------------------------------------- |
+| `waage.ino`           | nur `app_setup()` / `app_loop()`                                           |
+| `app`                 | verbindet alle Module, Menü-Aktionen, Kalibrierung, OTA-Status, Deep-Sleep |
+| `config`              | NVS-Speicher (Preferences), Import beim ersten Start                       |
+| `scale`               | HX711-Ansteuerung, Sensorfehler, Power-Down                                |
+| `battery`             | ADC-Messung                                                                |
+| `board.h`             | Pinbelegung Rev. 2                                                         |
+| `charge`              | Ladestatus-Pins lesen (alle 100 ms)                                        |
+| `leds`                | WS2812 per RMT, Versorgung schalten                                        |
+| `buzzer`              | Töne per LEDC-PWM                                                          |
+| `stats`               | Statistik im NVS (Namespace `stats`), JSON für das Web                     |
+| `glass`               | Gläser-Abweichungen im NVS (Namespace `glass`), Gedächtnis im RTC-Speicher |
+| `glasses_default.h`   | Standardgläser der Firmware (Export aus dem Web)                           |
+| `display` / `ui`      | Zeichenprimitive / rendert nur bei Änderung                                |
+| `duell`               | ESP-NOW, Empfangs-Queue, Ausstieg mit Flush, `DuelPort` für `game_core`    |
+| `radio`               | Funk- und AP-Lebenszyklus, verzögerter AP-Neustart und Reboot              |
+| `web` / `web_pages.h` | Webserver, JSON-API, statische Seiten                                      |
+| `version.h`           | `FW_VERSION` aus `version_gen.h` (erzeugt) oder `dev-<Datum>`              |
 
 ## Konfiguration
 
@@ -96,8 +116,11 @@ Queue legt.
 | `statsAfterS`       | 15 s               | 1–255                                                    | Admin               |
 | `statsStepS`        | 4 s                | 1–60                                                     | Admin               |
 | `statsGoalS`        | 6 s                | 1–60                                                     | Admin               |
-| `holdTaraMs`        | 750 ms             | 300–3000 (Web in s: `holdTaraS`)                         | Admin               |
-| `holdStepMs`        | 1250 ms            | 500–3000 (Web in s: `holdStepS`)                         | Admin               |
+| `holdMs`            | 600 ms             | 300–1500 (Web in s: `holdS`)                             | Admin               |
+| `soundLevel`        | 2                  | 0 aus, 1 leise, 2 laut                                   | Admin, Menü         |
+| `soundMask`         | alle               | Bits Tasten 1, Start 2, Ergebnis 4, Laden 8, Akku 16     | Admin (`snd*`)      |
+| `ledLevel`          | 60 %               | 0–100, 0 = aus                                           | Admin, Menü         |
+| `ledMask`           | alle               | Bits Spiel 1, Countdown 2, Laden 4                       | Admin (`led*`)      |
 
 Beim **Laden** klemmt `sanitize` jeden Wert in seinen Bereich und scheitert nie
 (ein gültiger `scaleFactor` bleibt bit-genau). Aus dem **Web** prüft `validate`
@@ -113,19 +136,21 @@ MAC-Bytes), damit mehrere Waagen unterscheidbar sind; sonst die SSID selbst.
 Namespace `waage`, ein Schlüssel pro Feld. `schema` (aktuell 1) wird zuletzt
 geschrieben; fehlt er, gilt der Speicher als leer.
 
-| Schlüssel   | Feld              | Schlüssel  | Feld             |
-| ----------- | ----------------- | ---------- | ---------------- |
-| `ssid`      | apSSID            | `pw`       | adminPassword    |
-| `scale`     | scaleFactor       | `goal`     | goal             |
-| `tol`       | tolerance         | `arRange`  | autoResetRange   |
-| `rot`       | displayRotation   | `wifiTo`   | wifiTimeout      |
-| `sleepTo`   | sleepTimeout      | `battDiv`  | battDividerRatio |
-| `mode`      | scaleMode         | `azOn`     | autoZeroEnabled  |
-| `azThr`     | autoZeroThreshold | `azDelay`  | autoZeroDelay    |
-| `rndOn`     | randomModeEnabled | `rndMin`   | randomMin        |
-| `goalPctOn` | goalPercent       | `goalPct`  | goalPct          |
-| `rndMinPct` | randomMinPct      | `swapMin`  | glassSwapMin     |
-| `holdTara`  | holdTaraMs        | `holdStep` | holdStepMs       |
+| Schlüssel   | Feld              | Schlüssel | Feld             |
+| ----------- | ----------------- | --------- | ---------------- |
+| `ssid`      | apSSID            | `pw`      | adminPassword    |
+| `scale`     | scaleFactor       | `goal`    | goal             |
+| `tol`       | tolerance         | `arRange` | autoResetRange   |
+| `rot`       | displayRotation   | `wifiTo`  | wifiTimeout      |
+| `sleepTo`   | sleepTimeout      | `battDiv` | battDividerRatio |
+| `mode`      | scaleMode         | `azOn`    | autoZeroEnabled  |
+| `azThr`     | autoZeroThreshold | `azDelay` | autoZeroDelay    |
+| `rndOn`     | randomModeEnabled | `rndMin`  | randomMin        |
+| `goalPctOn` | goalPercent       | `goalPct` | goalPct          |
+| `rndMinPct` | randomMinPct      | `swapMin` | glassSwapMin     |
+| `holdMs`    | holdMs            | `sndLvl`  | soundLevel       |
+| `sndMask`   | soundMask         | `ledLvl`  | ledLevel         |
+| `ledMask`   | ledMask           |           |                  |
 
 `config_set` schreibt nur die geänderten Schlüssel (Änderungsmaske `cfg::diff`).
 
@@ -147,15 +172,15 @@ Abbild gelten die Defaults. Ein Werksreset schreibt Defaults inklusive `schema`
 
 Änderungen gelten ohne Neustart:
 
-| Änderung     | Wirkung                                                                                                                                   |
-| ------------ | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| Ziel, Zufall | im Game-Idle sofort (ohne Tara), sonst ab dem nächsten Reset                                                                              |
-| Rotation     | sofort                                                                                                                                    |
-| Modus        | wie der Taster: Reset mit Tara, Duell verlassen und Ausstieg senden. Aus dem Web während Spiel, offener Runde, Kalibrierung oder OTA: 409 |
-| Toleranz     | neue Stabilitätsschwelle                                                                                                                  |
-| Akku-Teiler  | Akku wird neu bewertet                                                                                                                    |
-| SSID         | AP startet 1 s nach der Antwort neu, falls sich der wirksame Name ändert                                                                  |
-| Passwort     | alle Sitzungen ungültig, neu anmelden                                                                                                     |
+| Änderung     | Wirkung                                                                                                                                 |
+| ------------ | --------------------------------------------------------------------------------------------------------------------------------------- |
+| Ziel, Zufall | im Game-Idle sofort (ohne Tara), sonst ab dem nächsten Reset                                                                            |
+| Rotation     | sofort                                                                                                                                  |
+| Modus        | wie am Gerät: Reset mit Tara, Duell verlassen und Ausstieg senden. Aus dem Web während Spiel, offener Runde, Kalibrierung oder OTA: 409 |
+| Toleranz     | neue Stabilitätsschwelle                                                                                                                |
+| Akku-Teiler  | Akku wird neu bewertet                                                                                                                  |
+| SSID         | AP startet 1 s nach der Antwort neu, falls sich der wirksame Name ändert                                                                |
+| Passwort     | alle Sitzungen ungültig, neu anmelden                                                                                                   |
 
 ## Waage
 
@@ -258,7 +283,7 @@ Ziel (beides in cg):
 
 ### Ergebnisregeln
 
-- **Gut** bleibt zum Prahlen stehen, bis der Taster gedrückt wird.
+- **Gut** bleibt zum Prahlen stehen, bis eine Taste gedrückt wird.
 - **Schlecht** verschwindet, wenn das Glas abgehoben ist (w < `emptyWeight` +
   `tolerance` für 500 ms, `REMOVED_MS`); Reset mit `TareEmpty`.
 - **Duell:** dieselben Regeln, aber ein schlechtes Ergebnis erst, wenn der Rang
@@ -415,26 +440,26 @@ finale Rang stehen.
 
 ### Ausstieg
 
-Kurzdruck, Moduswechsel und Deep-Sleep verlassen eine Runde. Vor dem
+Tara (links tippen), Moduswechsel, Fehlstart und Deep-Sleep verlassen eine Runde. Vor dem
 Ausschalten wird die Abmeldung dreimal im Abstand von 25 ms gesendet
 (`duell_flush_burst`), damit die anderen Waagen sofort Bescheid wissen statt
 erst nach 30 s.
 
 ### Robustheit
 
-| Mechanismus                                                          | Wert                                                  |
-| -------------------------------------------------------------------- | ----------------------------------------------------- |
-| Peer gilt als aktiv                                                  | letzte Nachricht < 5 s                                |
-| Peer wird vergessen                                                  | keine Nachricht > 10 s                                |
-| Forfeit: Teilnehmer verlässt die Runde (Taster, Moduswechsel, Sleep) | sofort                                                |
-| Forfeit: Teilnehmer nachweislich in keiner/anderer Runde             | sofort                                                |
-| Forfeit: Beitritt verpasst (weiter `Ready`)                          | nach 15 s                                             |
-| Forfeit: Teilnehmer nicht mehr gehört                                | 30 s                                                  |
-| Harter Rundentimeout (alle `Pending` → Forfeit)                      | 180 s                                                 |
-| Nachlauf: verlassene Runde wird weiter gesendet                      | 20 s                                                  |
-| WaitReady: Gegner weg oder 60 s ohne Start                           | Solo                                                  |
-| WaitReady: Glas 300 ms abgehoben                                     | Solo, direkt Trinken (kürzeres Anheben ändert nichts) |
-| Runde vor dem Final verloren                                         | Solo gegen das Duell-Ziel                             |
+| Mechanismus                                                         | Wert                                                  |
+| ------------------------------------------------------------------- | ----------------------------------------------------- |
+| Peer gilt als aktiv                                                 | letzte Nachricht < 5 s                                |
+| Peer wird vergessen                                                 | keine Nachricht > 10 s                                |
+| Forfeit: Teilnehmer verlässt die Runde (Taste, Moduswechsel, Sleep) | sofort                                                |
+| Forfeit: Teilnehmer nachweislich in keiner/anderer Runde            | sofort                                                |
+| Forfeit: Beitritt verpasst (weiter `Ready`)                         | nach 15 s                                             |
+| Forfeit: Teilnehmer nicht mehr gehört                               | 30 s                                                  |
+| Harter Rundentimeout (alle `Pending` → Forfeit)                     | 180 s                                                 |
+| Nachlauf: verlassene Runde wird weiter gesendet                     | 20 s                                                  |
+| WaitReady: Gegner weg oder 60 s ohne Start                          | Solo                                                  |
+| WaitReady: Glas 300 ms abgehoben                                    | Solo, direkt Trinken (kürzeres Anheben ändert nichts) |
+| Runde vor dem Final verloren                                        | Solo gegen das Duell-Ziel                             |
 
 Eine Waage, die nicht bereit ist (z. B. weil sie noch ein gutes Ergebnis zeigt),
 hält den Start auf, bis jemand drückt oder die 60 s ablaufen. Das ist gewollt.
@@ -444,40 +469,64 @@ ausschließlich im Loop. Läuft der Funk außerhalb des Duell-Modus (nur für de
 AP), wird die Queue jede Loop geleert und die Waage sendet nichts; so erzeugen
 nach dem Wechsel in den Duell-Modus keine alten Pakete Geister-Gegner.
 
-## Taster
+## Tasten
 
-Polling im Loop, kein Interrupt. Entprellung 30 ms, Drücke unter 50 ms zählen
-nicht. Jede Flanke zählt als Aktivität für den Deep-Sleep. Der Druck, der die
-Waage aufweckt, löst nichts aus.
+Polling im Loop, kein Interrupt (`keys_core`, `keys::Pad`). Entprellung 30 ms
+(`DEBOUNCE_MS`), Drücke unter 50 ms (`MIN_PRESS_MS`) zählen nicht. Jede Flanke
+zählt als Aktivität für den Deep-Sleep. Der Druck, der die Waage aufweckt, löst
+nichts aus (je Taste, bis sie losgelassen wurde).
 
-| Haltezeit beim Loslassen | Aktion                                          | Text im Balken                              |
-| ------------------------ | ----------------------------------------------- | ------------------------------------------- |
-| < 0,75 s                 | Reset + Tara (bricht auch eine Kalibrierung ab) | „Tara“                                      |
-| 0,75–2 s                 | nächster Modus: Game → Duell → Standard → Game  | Zielmodus, z. B. „Duell-Modus“, mit Punkten |
-| 2–3,25 s                 | AP an/aus                                       | „AP an“ / „AP aus“                          |
-| 3,25–4,5 s               | Klassik an / zurück                             | „Klassik“ / „Zurück“, mit Punkten           |
-| ≥ 4,5 s                  | nichts                                          | „Abbrechen“                                 |
+Die TTP223-Module laufen im Direktmodus (Lötbrücken A/B offen): Ausgang high,
+solange der Finger auf der Fläche liegt.
 
-Die Zeiten in der Tabelle sind die Standardwerte. Konfigurierbar sind
-`holdTaraMs` (Ende der Tara-Zone, Standard 750 ms) und `holdStepMs` (Breite von
-Modus-, AP- und Klassik-Zone, Standard 1250 ms); die Grenzen sind also Tara,
-Tara + Stufe, Tara + 2 × Stufe, Tara + 3 × Stufe (`button::makeTiming`). Neue
-Werte gelten sofort, auch für einen laufenden Druck.
+Ereignisse je Taste: **Tippen** (Loslassen vor der Haltezeit), **Halten**
+(sofort bei Erreichen von `holdMs`, Standard 600 ms) und im Ziel-Editor
+**Wiederholen** (erst nach 300 ms, dann alle 100 ms). Liegen beide Tasten,
+bevor eine davon „Halten“ erreicht hat, liefern sie nur noch das Akkord-Ereignis
+**Beide** (nach 2 s, `BOTH_MS`); Einzelereignisse entfallen bis zum Loslassen
+beider. Nach einer Aktion, die den Zustand wechselt (Menü auf, Editor auf),
+unterdrückt `suppress()` den Rest des laufenden Drucks.
 
-Ab 300 ms zeigt das Display einen Balken bis zum Abbruch mit Marken an den drei
-Zonengrenzen (Standard: 4,5 s, Marken bei 0,75 s, 2 s und 3,25 s = Pixel 21, 56
-und 92); der Text zeigt die Wirkung beim Loslassen.
-In der Modus-Zone steht der Zielmodus in kleiner Schrift, darunter drei Punkte
-(Game, Duell, Standard) mit dem Zielmodus gefüllt. Der Hinweis nach dem
-Wechsel zeigt Name und Punkte noch einmal. So wird die Reihenfolge sichtbar,
-ohne sie erklären zu müssen. Die Klassik-Zone zeigt ebenso die Punkte des
-Modus, in dem die Waage danach steht.
+Ab 150 ms (`OVERLAY_MS`) zeigt das Display einen Balken bis zur Haltezeit
+(bzw. 2 s bei beiden) mit dem Text der Aktion: „Ziel ändern“, „Menü“,
+„Schließen“, „Ausschalten“. Ton: Klick (8 ms) bei jeder Berührung, Ton (30 ms)
+beim Halten (beides `SND_KEYS`).
+
+### Bedienzustände (`menu_core`)
+
+| Zustand     | Links tippen                                    | Rechts tippen  | Links halten                 | Rechts halten      | Ende                                          |
+| ----------- | ----------------------------------------------- | -------------- | ---------------------------- | ------------------ | --------------------------------------------- |
+| Spiel       | Reset + Tara (bricht auch eine Kalibrierung ab) | Info           | Ziel-Editor (nur Game/Duell) | Menü               | –                                             |
+| Info        | zurück                                          | nächste Seite  | Ziel-Editor                  | Menü               | 5 s (`INFO_MS`)                               |
+| Menü        | Punkt ändern                                    | nächster Punkt | schließen                    | –                  | 10 s (`MENU_MS`)                              |
+| Ziel-Editor | −                                               | +              | −, dann wiederholt           | +, dann wiederholt | 2 s ohne Taste: übernehmen (`EDIT_COMMIT_MS`) |
+
+Beide 2 s halten schaltet in jedem Zustand aus: Bildschirm „Aus / Tasten
+loslassen“, Deep-Sleep erst nach dem Loslassen (sonst weckt der Finger sofort).
+
+**Infoseiten:** Bester Treffer, Schnellste, Runden, Stufen, Letzte Runden (nur
+mit Verlauf), Akku (Prozent, Spannung, Ladezustand), WLAN (nur bei laufendem
+AP: Name).
+
+Info, Menü und Ziel-Editor öffnen sich nur in Ruhe (kein Glas, keine Runde);
+beginnt eine Runde, schließen sie sich. Tara geht immer.
+
+**Ziel-Editor:** Gramm-Ziel in 1-g-Schritten, Prozent-Ziel in 1-%-Schritten;
+nach 10 Wiederholungen (`FAST_AFTER`) in 10-g- bzw. 5-%-Schritten. Grenzen wie
+im Web (`goal` 1–5000 g und ≥ `tolerance` + 1, `goalPct` 1–100). Übernommen wird
+mit `CH_GOAL` wie aus dem Web (eine laufende Runde behält ihr Ziel).
+
+**Menüpunkte:** Modus, Ziel (öffnet den Editor), Ziel in (Gramm/Prozent),
+Zufall, Klassik, Glas (automatisch → Gläser der Liste → automatisch), WLAN
+(AP an/aus), Ton (aus/leise/laut), Licht (0, 20, …, 100 %), Info (Version,
+Akku), Ausschalten. Jede Änderung wird sofort gespeichert und wirkt wie dieselbe
+Änderung aus dem Web.
 
 ### Klassik
 
 Klassik = Game-Modus, Ziel `GOAL_DEFAULT` (100 g) in Gramm, Zufall aus
-(`cfg::classic`, danach `sanitize`, z. B. bei Toleranz ≥ 99 g). Beim Loslassen
-in der Klassik-Zone (`cfg::classicAction`):
+(`cfg::classic`, danach `sanitize`, z. B. bei Toleranz ≥ 99 g). Menüpunkt
+Klassik, links tippen (`cfg::classicAction`):
 
 | Zustand                           | Aktion                                             | Hinweis                |
 | --------------------------------- | -------------------------------------------------- | ---------------------- |
@@ -487,7 +536,7 @@ in der Klassik-Zone (`cfg::classicAction`):
 
 Gemerkt werden `scaleMode`, `goal`, `goalPercent`, `randomModeEnabled` und
 `randomMin` (das `sanitize` am Klassik-Ziel klemmen kann). Jede andere
-Änderung mit `CH_MODE`, `CH_GOAL` oder `CH_RANDOM` (Taster oder Web) löscht den
+Änderung mit `CH_MODE`, `CH_GOAL` oder `CH_RANDOM` (Gerät oder Web) löscht den
 Merker; nur der Klassik-Wechsel selbst behält ihn (`applyConfig(...,
 classicToggle)`). Klassik wirkt wie ein Moduswechsel: Reset mit Tara, auch wenn
 der Modus gleich bleibt; eine Duell-Runde wird verlassen. Ein Werksreset
@@ -512,10 +561,12 @@ Duell teil und ist für andere unsichtbar.
   Zeichen ohne CP437-Entsprechung (z. B. „…“) sind nicht erlaubt, Texte nutzen
   „...“.
 - `ui_model` baut pro Loop ein Bild; Ebenen in dieser Reihenfolge:
-  Haltebalken > Systembildschirm (Update, Kalibrierung, Sensorfehler) > Hinweis (Toast,
-  1,5 s) > Spiel.
+  Ausschalten > Haltebalken > Menü/Ziel-Editor > Systembildschirm (Update, Kalibrierung, Sensorfehler) >
+  Infoseite > Hinweis (Toast, 1,5 s) > Spiel.
 - `ui` zeichnet nur, wenn sich das Bild ändert, höchstens alle 50 ms.
 - „Bereit?“ erscheint 400 ms, dann ein Trinkspruch (gespeichert pro Runde).
+- Duell-Start: Countdown `3`, `2`, `1` (je 1 s, `COUNTDOWN_STEP_MS`), `Los!`
+  (1 s, `GO_SHOW_MS`), dann das Ziel. Fehlstart zeigt `Fehlstart!`.
   Ergebnisse wechseln alle 3 s zwischen Wert und Zeit. Ladeanimation mit 300 ms
   pro Schritt.
 
@@ -566,7 +617,7 @@ Statistik-Bildschirme je `statsStepS` (4 s), danach das Ziel für `statsGoalS`
 | Letzte Runden  | bis zu 4 Abweichungen, neueste zuerst (nur mit Verlauf)     |
 | Ziel           | wie immer, mit Statusleiste                                 |
 
-Die Statistik-Bildschirme zeigen keine Statusleiste. Glas, Taster, Tara oder
+Die Statistik-Bildschirme zeigen keine Statusleiste. Glas, Taste, Tara oder
 Reset bringen sofort das Ziel zurück, die Wartezeit beginnt neu. Den Deep-Sleep
 hält die Rotation nicht auf.
 
@@ -575,22 +626,68 @@ hält die Rotation nicht auf.
 ### Deep-Sleep
 
 `power::SleepPolicy`: nach `sleepTimeout` Minuten ohne Aktivität, **in jedem
-Zustand** (auch mit stehendem Ergebnis). Aktivität ist jede Tasterflanke und
+Zustand** (auch mit stehendem Ergebnis). Aktivität ist jede Tastenflanke und
 jede Gewichtsänderung ≥ 2 g (geprüft alle 2 s). Blocker, die den Timer laufend
 zurücksetzen (die Weboberfläche läuft nur mit AP und hält die Waage damit wach):
 
 - Config-AP läuft,
 - eigene Duell-Runde ist offen (noch nicht final),
-- Taster gedrückt,
+- eine Taste gedrückt,
 - Kalibrierung läuft,
 - AP-Neustart, Reboot oder OTA stehen an.
 
 Reihenfolge beim Einschlafen: Funk aus (Runde verlassen, Abmeldung senden) →
-Display aus → HX711 aus + CLK-Hold → GPIO-Wake-up auf den Taster →
+Display aus → LEDs und Buzzer aus → HX711 aus + CLK-Hold → GPIO-Wake-up auf
+beide Tasten (high) →
 `esp_deep_sleep_start()`.
 
 Nach dem Aufwachen folgt der Funk dem Modus: im Duell-Modus sofort wieder an,
 sonst aus. Der AP bleibt aus.
+
+### Laden
+
+`charge_core`: CHRG_IO/STDBY_IO alle 100 ms lesen (ohne internen Pull-up).
+Pegel 0/1 = lädt, 1/0 = voll, 0/0 = kein USB (ohne USB fehlt der Pull-up),
+1/1 = USB ohne Akku. Ein neuer Zustand gilt nach 1 s (`STABLE_MS`); das Blinken
+von CHRG ohne Akku ändert also nichts. Bei jedem Wechsel nach dem ersten
+stabilen Wert erscheint „Lädt“ bzw. „Akku voll“ als Hinweis.
+
+Beim Laden ist die Zellspannung erhöht: Das Akkusymbol zeigt einen Blitz statt
+des Füllstands und keine Warnung, bei „voll“ ist es ganz gefüllt. Beides auch,
+wenn „Akku vorhanden“ aus ist. Das Web liefert den Zustand in `/api/status`
+als `charge` (`unknown`, `none`, `charging`, `full`, `nobattery`).
+
+Laden hält den Deep-Sleep nicht auf; der TP4056 lädt auch im Schlaf weiter.
+
+### LEDs und Buzzer
+
+`led_core` bestimmt die Farbe beider WS2812, in dieser Rangfolge:
+
+1. **Spiel** (`LED_GAME`): Duell-Warten schwach blau, Bereit weiß, Trinken blau
+   pulsierend (1,6 s, `PULSE_MS`), Ergebnis nach Bewertung (Perfekt grün, Not
+   Bad gelbgrün, Ganz ok gelb, Schüchtern/Zu gierig rot), Duell-Ergebnis
+   vorläufig schwach blau, final Platz 1 grün, sonst orange, Aufgabe rot,
+   Fehlstart rot.
+2. **Countdown** (`LED_COUNTDOWN`): 3 und 2 rot, 1 gelb, Los grün.
+3. **Laden** (`LED_CHARGE`), nur wenn sonst aus: lädt orange pulsierend, voll
+   60 s grün (`FULL_SHOW_MS`).
+
+Helligkeit = `ledLevel` % von `MAX_BRIGHT` (160 von 255). Bei `ledLevel` 0, bei
+Akku-Warnung und wenn nichts leuchtet, ist die Versorgung abgeschaltet (LED_EN
+high) und die Datenleitung low, damit sie die LEDs nicht über den Eingang
+speist.
+
+Töne (`sound_core`, 2,7 kHz = Resonanz des MLT-8530, mittel 2 kHz, tief
+1,4 kHz). Lautstärke über das PWM-Tastverhältnis (`soundLevel` 0 aus, 1 leise,
+2 laut). Jeder Ton gehört zu einem Bit von `soundMask`:
+
+| Bit           | Töne                                                                               |
+| ------------- | ---------------------------------------------------------------------------------- |
+| `SND_KEYS`    | Klick bei Berührung, Ton beim Halten                                               |
+| `SND_START`   | Bereit; Countdown je Zahl (mittel), Los (hoch, 400 ms)                             |
+| `SND_RESULT`  | Perfekt / Platz 1: drei Töne; Not Bad, Ganz ok: ein Ton; sonst und Fehlstart: tief |
+| `SND_CHARGE`  | USB eingesteckt (aufsteigend), Akku voll (zwei Töne)                               |
+| `SND_LOWBATT` | Akku-Warnung (zwei tiefe Töne, einmal je Warnung)                                  |
 
 ### Config-AP
 
@@ -658,20 +755,20 @@ Vollständige Beschreibung mit allen Feldern: Kommentar in `firmware/waage/web.h
 Anfragen `application/x-www-form-urlencoded`, Antworten JSON mit
 `Cache-Control: no-store`, Fehler `{"ok":false,"error":"…","field":"…"}`.
 
-| Route                                                              | Zweck                                                                                         |
-| ------------------------------------------------------------------ | --------------------------------------------------------------------------------------------- |
-| `GET /api/status`                                                  | Gewicht, Modus, Phase, busy, Ziel, Funk/AP, Akku (Prozent, Spannung, Pin-mV, Teiler, Warnung) |
-| `GET/POST /api/config`                                             | Ziel, Zufall, Rotation, Modus, Info-Rotation (Moduswechsel während Spiel → 409)               |
-| `GET /api/stats`                                                   | Statistik: Zähler, bester Treffer, schnellste Zeit, Duelle, letzte Runden                     |
-| `GET /api/glasses`, `POST /api/glasses/select`                     | Gläserliste, erkanntes Glas, absolutes Gewicht; Glas festlegen (`id`, 0 = automatisch)        |
-| `POST /api/admin/glasses{,/delete,/restore}`                       | Glas anlegen/ändern, löschen, Standard wiederherstellen (`all=1`: alles)                      |
-| `GET /api/admin/glasses/export`                                    | `glasses_default.h` zum Download                                                              |
-| `POST /api/admin/stats/reset`                                      | Statistik zurücksetzen                                                                        |
-| `GET/POST /api/admin/config`                                       | SSID, Toleranz, Auto-Reset, Timeouts, Auto-Zero, Passwort                                     |
-| `POST /api/admin/battcal`                                          | `measuredV=<V>` oder `reset=1`                                                                |
-| `POST /api/admin/cal/{start,measure,cancel}`, `GET /api/admin/cal` | Kalibrier-Assistent                                                                           |
-| `GET /api/admin/update/allowed`, `POST /api/admin/update`          | Firmware-Update                                                                               |
-| `GET /api/admin/duell`                                             | Duell-Debug (Gegner, Rundentabelle)                                                           |
+| Route                                                              | Zweck                                                                                                              |
+| ------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------ |
+| `GET /api/status`                                                  | Gewicht, Modus, Phase, busy, Ziel, Funk/AP, Akku (Prozent, Spannung, Pin-mV, Teiler, Warnung), Ladestatus `charge` |
+| `GET/POST /api/config`                                             | Ziel, Zufall, Rotation, Modus, Info-Rotation (Moduswechsel während Spiel → 409)                                    |
+| `GET /api/stats`                                                   | Statistik: Zähler, bester Treffer, schnellste Zeit, Duelle, letzte Runden                                          |
+| `GET /api/glasses`, `POST /api/glasses/select`                     | Gläserliste, erkanntes Glas, absolutes Gewicht; Glas festlegen (`id`, 0 = automatisch)                             |
+| `POST /api/admin/glasses{,/delete,/restore}`                       | Glas anlegen/ändern, löschen, Standard wiederherstellen (`all=1`: alles)                                           |
+| `GET /api/admin/glasses/export`                                    | `glasses_default.h` zum Download                                                                                   |
+| `POST /api/admin/stats/reset`                                      | Statistik zurücksetzen                                                                                             |
+| `GET/POST /api/admin/config`                                       | SSID, Toleranz, Auto-Reset, Timeouts, Auto-Zero, Passwort                                                          |
+| `POST /api/admin/battcal`                                          | `measuredV=<V>` oder `reset=1`                                                                                     |
+| `POST /api/admin/cal/{start,measure,cancel}`, `GET /api/admin/cal` | Kalibrier-Assistent                                                                                                |
+| `GET /api/admin/update/allowed`, `POST /api/admin/update`          | Firmware-Update                                                                                                    |
+| `GET /api/admin/duell`                                             | Duell-Debug (Gegner, Rundentabelle)                                                                                |
 
 ### Firmware-Update
 
@@ -692,26 +789,28 @@ danach wieder an. Während des Uploads blockiert der Loop (10–30 s).
   Duell-Debug.
 - `firmware/compile.sh` baut im Docker-Image (arduino-cli 1.3.1, per sha256 geprüft);
   das Image-Tag hängt vom Inhalt von `Dockerfile` und `sketch.yaml` ab.
-- Flash-Belegung derzeit ca. 92 % der OTA-Partition (Standard-Partitionstabelle).
+- Partitionstabelle `min_spiffs` (2 × 1,9 MB App für OTA, kein Dateisystem). Flash-Belegung derzeit ca. 66 %.
+  Eine Waage mit der Standard-Partitionstabelle (z. B. ein Testaufbau) muss einmal per USB geflasht werden.
 
 ## Tests
 
 `./firmware/test/run.sh` baut jeden Test mit `g++ -std=c++17 -Wall -Wextra -Werror` und
 führt ihn aus; `SANITIZE=1` zusätzlich mit AddressSanitizer und UBSan.
 
-| Test                                   | Prüft                                                                               |
-| -------------------------------------- | ----------------------------------------------------------------------------------- |
-| `duell_core_test`, `duell_sim_test`    | Protokoll, Merge, Ranking; 2–4 Waagen mit Paketverlust, Ausstieg                    |
-| `config_core_test`                     | Sanitize, Validierung, Parser, altes EEPROM-Abbild bit-genau                        |
-| `scale_core_test`                      | Filter, Stabilität, Tara, Nullung, Kalibrierung inkl. Fehlerpfade, Zeitüberlauf     |
-| `button_core_test`                     | Prellen, Zonengrenzen, Weck-Druck                                                   |
-| `battery_core_test`, `power_core_test` | Kurve, Hysterese, Abgleich; Sleep-Policy, AP-Timeout, Zeitüberlauf                  |
-| `text_core_test`                       | CP437, Layout, alle Texte ohne Ersatzzeichen                                        |
-| `web_core_test`                        | JSON-Escaping, Cookies, Token, Login-Bremse                                         |
-| `game_core_test`, `game_duel_sim_test` | Solo- und Duell-Regeln mit Gewichtsskripten, mehrere Waagen                         |
-| `stats_core_test`                      | Stufen, Bestwert, schnellste Zeit, Erfolge, Duell, Verlauf                          |
-| `glass_core_test`                      | Namen, Liste, Speichern, Prune, Export, Regeln 0–4, Szenarien am Tisch (Tauschzeit) |
-| `ui_model_test`                        | Ebenen, Symbole, Texte, Erfolg im Ergebnis, Info-Rotation                           |
+| Test                                   | Prüft                                                                                |
+| -------------------------------------- | ------------------------------------------------------------------------------------ |
+| `duell_core_test`, `duell_sim_test`    | Protokoll, Merge, Ranking; 2–4 Waagen mit Paketverlust, Ausstieg                     |
+| `config_core_test`                     | Sanitize, Validierung, Parser, altes EEPROM-Abbild bit-genau                         |
+| `scale_core_test`                      | Filter, Stabilität, Tara, Nullung, Kalibrierung inkl. Fehlerpfade, Zeitüberlauf      |
+| `keys_core_test`, `menu_core_test`     | Prellen, Tippen/Halten/Wiederholen, Akkord, Weck-Druck; Menü, Editor, Zeitlimits     |
+| `charge_core_test`, `led_core_test`    | Ladestatus, Entprellung; LED-Farben, Masken, Helligkeit, Tonmuster und Ereignis-Bits |
+| `battery_core_test`, `power_core_test` | Kurve, Hysterese, Abgleich; Sleep-Policy, AP-Timeout, Zeitüberlauf                   |
+| `text_core_test`                       | CP437, Layout, alle Texte ohne Ersatzzeichen                                         |
+| `web_core_test`                        | JSON-Escaping, Cookies, Token, Login-Bremse                                          |
+| `game_core_test`, `game_duel_sim_test` | Solo- und Duell-Regeln mit Gewichtsskripten, mehrere Waagen                          |
+| `stats_core_test`                      | Stufen, Bestwert, schnellste Zeit, Erfolge, Duell, Verlauf                           |
+| `glass_core_test`                      | Namen, Liste, Speichern, Prune, Export, Regeln 0–4, Szenarien am Tisch (Tauschzeit)  |
+| `ui_model_test`                        | Ebenen, Symbole, Texte, Erfolg im Ergebnis, Info-Rotation                            |
 
 ## Abnahme auf der Hardware
 
@@ -721,11 +820,19 @@ Vor dem Merge mit mindestens zwei Waagen:
       (bekanntes Gewicht vorher und nachher wiegen).
 - [ ] Kurzdruck mit Glas tariert; Glas weg → nach 1 s Nullung (NegZero).
 - [ ] Solo: gutes Ergebnis bleibt beim Abheben, schlechtes verschwindet.
-- [ ] Haltebalken: Texte bei 0,3 / 0,75 / 2 / 3,25 / 4,5 s, Loslassen in jeder
-      Zone; Modus-Punkte im Balken und im Hinweis, Zyklus Game → Duell → Standard.
-- [ ] Taster-Zeiten im Admin ändern (z. B. 0,5 / 0,8 s): Balken, Marken und
-      Zonen folgen sofort, Werte bleiben nach Neustart.
-- [ ] Klassik: aus Duell mit Prozent/Zufall → Game 100 g; Balken zeigt dann
+- [ ] Tasten: Tippen/Halten links und rechts, Balken mit Text, Klick und
+      Halteton; beide 2 s → aus, Aufwachen erst nach erneutem Tippen.
+- [ ] Ziel-Editor: −/+, schnell nach 10 Wiederholungen, Übernahme nach 2 s;
+      Menü: alle Punkte, Schließen per Halten und nach 10 s.
+- [ ] Haltezeit im Admin ändern (z. B. 0,4 / 1,2 s): Balken folgt sofort, Wert
+      bleibt nach Neustart.
+- [ ] Ton und Licht: jede Stufe und jedes Ereignis einzeln abschalten (Admin),
+      Lautstärke und Helligkeit am Gerät.
+- [ ] USB: „Lädt“ + Ton + orange; voll → „Akku voll“, 60 s grün.
+- [ ] Duell-Countdown auf zwei Rev.-2-Waagen synchron genug; Fehlstart vor
+      `Los!` → „Fehlstart!“, Gegner sieht „aufgegeben“; Duell mit einer
+      v1-Waage (v1.6.1).
+- [ ] Klassik: aus Duell mit Prozent/Zufall → Game 100 g; Menü zeigt dann
       „Zurück“; zurück nach Deep-Sleep stellt alles wieder her; nach einer
       Änderung im Web wieder „Klassik“.
 - [ ] Umlaute auf dem Display („Schüchtern“, Trinksprüche).

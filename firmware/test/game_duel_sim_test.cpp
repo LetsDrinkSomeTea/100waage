@@ -193,7 +193,10 @@ static bool startRound(Bus &b) {
   b.run(6000); // Gegner sehen, Startschutz ablaufen lassen
   for (Scale &x : b.s)
     x.weight = 300.0f;
-  return b.waitUntil(15000, allLive);
+  if (!b.waitUntil(15000, allLive))
+    return false;
+  b.run(game::COUNTDOWN_MS + 200); // Countdown: wer vorher abhebt, faellt raus
+  return true;
 }
 
 // Waage i trinkt `drank` Gramm: abheben, awayMs, zurueck
