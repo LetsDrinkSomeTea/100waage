@@ -45,7 +45,6 @@ Wird üblicherweise in Kombination mit DW01A Als Schutzschaltung verwendet
 - [CL21A106KAYNNNE](https://jlcpcb.com/partdetail/16532-CL21A106KAYNNNE/C15850) (Basic Part): 10uF 25V X5R ±10%; 0805 Package
 - [CL21A226MAQNNNE](https://jlcpcb.com/partdetail/46786-CL21A226MAQNNNE/C45783) (Basic Part): 22uF 25V X5R ±20%; 0805 Package
 
-
 ## Ferrit
 
 - [HCB2012KF-121T50](https://jlcpcb.com/partdetail/TAITECH-HCB2012KF121T50/C304323) (Extended Part): 120Ω@100MHz 20mΩ 5A ±25%; 0805 Package

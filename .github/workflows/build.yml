@@ -76,7 +76,8 @@ jobs:
       - name: Firmware-Groesse
         shell: bash
         run: |
-          MAX=1310720
+          # Maximum aus der Compiler-Ausgabe (haengt vom PartitionScheme in sketch.yaml ab).
+          MAX=$(grep -oE "Maximum is [0-9]+" compile.log | head -1 | grep -oE "[0-9]+" || echo 1966080)
           SIZE=$(grep -oE "Sketch uses [0-9]+" compile.log | grep -oE "[0-9]+" || stat -c %s build_output/waage.ino.bin)
           PCT=$(( SIZE * 100 / MAX ))
           echo "Firmware: $SIZE B von $MAX B ($PCT %)"
