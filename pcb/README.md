@@ -48,19 +48,31 @@ Die Firmware übernimmt diese Pins aus `firmware/waage/board.h` (Build-Profil `c
 Bestückt wird von Hand mit Schablone, deshalb ohne Bestückservice. Aufgeschmolzen wird auf einer Hotplate oder mit Heißluft:
 Das ESP-Modul (Pads unten) und das Massepad des TP4056 lassen sich nicht mit dem Lötkolben löten.
 
-| Datei in `fertigung/`     | Zweck                                                                                                             |
-| ------------------------- | ----------------------------------------------------------------------------------------------------------------- |
-| `hauptplatine-gerber.zip` | Gerber und Bohrdaten der Hauptplatine für JLCPCB (enthält auch die Pastenlage für die Schablone). Oberfläche ENIG |
-| `frontplatine-gerber.zip` | Gerber und Bohrdaten der Front-Platine                                                                            |
-| `Einkaufsliste.md`        | Alles für 10 Geräte: Einstellungen bei JLC, Bauteile von LCSC, Teile anderer Händler, Filament                    |
-| `lcsc-warenkorb.csv`      | LCSC-Warenkorb zum Hochladen (BOM Tool)                                                                           |
-| `hauptplatine_ibom.html`  | Interaktive Bestückungshilfe (im Browser öffnen, Teile abhaken)                                                   |
-| `hauptplatine-pos.csv`    | Bauteilpositionen (falls doch bestückt wird)                                                                      |
+| Datei in `fertigung/`         | Zweck                                                                                                             |
+| ----------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| `hauptplatine-gerber.zip`     | Gerber und Bohrdaten der Hauptplatine für JLCPCB (enthält auch die Pastenlage für die Schablone). Oberfläche ENIG |
+| `frontplatine-gerber.zip`     | Gerber und Bohrdaten der Front-Platine                                                                            |
+| `Einkaufsliste.md`            | Alles für 10 Geräte: Einstellungen bei JLC, Bauteile von LCSC, Teile anderer Händler, Filament                    |
+| `lcsc-warenkorb.csv`          | LCSC-Warenkorb zum Hochladen (BOM Tool)                                                                           |
+| `hauptplatine-bestueckung.md` | Bestückungszettel: Nummer auf dem Bestückungsdruck → Wert, Bauform, Referenzen, LCSC                              |
+| `hauptplatine_ibom.html`      | Interaktive Bestückungshilfe (im Browser öffnen, Teile abhaken)                                                   |
+| `hauptplatine-pos.csv`        | Bauteilpositionen (falls doch bestückt wird)                                                                      |
+
+**Bestückungsdruck:** Neben jedem Bauteil steht die Nummer seiner Teilegruppe. Gleiche Teile (Wert und Bauform) haben
+dieselbe Zahl, z. B. alle 10k-Widerstände eine 6. Den Bestückungszettel daneben legen und gruppenweise bestücken.
+Die Referenzen (R1, C2 …) liegen nur noch auf der Fab-Lage und in der iBOM. Auf der Rückseite stehen Titel,
+Jumper-Hinweis und die Aderfarben der Wägezelle an J6.
+
+**JLC-DFM:** Vias halten mindestens 0,15 mm (meist 0,2 mm) Abstand zu allen Pads, die Kupferflächen haben echte
+Wärmefallen (Spalt 0,25 mm, Steg 0,4 mm). Eng umbaute GND-Pads sind massiv angeschlossen.
 
 Neu erzeugen (Docker-Image `kicad/kicad:10.0`):
 
 ```sh
 cd pcb
+K="docker run --rm -u $(id -u):$(id -g) -e HOME=/tmp -v $PWD:/p -w /p kicad/kicad:10.0"
+$K python3 tools/dfm_fix.py hauptplatine/hauptplatine.kicad_pcb   # Vias weg von Pads, Wärmefallen (--check: nur prüfen)
+$K python3 tools/silk.py hauptplatine/hauptplatine.kicad_pcb      # Gruppennummern, Bestückungszettel, Rückseite
 sh tools/fertigung.sh        # Gerber, Bohrdaten, Positionen, Stücklisten, STEP für das Gehäuse
 python3 tools/einkauf.py     # Einkaufsliste und Warenkorb mit aktuellen LCSC-Preisen
 ```
@@ -75,7 +87,7 @@ DRC mit KiCad 10 und `--schematic-parity`: keine Fehler und keine offenen Verbin
 - Hauptplatine:
   - `net_conflict` A2/A3/A10/A11/B2/B3/B10/B11 an J5. Das Symbol hat USB-3-Pins, die die 16-polige USB-2-Buchse nicht besitzt.
   - `lib_footprint_mismatch` bei BT1/U6 (lokal angepasste Footprints).
-  - Bestückungsdruck an der Kante (6×).
+  - Bestückungsdruck an der Kante (5×).
 
 ## Externe Bibliotheken
 

@@ -1,7 +1,7 @@
 (kicad_pcb
 	(version 20260206)
 	(generator "pcbnew")
-	(generator_version "10.99")
+	(generator_version "10.0")
 	(general
 		(thickness 1.6)
 		(legacy_teardrops no)
@@ -94,12 +94,12 @@
 		(descr "Fertiges TTP223-Touchmodul 11 x 14 mm auf der Vorderseite, Sensorfläche nach außen, Bauteilseite zur Platine, auf Stiftleiste mit Kunststoff-Abstandshalter (2,5 mm). Von vorn (Sensorseite, Pins oben) gesehen: VCC I/O GND; von der Bauteilseite: GND I/O VCC.")
 		(tags "module")
 		(property "Reference" "J4"
-			(at 0 -2.8 0)
-			(layer "F.SilkS")
+			(at -6.717858 9.5875 0)
+			(layer "F.Fab")
 			(uuid "f83ae72f-8540-4f9a-ae20-167cfd83049b")
 			(effects
 				(font
-					(size 1 1)
+					(size 0.8 0.75)
 					(thickness 0.15)
 				)
 			)
@@ -299,12 +299,12 @@
 		(descr "Fertiges OLED-Modul 0,91 Zoll 128x32 (SSD1306/SSD1315), 38 x 12 mm, Stiftleiste GND VCC SCK SDA. Modul liegt flach auf, Pins direkt eingelötet.")
 		(tags "module")
 		(property "Reference" "J2"
-			(at 17 -3.4 0)
+			(at 17.1 10.96625 0)
 			(layer "F.Fab")
 			(uuid "743d6e86-4b2f-48d2-9a5a-49029cfac7f0")
 			(effects
 				(font
-					(size 1 1)
+					(size 0.8 0.75)
 					(thickness 0.15)
 				)
 			)
@@ -506,12 +506,12 @@
 		(descr "Fertiges TTP223-Touchmodul 11 x 14 mm auf der Vorderseite, Sensorfläche nach außen, Bauteilseite zur Platine, auf Stiftleiste mit Kunststoff-Abstandshalter (2,5 mm). Von vorn (Sensorseite, Pins oben) gesehen: VCC I/O GND; von der Bauteilseite: GND I/O VCC.")
 		(tags "module")
 		(property "Reference" "J3"
-			(at 0 -2.8 0)
-			(layer "F.SilkS")
+			(at -6.717858 14.5875 0)
+			(layer "F.Fab")
 			(uuid "66b43401-a1b4-4562-803f-3c69260e5dcb")
 			(effects
 				(font
-					(size 1 1)
+					(size 0.8 0.75)
 					(thickness 0.15)
 				)
 			)
@@ -711,13 +711,13 @@
 		(descr "SMD-Stiftleiste 1x6, 2,54 mm, gerade, versetzte Lötbeine (HX PZ2.54-1x6P TP-YQ, LCSC C41417363). Pin 1 im Ursprung, Pins entlang +y wie PinHeader_1x06_P2.54mm_Vertical. Kunststoffkörper 2,5 mm, Stift 6 mm.")
 		(tags "pin header SMD 2.54 1x06 staggered")
 		(property "Reference" "J1"
-			(at -3.8 2.2 270)
-			(layer "B.SilkS")
+			(at -4.30625 -6.35 0)
+			(layer "B.Fab")
 			(uuid "84bb21c7-9dee-4b8d-8fc3-74e6ef3f8ddc")
 			(effects
 				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
+					(size 0.8 0.75)
+					(thickness 0.15)
 				)
 				(justify mirror)
 			)
@@ -972,6 +972,18 @@
 		(layer "Edge.Cuts")
 		(uuid "7f3cba0c-7931-4540-9643-0205d15ce093")
 	)
+	(gr_text "100waage Front Rev. 2"
+		(at 172.745001 103.778 0)
+		(layer "B.SilkS")
+		(uuid "b329bde9-4c2e-4a2c-84af-6e3f34d4dd6f")
+		(effects
+			(font
+				(size 1.2 1.2)
+				(thickness 0.2)
+			)
+			(justify mirror)
+		)
+	)
 	(segment
 		(start 128.71 101.5)
 		(end 124.54 101.5)
@@ -1077,7 +1089,7 @@
 		(uuid "40265d97-32d2-4038-9d19-741a3deeab9e")
 	)
 	(segment
-		(start 137 109.6)
+		(start 137.173205 109.7)
 		(end 137.2 109.8)
 		(width 0.4)
 		(layer "F.Cu")
@@ -1117,7 +1129,7 @@
 		(uuid "d0e0daf1-86a5-4038-afd3-e981996396b5")
 	)
 	(via
-		(at 137 109.6)
+		(at 137.173205 109.7)
 		(size 0.6)
 		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
@@ -1134,7 +1146,7 @@
 	)
 	(segment
 		(start 136.99 109.6)
-		(end 137 109.6)
+		(end 137.173205 109.7)
 		(width 0.4)
 		(layer "B.Cu")
 		(net "+3V3")
