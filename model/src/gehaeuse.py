@@ -38,6 +38,7 @@ OLED_PCB = (23.5, 61.5, 5.0, 17.0)       # X0 X1 Z0 Z1 (Modul 38 x 12, liegt fla
 OLED_GLASS = (25.0, 55.0, 5.6, 16.4)
 OLED_PCB_T, OLED_GLASS_T = 1.2, 1.5
 TOUCH = [(76.0, 13.7), (9.0, 13.7)]      # Sensormitte (X, Z) J3 links / J4 rechts (von vorn gesehen umgekehrt)
+TOUCH_PINS = [81.5, 3.5]                 # Stiftreihen der TTP223 (X), Z 11,2-16,2: Lötstellen vorn auf der Front-Platine
 USB = (-11.27, -2.33, 4.65, 7.91)        # Y0 Y1 Z0 Z1 des Steckergehäuses (Mund bei X = -1,28)
 SWITCH = (-17.05, 7.45)                  # Hebel Y, Z (Mitte des Hebelwegs, aus dem 3D-Modell)
 LEDS = [(40.0, -17.6), (64.0, -42.0)]    # Lichtfenster über D6, D7 (D7: Fenster 4 mm versetzt, neben dem Schalenbock)
@@ -136,6 +137,9 @@ def wanne_body():
     win = bd.loft([bd.Plane.XZ.offset(-(wy0 - 0.01)) * bd.Pos(cx, cz) * bd.Rectangle(win_w, win_h),
                    bd.Plane.XZ.offset(-(OUT_Y[1] + 0.01)) * bd.Pos(cx, cz) * bd.Rectangle(win_w + 2 * skin, win_h + 2 * skin)])
     body -= win
+    # Freisparung für die Lötstellen der Touch-Stifte (vorn auf der Front-Platine), 0,6 tief (Stifte bündig kürzen)
+    for x in TOUCH_PINS:
+        body -= box(x - 1.3, x + 1.3, fy - 0.1, fy + 0.6, 10.2, 17.2)
     # Touch-Mulden außen (Restwand 1,4 mm vor der Sensorfläche)
     for x, z in TOUCH:
         d = FRONT_WALL - 1.4
@@ -260,8 +264,16 @@ def schale_druck():
 
 
 @model
+def blende_druck():
+    """Seitenblende wie gedruckt: Außenseite auf dem Bett."""
+    b = bd.Rot(0, -90, 0) * blende_body()
+    b.label = "blende"; b.color = COL_TUB
+    return b
+
+
+@model
 def kappen():
-    k = kappen_body()
+    k = bd.Location((0, 0, CAP_T), (180, 0, 0)) * kappen_body()   # Sichtseite aufs Bett
     k.label = "kappen"; k.color = COL_PAN
     return k
 
@@ -308,5 +320,6 @@ if __name__ == "__main__":
     blende()
     schale()
     schale_druck()
+    blende_druck()
     kappen()
     baugruppe()

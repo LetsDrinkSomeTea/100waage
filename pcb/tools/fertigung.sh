@@ -11,7 +11,7 @@ for b in hauptplatine frontplatine; do
      --subtract-soldermask --no-x2 --use-drill-file-origin -o fertigung/$b/ $b/$b.kicad_pcb
   $K pcb export drill --format excellon --drill-origin absolute --excellon-units mm --excellon-separate-th \
      --generate-map --map-format gerberx2 -o fertigung/$b/ $b/$b.kicad_pcb
-  $K pcb export pos --side front --format csv --units mm -o fertigung/$b-pos.csv $b/$b.kicad_pcb
+  [ $b = hauptplatine ] && $K pcb export pos --side front --format csv --units mm -o fertigung/$b-pos.csv $b/$b.kicad_pcb
   (cd fertigung/$b && rm -f ../$b-gerber.zip && zip -q ../$b-gerber.zip *)
   rm -rf fertigung/$b
 done

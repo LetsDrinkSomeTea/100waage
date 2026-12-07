@@ -7,6 +7,39 @@ import csv, json, math, sys, time, urllib.request
 
 N = int(sys.argv[1]) if len(sys.argv) > 1 else 10
 rows = {}
+EXTRA = """## JLCPCB: Platinen und Schablone (ohne Bestückung)
+
+| Teil | Datei | Einstellungen |
+|---|---|---|
+| Hauptplatine | `hauptplatine-gerber.zip` | 4 Lagen, 85 x 60 mm, 1,6 mm FR-4, Stack-up JLC04161H-7628 (Standard), HASL bleifrei, {n} Stück, Mindestbohrung 0,3 mm / Leiterbahn 0,15 mm (Standard ohne Aufpreis) |
+| Front-Platine | `frontplatine-gerber.zip` | 2 Lagen, 85 x 17,5 mm, **1,6 mm** (Maß geht in die Steckverbindung ein), HASL bleifrei, {n} Stück |
+| Schablone | aus `hauptplatine-gerber.zip` (F_Paste) | "Stencil", nur Oberseite, ohne Rahmen, 0,12 mm, Größe "customized" klein (spart Versand) |
+
+Die Front-Platine braucht keine Schablone (nur die SMD-Stiftleiste J1, von Hand gelötet).
+Hilfe beim Bestücken: `hauptplatine_ibom.html` (interaktive Stückliste, im Browser öffnen, Teile abhaken).
+
+## Sonstiges (nicht bei LCSC), für {n} Geräte
+
+| Menge | Teil | Hinweis |
+|--:|---|---|
+| {n} | OLED-Modul 0,91" 128x32 I2C (SSD1306 oder SSD1315), 4 Pins | Pinfolge **GND VCC SCL SDA** (es gibt Module mit VCC/GND vertauscht – nicht nehmen) |
+| {n2} | TTP223-Touchmodul 11 x 15 mm, 3 Pins | Pinfolge **GND I/O VCC**; Lötbrücken A/B offen lassen. Wird flach mit der Sensorseite auf die Rückseite der Front-Platine gelötet |
+| {n} | Wägezelle 75 x 12,7 x 12,7 mm, **3 kg** (2 kg geht auch) | Halbe/Krügle wiegen voll bis ~1,2 kg. Gewinde M4 (bei M4/M5-Zellen: M5-Seite nicht nutzen oder 2 Schrauben M5 kaufen) |
+| {n} | Li-Ion-Akku 10440 (AAA-Größe), 3,7 V, ~350 mAh, flacher Pluspol | Schutzschaltung ist auf der Platine (DW01A/FS8205A) |
+| {n} | JST-ZH-1,5-mm-Kabel 4-polig, einseitig vorgecrimpt, ~10 cm | Wägezelle an J6 (Stiftleiste B4B-ZR ist in der LCSC-Liste). J6 Pin 1 grün A+, 2 weiß A-, 3 schwarz E- (GND), 4 rot E+ (Adern der Zelle an das Kabel löten, Schrumpfschlauch) |
+| {n3} | Schraube M2,5 x 5 für Kunststoff (Torx/PZ, selbstschneidend), z. B. "PT 2,5x5" oder Blechschraube 2,2 x 6,5 | Hauptplatine auf die Dome (Kernloch 2,2 mm) |
+| {n2} | Schraube M4 x 10, Linsenkopf ISO 7380 (Innensechskant) | Boden -> festes Ende der Wägezelle (Langlöcher) |
+| {n2} | Schraube M4 x 6, Linsenkopf ISO 7380 | Schale -> freies Ende der Wägezelle; nicht zu fest ziehen (1,6 mm PLA unter dem Kopf) |
+| {n4} | Gummifüße selbstklebend Ø 8 mm, ~2 mm hoch | Mulden Ø 9 im Boden |
+
+## Filament (Bambu PLA, pro Gerät)
+
+| Teil | Filament | Menge |
+|---|---|--:|
+| Wanne + Seitenblende | PLA Matte Kohlschwarz | ~35 g |
+| Wägeschale + Kappen | PLA Basic Sonnenblumen-Gelb | ~21 g |
+| Einleger (Linie, "100", Lichtfenster) | PLA Matte Elfenbeinweiß | ~1 g |
+"""
 for b in ('hauptplatine', 'frontplatine'):
     for r in csv.DictReader(open(f'{b}/{b}_bom.csv')):
         if not r['LCSC'] or r['DNP']:
@@ -59,7 +92,7 @@ for r in out:
     warn = ' ⚠' if r['lager'] < r['menge'] else ''
     L.append(f"| [{r['lcsc']}]({r['link']}) | {r['mpn']} | {r['wert']} | {r['fp']} | {r['pro']} | {r['bedarf']} | {r['menge']} | "
              f"{r['preis']:.4f} | {r['summe']:.2f} | {r['lager']}{warn} | {r['refs']} |")
-L += ['', f'**Summe LCSC: ca. {total:.2f} USD** ({len(out)} Positionen)', '']
+L += ['', f'**Summe LCSC: ca. {total:.2f} USD** ({len(out)} Positionen)', '', EXTRA.format(n=N, n2=2 * N, n3=3 * N, n4=4 * N)]
 open('fertigung/Einkaufsliste.md', 'w').write('\n'.join(L) + '\n')
 print(f'{len(out)} Positionen, {total:.2f} USD')
 for r in out:

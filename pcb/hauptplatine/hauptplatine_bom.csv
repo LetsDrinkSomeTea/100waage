@@ -13,6 +13,7 @@
 "FB1","120R@100MHz","waage:L_0805_2012Metric","C304323","1",""
 "FB2","600R@100MHz","waage:L_0603_1608Metric","C19330","1",""
 "J1","Front 1x06","waage:PinSocket_1x06_P2.54mm_Horizontal","C2897388","1",""
+"J6","Loadcell_Socket","waage:JST_ZH_B4B-ZR_1x04_P1.50mm_Vertical","C157997","1",""
 "J5","TYPE-C-31-M-12","waage:USB_C_Receptacle_HRO_TYPE-C-31-M-12","C165948","1",""
 "JP1","Rate","waage:SolderJumper-2_P1.3mm_Bridged2Bar_Pad1.0x1.5mm","","1",""
 "Q1","FS8205A","waage:SOT-23-6","C2830320","1",""
