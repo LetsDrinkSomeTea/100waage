@@ -16,7 +16,7 @@ Stand nach dem Review (2026-12-07):
   das braucht den Hochpräzisionsdruck). C11, Q4 und R8 haben dafür keinen Platz für ihre Gruppennummer, sie stehen
   im Bestückungszettel.
 - JP1 ist offen: HX711 mit 10 Messungen/s. Für 80/s mit Lötzinn brücken.
-- Ladestrom 120 mA (R2 10k). Am Buzzer-Transistor sitzt ein Pull-down (R28).
+- Ladestrom ca. 235 mA (R2 5k1, TP4056: 1200 V / R_PROG), passend für 10440-Zellen ab ca. 300 mAh (≤ 0,8 C). Am Buzzer-Transistor sitzt ein Pull-down (R28).
 - Touchmodule vorn auf der Front-Platine, Sensor nach außen. Vor der ESP-Antenne liegt auf der Front-Platine eine
   Kupfer-Sperrfläche, das nächste Touchmodul sitzt über 10 mm daneben.
 

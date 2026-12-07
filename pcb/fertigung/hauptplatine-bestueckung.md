@@ -8,9 +8,9 @@ gleiche Teile (Wert und Bauform) haben dieselbe Zahl. Erzeugt von `tools/silk.py
 |   1 | 100                | R_0603_1608Metric                                     |     4 | R6 R8 R9 R27                           | C22775    |
 |   2 | 470                | R_0603_1608Metric                                     |     1 | R17                                    | C23179    |
 |   3 | 1k                 | R_0603_1608Metric                                     |     1 | R5                                     | C21190    |
-|   4 | 5k1                | R_0603_1608Metric                                     |     2 | R7 R15                                 | C23186    |
+|   4 | 5k1                | R_0603_1608Metric                                     |     3 | R2 R7 R15                              | C23186    |
 |   5 | 8.2K               | R_0603_1608Metric                                     |     1 | R11                                    | C25981    |
-|   6 | 10k                | R_0603_1608Metric                                     |     9 | R2 R10 R12 R16 R21 R22 R23 R24 R30     | C25804    |
+|   6 | 10k                | R_0603_1608Metric                                     |     8 | R10 R12 R16 R21 R22 R23 R24 R30        | C25804    |
 |   7 | 47k                | R_0603_1608Metric                                     |     2 | R3 R4                                  | C25819    |
 |   8 | 100k               | R_0603_1608Metric                                     |     7 | R18 R19 R25 R26 R28 R29 R31            | C25803    |
 |   9 | 470k               | R_0603_1608Metric                                     |     2 | R13 R14                                | C23178    |

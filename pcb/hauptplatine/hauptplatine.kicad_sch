@@ -10652,7 +10652,7 @@
 			(do_not_autoplace no)
 			(effects (font (size 1.27 1.27)) (justify left))
 		)
-		(property "Value" "10k"
+		(property "Value" "5k1"
 			(at 175.26 59.6899 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10679,7 +10679,7 @@
 			(do_not_autoplace no)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "LCSC" "C25804"
+		(property "LCSC" "C23186"
 			(at 172.72 58.42 0)
 			(hide yes)
 			(show_name no)
