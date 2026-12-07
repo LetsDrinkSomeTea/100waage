@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Schreibt waage/version_gen.h mit der Firmware-Version aus `git describe`.
+# Schreibt firmware/waage/version_gen.h mit der Firmware-Version aus `git describe`.
 # Die Datei wird nur neu geschrieben, wenn sich die Version aendert.
 set -euo pipefail
 

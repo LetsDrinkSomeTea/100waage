@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Firmware im Docker-Container bauen (feste Versionen aus waage/sketch.yaml).
-# Ergebnis: build/waage.ino.bin
+# Ergebnis: firmware/build/waage.ino.bin
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")" && pwd)"
@@ -18,4 +18,4 @@ fi
 echo ">>> Kompiliere Sketch..."
 docker run --rm -v "$ROOT:/repo" -w /repo "$IMAGE" \
   arduino-cli compile --profile c3 --warnings default --output-dir build waage
-echo ">>> Firmware: build/waage.ino.bin"
+echo ">>> Firmware: firmware/build/waage.ino.bin"

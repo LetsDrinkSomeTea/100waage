@@ -654,7 +654,7 @@ geänderte Felder.
 
 ### API
 
-Vollständige Beschreibung mit allen Feldern: Kommentar in `waage/web.h`.
+Vollständige Beschreibung mit allen Feldern: Kommentar in `firmware/waage/web.h`.
 Anfragen `application/x-www-form-urlencoded`, Antworten JSON mit
 `Cache-Control: no-store`, Fehler `{"ok":false,"error":"…","field":"…"}`.
 
@@ -683,20 +683,20 @@ danach wieder an. Während des Uploads blockiert der Loop (10–30 s).
 
 ## Build und Version
 
-- Profil `c3` in `waage/sketch.yaml` mit festen Versionen: ESP32-Core 3.3.12,
+- Profil `c3` in `firmware/waage/sketch.yaml` mit festen Versionen: ESP32-Core 3.3.12,
   Adafruit SSD1306 2.5.17, Adafruit GFX 1.12.6, Adafruit BusIO 1.17.4,
   HX711 (Rob Tillaart) 0.6.5.
-- `tools/gen_version.sh` schreibt `waage/version_gen.h` aus `git describe`
+- `firmware/tools/gen_version.sh` schreibt `firmware/waage/version_gen.h` aus `git describe`
   (nicht eingecheckt); ohne die Datei heißt die Version `dev-<Datum>`. Die
   Version erscheint beim Start auf dem Display, im Seriellen Log, im Web und im
   Duell-Debug.
-- `compile.sh` baut im Docker-Image (arduino-cli 1.3.1, per sha256 geprüft);
+- `firmware/compile.sh` baut im Docker-Image (arduino-cli 1.3.1, per sha256 geprüft);
   das Image-Tag hängt vom Inhalt von `Dockerfile` und `sketch.yaml` ab.
 - Flash-Belegung derzeit ca. 92 % der OTA-Partition (Standard-Partitionstabelle).
 
 ## Tests
 
-`./test/run.sh` baut jeden Test mit `g++ -std=c++17 -Wall -Wextra -Werror` und
+`./firmware/test/run.sh` baut jeden Test mit `g++ -std=c++17 -Wall -Wextra -Werror` und
 führt ihn aus; `SANITIZE=1` zusätzlich mit AddressSanitizer und UBSan.
 
 | Test                                   | Prüft                                                                               |
