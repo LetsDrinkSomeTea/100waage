@@ -3,16 +3,16 @@
 Gehäuse Rev. 2 für Haupt- und Front-Platine, parametrisch in build123d (`src/gehaeuse.py`, text-to-cad).
 Gedruckt wird auf einem Bambu Lab P2S in PLA mit drei Farben und nur wenigen Farbwechseln.
 
-| Datei | Inhalt |
-| --- | --- |
-| `src/gehaeuse.py` | Modell: Wanne, Seitenblende, Wägeschale + Einleger, Abdeckkappen, Baugruppe mit Platinen, Explosionsdarstellung |
-| `platinen/*.step` | Platinen mit Bauteilen (Export aus KiCad, Ursprung 100/100 mm) |
-| `druck/1_wanne_blende_P2S.gcode.3mf` | **Druckplatte 1**: Wanne und Seitenblende, PLA Matte Kohlschwarz, ca. 52 min, ca. 39 g |
-| `druck/2_schale_P2S.gcode.3mf` | **Druckplatte 2**: Wägeschale und 2 Kappen in PLA Basic Sonnenblumen-Gelb, Einleger in PLA Matte Elfenbeinweiß, ca. 36 min, ca. 22 g + 1 g |
-| `druck/stl/` | Einzelteile als STL, schon in Druckrichtung gedreht |
-| `export/` | Explosionsdarstellung (`explosion_vorn.png`, `explosion_hinten.png`), STEP der Teile, Baugruppe als GLB (die Baugruppe als STEP, 25 MB, ist nicht im Git: `cad model export <baugruppe-id> export/100waage_baugruppe.step`) |
-| `tools/` | `export_druck.py` (STLs), `druck.sh` (Slicen mit der Kommandozeile von Bambu Studio), `bambu_presets.py` |
-| `100Waage_test_Platine.3mf` | altes Gehäuse für die Testplatine (Rev. 1) |
+| Datei                                | Inhalt                                                                                                                                                                                                                      |
+| ------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `src/gehaeuse.py`                    | Modell: Wanne, Seitenblende, Wägeschale + Einleger, Abdeckkappen, Baugruppe mit Platinen, Explosionsdarstellung                                                                                                             |
+| `platinen/*.step`                    | Platinen mit Bauteilen (Export aus KiCad, Ursprung 100/100 mm)                                                                                                                                                              |
+| `druck/1_wanne_blende_P2S.gcode.3mf` | **Druckplatte 1**: Wanne und Seitenblende, PLA Matte Kohlschwarz, ca. 52 min, ca. 39 g                                                                                                                                      |
+| `druck/2_schale_P2S.gcode.3mf`       | **Druckplatte 2**: Wägeschale und 2 Kappen in PLA Basic Sonnenblumen-Gelb, Einleger in PLA Matte Elfenbeinweiß, ca. 36 min, ca. 22 g + 1 g                                                                                  |
+| `druck/stl/`                         | Einzelteile als STL, schon in Druckrichtung gedreht                                                                                                                                                                         |
+| `export/`                            | Explosionsdarstellung (`explosion_vorn.png`, `explosion_hinten.png`), STEP der Teile, Baugruppe als GLB (die Baugruppe als STEP, 25 MB, ist nicht im Git: `cad model export <baugruppe-id> export/100waage_baugruppe.step`) |
+| `tools/`                             | `export_druck.py` (STLs), `druck.sh` (Slicen mit der Kommandozeile von Bambu Studio), `bambu_presets.py`                                                                                                                    |
+| `100Waage_test_Platine.3mf`          | altes Gehäuse für die Testplatine (Rev. 1)                                                                                                                                                                                  |
 
 ## Drucken
 
