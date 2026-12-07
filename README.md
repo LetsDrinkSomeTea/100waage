@@ -23,6 +23,10 @@ Duell-Modus per Funk gegeneinander antreten. Technische Details stehen in [Specs
 | Taster     | GPIO 5 (HIGH = gedrückt, weckt aus dem Deep-Sleep)               |
 | Akku       | Li-Ion mit Schutzschaltung, Spannungsteiler an GPIO 0 (optional) |
 
+Diese Tabellen beschreiben den Aufbau mit ESP32-C3 Super Mini, für den die Firmware geschrieben ist. Die eigene
+Platine (Rev. 2, [`pcb/`](pcb/)) hat zwei Touch-Tasten, WS2812-LEDs, Buzzer und Ladestatus und eine andere
+Pinbelegung, siehe [pcb/README.md](pcb/README.md#pinbelegung-esp32-c3-rev-2). Die Firmware ist dafür noch nicht angepasst.
+
 | Funktion        | GPIO    |
 | --------------- | ------- |
 | OLED SDA / SCL  | 8 / 9   |

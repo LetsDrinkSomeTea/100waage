@@ -5,12 +5,12 @@ Gedruckt wird auf einem Bambu Lab P2S in PLA mit drei Farben und nur wenigen Far
 
 | Datei | Inhalt |
 | --- | --- |
-| `src/gehaeuse.py` | Modell: Wanne, Seitenblende, Wägeschale + Einleger, Abdeckkappen, Baugruppe mit Platinen |
+| `src/gehaeuse.py` | Modell: Wanne, Seitenblende, Wägeschale + Einleger, Abdeckkappen, Baugruppe mit Platinen, Explosionsdarstellung |
 | `platinen/*.step` | Platinen mit Bauteilen (Export aus KiCad, Ursprung 100/100 mm) |
 | `druck/1_wanne_blende_P2S.gcode.3mf` | **Druckplatte 1**: Wanne und Seitenblende, PLA Matte Kohlschwarz, ca. 52 min, ca. 39 g |
 | `druck/2_schale_P2S.gcode.3mf` | **Druckplatte 2**: Wägeschale und 2 Kappen in PLA Basic Sonnenblumen-Gelb, Einleger in PLA Matte Elfenbeinweiß, ca. 36 min, ca. 22 g + 1 g |
 | `druck/stl/` | Einzelteile als STL, schon in Druckrichtung gedreht |
-| `export/` | STEP der Teile, Baugruppe als GLB (die Baugruppe als STEP, 25 MB, ist nicht im Git: `cad model export <baugruppe-id> export/100waage_baugruppe.step`) |
+| `export/` | Explosionsdarstellung (`explosion_vorn.png`, `explosion_hinten.png`), STEP der Teile, Baugruppe als GLB (die Baugruppe als STEP, 25 MB, ist nicht im Git: `cad model export <baugruppe-id> export/100waage_baugruppe.step`) |
 | `tools/` | `export_druck.py` (STLs), `druck.sh` (Slicen mit der Kommandozeile von Bambu Studio), `bambu_presets.py` |
 | `100Waage_test_Platine.3mf` | altes Gehäuse für die Testplatine (Rev. 1) |
 
@@ -37,6 +37,13 @@ sh tools/druck.sh                                           # slicen (Bambu-Stud
 ```
 
 ## Teile und Zusammenbau
+
+![Explosionsdarstellung von vorn](export/explosion_vorn.png)
+
+Von unten nach oben in Einbaureihenfolge: Gummifüße und M4×10, Wanne, beide Platinen zusammengesteckt (mit OLED
+und Touchmodulen), M2,5-Schrauben und Akku, Wägezelle, links die Seitenblende, Wägeschale mit M4×6 und Kappen.
+Ansicht von hinten: [`export/explosion_hinten.png`](export/explosion_hinten.png). Neu rendern:
+`cad model snapshot <explosion-id> export/explosion_vorn.png --preview --camera 150:20` (hinten `330:20`).
 
 Kauf-Teile für 10 Geräte stehen in [`pcb/fertigung/Einkaufsliste.md`](../pcb/fertigung/Einkaufsliste.md).
 Pro Gerät braucht man:

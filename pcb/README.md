@@ -15,6 +15,25 @@ Stand nach dem Review (2026-12-07):
 - Touchmodule vorn auf der Front-Platine, Sensor nach außen. Vor der ESP-Antenne liegt auf der Front-Platine eine
   Kupfer-Sperrfläche, das nächste Touchmodul sitzt über 10 mm daneben.
 
+## Pinbelegung ESP32-C3 (Rev. 2)
+
+Die Firmware in `firmware/` ist noch für den Aufbau mit ESP32-C3 Super Mini (Rev. 1) geschrieben. Für Rev. 2 gilt:
+
+| Funktion | GPIO | Netz | Hinweis |
+| --- | --- | --- | --- |
+| OLED SDA / SCL | 8 / 9 | DP_SDA / DP_SCK | |
+| HX711 DAT / CLK | 7 / 6 | HX_DAT / HX_CLK | CLK im Deep-Sleep per GPIO-Hold high halten |
+| Touch links / rechts | 5 / 1 | TOUCH_L / TOUCH_R | TTP223, aktiv high, Wake-up-Quelle |
+| Akkuspannung (ADC) | 0 | BAT_SENSE | Spannungsteiler |
+| Laden / voll | 3 / 20 | CHRG_IO / STDBY_IO | aktiv low (TP4056 über Teiler), ohne USB beide high |
+| LED-Versorgung | 2 | LED_EN | low = WS2812 an (R19 hält GPIO2 beim Reset high, LEDs aus) |
+| LED-Daten | 4 | LED_DIN | 2× WS2812 |
+| Buzzer | 10 | Buzzer | high = an, R28 Pull-down |
+| USB D− / D+ | 18 / 19 | USB_DNEG / USB_DPOS | USB-Serial-JTAG des ESP32-C3 |
+| Debug-UART TX | 21 | DBG_TX | Testpunkt |
+
+## Dateien
+
 | Ordner/Datei | Inhalt |
 | --- | --- |
 | `hauptplatine/hauptplatine.kicad_pro` | Hauptplatine: Schaltplan (Unterpläne `hx711`, `buzzer`, `status`), Layout, `hauptplatine_bom.csv` |

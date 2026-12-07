@@ -308,13 +308,7 @@ def stand_ins():
 
 @model
 def baugruppe():
-    haupt = bd.Pos(0, 0, BOARD_Z) * xbf.read("platinen/hauptplatine.xbf")
-    haupt.label = "hauptplatine"
-    front = xbf.read("platinen/frontplatine.xbf")
-    # Front-Platine: X = 85 - Xs, Y = Zs, Z = 18 + Ys
-    loc = bd.Location(bd.Plane(origin=(85.0, 0.0, 18.0), x_dir=(-1, 0, 0), z_dir=(0, 1, 0)))
-    front = loc * front
-    front.label = "frontplatine"
+    haupt, front = platinen()
     pan = schale().shape
     caps = []
     top = PAN_Z0 + PAN_T
@@ -327,6 +321,79 @@ def baugruppe():
     return bd.Compound(children=parts, label="100waage")
 
 
+COL_SCREW = "#9aa0a6"
+
+
+def schraube(x, y, z, d, l, kopf_d, kopf_h, kopf_unten, label):
+    """Linsenkopfschraube; z = Auflage des Kopfes, Schaft nach oben (kopf_unten) oder nach unten."""
+    head = bd.Cylinder(kopf_d / 2, kopf_h, align=(bd.Align.CENTER, bd.Align.CENTER, bd.Align.MIN))
+    head = head.fillet(min(kopf_h * 0.8, kopf_d / 2 - 0.1), head.edges().group_by(bd.Axis.Z)[-1])
+    shaft = bd.Cylinder(d / 2, l, align=(bd.Align.CENTER, bd.Align.CENTER, bd.Align.MIN))
+    if kopf_unten:      # Kopf unten, Schaft zeigt nach oben
+        s = bd.Pos(x, y, z) * (bd.Rot(180, 0, 0) * head + shaft)
+    else:
+        s = bd.Pos(x, y, z) * (head + bd.Pos(0, 0, -l) * shaft)
+    s.label = label; s.color = COL_SCREW
+    return s
+
+
+def platinen():
+    haupt = bd.Pos(0, 0, BOARD_Z) * xbf.read("platinen/hauptplatine.xbf")
+    haupt.label = "hauptplatine"
+    front = xbf.read("platinen/frontplatine.xbf")
+    # Front-Platine: X = 85 - Xs, Y = Zs, Z = 18 + Ys
+    loc = bd.Location(bd.Plane(origin=(85.0, 0.0, 18.0), x_dir=(-1, 0, 0), z_dir=(0, 1, 0)))
+    front = loc * front
+    front.label = "frontplatine"
+    return haupt, front
+
+
+# Explosionsabstände (Z) in Einbaureihenfolge
+EX_FUESSE, EX_M4_UNTEN = -14.0, -30.0
+EX_PLATINEN, EX_ZELLE, EX_BLENDE, EX_SCHALE = 32.0, 72.0, 36.0, 100.0
+
+
+@model
+def explosion():
+    """Explosionsdarstellung: jedes Teil über/unter seinem Einbauort, Platinen als Ganzes."""
+    parts = []
+    # unten: Gummifüße, M4x10 von unten in das feste Ende der Zelle
+    for x in (OUT_X[0] + 8, OUT_X[1] - 8):
+        for y in (OUT_Y[0] + 8, OUT_Y[1] - 8):
+            f = bd.Pos(x, y, -FLOOR + EX_FUESSE) * bd.Cylinder(4.0, 2.5, align=(bd.Align.CENTER, bd.Align.CENTER, bd.Align.MAX))
+            f.label = f"fuss_{len(parts)}"; f.color = "#3a3a3a"
+            parts.append(f)
+    yc = (CELL[2] + CELL[3]) / 2
+    for a, b in M4_SLOTS:
+        parts.append(schraube(CELL[0] + (a + b) / 2, yc, -FLOOR + EX_M4_UNTEN, 4.0, 10.0, 7.6, 2.2, True,
+                              f"m4x10_{int(a)}"))
+    parts.append(wanne().shape)
+    # Platinen (Front-Platine auf J1 gesteckt, mit OLED und Touchmodulen)
+    haupt, front = platinen()
+    cell, oled, *touch = stand_ins()
+    for p in [haupt, front, oled] + touch:
+        parts.append(bd.Pos(0, 0, EX_PLATINEN) * p)
+    top = BOARD_Z + PCB_T + EX_PLATINEN
+    for i, (x, y) in enumerate(HOLES_M25):
+        parts.append(schraube(x, y, top + 14.0, 2.5, 5.0, 4.5, 1.8, False, f"m25x5_{i + 1}"))
+    akku = bd.Pos(32.0, -53.0, top + 24.0) * bd.Rot(0, 90, 0) * bd.Cylinder(5.0, 44.0)
+    akku.label = "akku_10440"; akku.color = "#2f6db3"
+    parts.append(akku)
+    # Wägezelle über dem Sockel, Seitenblende links darüber (von oben in die Nuten)
+    parts.append(bd.Pos(0, 0, EX_ZELLE) * cell)
+    parts.append(bd.Pos(-28.0, 0, EX_BLENDE) * blende().shape)
+    # Schale, M4x6 von oben, Kappen
+    parts.append(bd.Pos(0, 0, EX_SCHALE) * schale().shape)
+    ptop = PAN_Z0 + PAN_T + EX_SCHALE
+    for a, b in M4_SLOTS:
+        x = CELL[1] - (a + b) / 2
+        parts.append(schraube(x, yc, ptop + 10.0, 4.0, 6.0, 7.6, 2.2, False, f"m4x6_{int(a)}"))
+        c = bd.Pos(CELL[1] - b, yc, ptop + 18.0) * slot_z(0, b - a, 0, 8.2, 0, CAP_T)
+        c.label = f"kappe_{int(a)}"; c.color = COL_PAN
+        parts.append(c)
+    return bd.Compound(children=parts, label="100waage_explosion")
+
+
 if __name__ == "__main__":
     wanne()
     blende()
@@ -335,3 +402,4 @@ if __name__ == "__main__":
     blende_druck()
     kappen()
     baugruppe()
+    explosion()
