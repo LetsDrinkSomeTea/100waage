@@ -65,6 +65,13 @@ constexpr uint32_t REMOVED_MS = 500;
 constexpr uint32_t FINAL_MIN_SHOW_MS = 3000;
 constexpr uint32_t WAITREADY_TIMEOUT_MS = 60000;
 constexpr uint32_t NEGZERO_MS = 1000;
+// Duell-Start: 3-2-1 je COUNTDOWN_STEP_MS, dann "Los!". Wer vorher abhebt,
+// hat einen Fehlstart (verlaesst die Runde = aufgegeben).
+constexpr int COUNTDOWN_STEPS = 3;
+constexpr uint32_t COUNTDOWN_STEP_MS = 1000;
+constexpr uint32_t COUNTDOWN_MS = COUNTDOWN_STEPS * COUNTDOWN_STEP_MS;
+constexpr uint32_t GO_SHOW_MS = 1000;          // "Los!" so lange zeigen
+constexpr uint32_t FALSE_START_SHOW_MS = 3000; // "Fehlstart!" mindestens
 
 enum class Phase : uint8_t { Idle, Ready, Drinking, Result };
 
@@ -116,7 +123,8 @@ enum class Screen : uint8_t {
   Taring,       // "Tara..."
   WaitDuel,     // "Warte..." / "2/3 bereit"
   Ready,        // "Bereit?" dann Trinkspruch
-  DuelStart,    // Duell-Ziel
+  DuelStart,    // Countdown 3-2-1, "Los!", dann Duell-Ziel
+  FalseStart,   // "Fehlstart!" (vor "Los!" abgehoben)
   Drinking,     // Ladeanimation
   ResultSolo,
   ResultDuel
@@ -127,6 +135,8 @@ struct View {
   uint32_t screenSince; // Beginn des aktuellen Bildschirms
   float weight; // IdleStandard (0, wenn Auto-Zero aktiv und |w| < Schwelle)
   float goal;   // IdleGame: lokales Ziel (Prozent-Modus: %); DuelStart
+  // DuelStart: 3..1 Countdown, 0 = "Los!", -1 = danach (Ziel)
+  int8_t countdown;
   bool randomMode;
   bool glassOn;      // IdleGame: w > tol
   bool pct;          // Prozent-Ziel (Idle, Ready, Ergebnis)
@@ -222,6 +232,7 @@ private:
   float duelTarget_ = 0.0f;
   bool duelTargetSet_ = false;
   uint32_t timeStarted_ = 0, timeEnd_ = 0;
+  uint32_t goAt_ = 0; // Zeitpunkt von "Los!" (Duell)
   duell::View cachedView_ = {};
   bool haveCached_ = false;
   uint32_t soloSeq_ = 0;
@@ -254,6 +265,7 @@ private:
   void updateIdle(const cfg::Config &c, const Input &in);
   void updateReady(const cfg::Config &c, const Input &in);
   void startDrinking(const Input &in, uint32_t since);
+  void falseStart(uint32_t now);
   void updateDrinking(const cfg::Config &c, const Input &in);
   void finishDrinking(const Input &in);
   void updateResult(const cfg::Config &c, const Input &in);

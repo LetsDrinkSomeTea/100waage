@@ -149,6 +149,32 @@ static bool argBool(const char *name, bool *out, bool *present) {
   return true;
 }
 
+// Ereignis-Schalter fuer Ton und Licht: je ein Bool-Feld pro Bit
+struct MaskArg {
+  const char *name;
+  uint8_t bit;
+};
+static const MaskArg SOUND_ARGS[] = {{"sndKeys", cfg::SND_KEYS},
+                                     {"sndStart", cfg::SND_START},
+                                     {"sndResult", cfg::SND_RESULT},
+                                     {"sndCharge", cfg::SND_CHARGE},
+                                     {"sndLowBatt", cfg::SND_LOWBATT}};
+static const MaskArg LED_ARGS[] = {{"ledGame", cfg::LED_GAME},
+                                   {"ledCountdown", cfg::LED_COUNTDOWN},
+                                   {"ledCharge", cfg::LED_CHARGE}};
+
+template <size_t N>
+static bool argMask(const MaskArg (&args)[N], uint8_t *mask) {
+  for (const MaskArg &m : args) {
+    bool b, p;
+    if (!argBool(m.name, &b, &p))
+      return false;
+    if (p)
+      *mask = b ? (uint8_t)(*mask | m.bit) : (uint8_t)(*mask & ~m.bit);
+  }
+  return true;
+}
+
 static void sendApplyError(const ApplyResult &r) {
   sendError(r.status == Apply::Busy ? 409 : 400, r.error.message,
             r.error.field);
@@ -408,8 +434,13 @@ static void writeAdminConfig(web::JsonWriter &j) {
   j.key("statsAfterS").uinteger(c.statsAfterS);
   j.key("statsGoalS").uinteger(c.statsGoalS);
   j.key("statsStepS").uinteger(c.statsStepS);
-  j.key("holdTaraS").num(c.holdTaraMs / 1000.0f, 2);
-  j.key("holdStepS").num(c.holdStepMs / 1000.0f, 2);
+  j.key("holdS").num(c.holdMs / 1000.0f, 2);
+  j.key("soundLevel").uinteger(c.soundLevel);
+  j.key("ledLevel").uinteger(c.ledLevel);
+  for (const MaskArg &m : SOUND_ARGS)
+    j.key(m.name).flag(c.soundMask & m.bit);
+  for (const MaskArg &m : LED_ARGS)
+    j.key(m.name).flag(c.ledMask & m.bit);
   j.key("battDividerRatio").num(c.battDividerRatio, 3);
   j.key("batteryPresent").flag(c.batteryPresent);
   j.key("scaleFactor").num(c.scaleFactor, 4);
@@ -485,9 +516,17 @@ static void handleAdminConfigPost() {
     return;
   if (p)
     n.statsStepS = (uint8_t)u;
-  if (!argSeconds("holdTaraS", &n.holdTaraMs))
+  if (!argSeconds("holdS", &n.holdMs))
     return;
-  if (!argSeconds("holdStepS", &n.holdStepMs))
+  if (!argUint("soundLevel", 255, &u, &p))
+    return;
+  if (p)
+    n.soundLevel = (uint8_t)u;
+  if (!argUint("ledLevel", 255, &u, &p))
+    return;
+  if (p)
+    n.ledLevel = (uint8_t)u;
+  if (!argMask(SOUND_ARGS, &n.soundMask) || !argMask(LED_ARGS, &n.ledMask))
     return;
   if (!argBool("batteryPresent", &b, &p))
     return;

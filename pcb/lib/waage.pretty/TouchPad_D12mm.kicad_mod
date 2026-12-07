@@ -1,0 +1,115 @@
+(footprint "TouchPad_D12mm"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "Kapazitive Touch-Fläche, 12 mm, unter Lötstopplack. Keine Masse direkt dahinter (Keepout im Layout).")
+	(tags "touch capacitive pad")
+	(property "Reference" "REF**"
+		(at 0 -7.5 0)
+		(layer "F.SilkS")
+		(uuid "1617cf08-3b44-441c-b7c3-a118a8a2e11c")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "TouchPad_D12mm"
+		(at 0 7.5 0)
+		(layer "F.Fab")
+		(uuid "c8203604-6c78-46f3-af22-85cdfd2ae586")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "7a28c72e-3e35-4f2a-b54a-5395a1bc1842")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "5f0b2f37-18fa-4adf-8b9d-fa9282b41d95")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(attr smd exclude_from_pos_files exclude_from_bom)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_circle
+		(center 0 0)
+		(end 6.5 0)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.SilkS")
+		(uuid "b219f3e7-a85f-44ae-a301-b0201c2895ff")
+	)
+	(fp_circle
+		(center 0 0)
+		(end 7 0)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "c6c6a2cf-d6e0-425d-8608-65d3f214a191")
+	)
+	(pad "1" smd circle
+		(at 0 0)
+		(size 12 12)
+		(layers "F.Cu")
+		(zone_connect 0)
+		(uuid "44cd83cc-19f7-43f7-b93a-a360af2198ca")
+	)
+	(zone
+		(layers "B.Cu" "In1.Cu" "In2.Cu")
+		(uuid "4f987424-f9bf-4ede-9c49-dda2abe07a7f")
+		(name "touch_keepout")
+		(hatch edge 0.5)
+		(connect_pads
+			(clearance 0)
+		)
+		(min_thickness 0.25)
+		(keepout
+			(tracks not_allowed)
+			(vias not_allowed)
+			(pads allowed)
+			(copperpour not_allowed)
+			(footprints allowed)
+		)
+		(placement
+			(enabled no)
+			(sheetname "")
+		)
+		(fill
+			(thermal_gap 0.5)
+			(thermal_bridge_width 0.5)
+			(island_removal_mode 0)
+		)
+		(polygon
+			(pts
+				(xy -6 0) (xy -4.243 -4.243) (xy 0 -6) (xy 4.243 -4.243) (xy 6 0) (xy 4.243 4.243) (xy 0 6) (xy -4.243 4.243)
+			)
+		)
+	)
+	(embedded_fonts no)
+)

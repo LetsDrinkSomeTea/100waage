@@ -1,10 +1,11 @@
 #include "scale.h"
+#include "board.h"
 #include <Arduino.h>
 #include <HX711.h>
 #include <driver/gpio.h>
 
-constexpr int HX711_DAT = 21;
-constexpr int HX711_CLK = 20;
+constexpr int HX711_DAT = pins::HX_DAT;
+constexpr int HX711_CLK = pins::HX_CLK;
 constexpr uint32_t NO_SAMPLE_MS = 1000; // so lange ohne Sample = Sensorfehler
 constexpr uint32_t STALL_MS =
     500; // laengere Loop-Pause (OTA, AP-Start) zaehlt nicht

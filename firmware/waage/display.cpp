@@ -53,24 +53,28 @@ void drawLoadingAnimation(int frame) {
 }
 
 // Balken unten (y 24..31) mit Markierungen bei tickA/tickB/tickC
-void drawHoldBar(int filledPx, int tickA, int tickB, int tickC) {
+void drawHoldBar(int filledPx) {
   constexpr int Y = 24, H = 8;
   display.drawRect(0, Y, SCREEN_WIDTH, H, SSD1306_WHITE);
   if (filledPx > 0)
     display.fillRect(0, Y, filledPx, H, SSD1306_WHITE);
-  for (int x : {tickA, tickB, tickC}) {
-    display.drawFastVLine(x, Y - 3, 3, SSD1306_WHITE);
-    // In der Fuellung invertiert, damit die Marke sichtbar bleibt
-    display.drawFastVLine(x, Y + 1, H - 2,
-                          x < filledPx ? SSD1306_BLACK : SSD1306_WHITE);
-  }
 }
 
 // ── Icons ─────────────────────────────────────────────────────────────────────
 
-void drawBatteryIcon(int16_t x, int16_t y, int percent, bool low) {
+void drawBatteryIcon(int16_t x, int16_t y, int percent, bool low,
+                     uint8_t charge) {
   display.drawRect(x, y, 12, 7, SSD1306_WHITE);
   display.fillRect(x + 12, y + 2, 2, 3, SSD1306_WHITE);
+  if (charge == 1) {
+    // Blitz im leeren Akku
+    display.drawLine(x + 7, y + 1, x + 5, y + 3, SSD1306_WHITE);
+    display.drawFastHLine(x + 5, y + 3, 3, SSD1306_WHITE);
+    display.drawLine(x + 7, y + 3, x + 5, y + 5, SSD1306_WHITE);
+    return;
+  }
+  if (charge == 2)
+    percent = 100;
   if (low) {
     // Warnung: Ausrufezeichen statt Fuellung
     display.drawFastVLine(x + 6, y + 1, 3, SSD1306_WHITE);

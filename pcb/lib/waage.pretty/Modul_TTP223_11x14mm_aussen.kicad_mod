@@ -1,0 +1,187 @@
+(footprint "Modul_TTP223_11x14mm_aussen"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "Fertiges TTP223-Touchmodul 11 x 14 mm auf der Vorderseite, Sensorfläche nach außen, Bauteilseite zur Platine, auf Stiftleiste mit Kunststoff-Abstandshalter (2,5 mm). Von vorn (Sensorseite, Pins oben) gesehen: VCC I/O GND; von der Bauteilseite: GND I/O VCC.")
+	(tags "module")
+	(property "Reference" "REF**"
+		(at 0 -2.8 0)
+		(layer "F.SilkS")
+		(uuid "92cb9e4e-ed03-4c47-bd2c-1ad0f0fbd998")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "Modul_TTP223_11x14mm_aussen"
+		(at 0 14 0)
+		(layer "F.Fab")
+		(uuid "cf03911d-3a25-4786-86c9-55ad371c7777")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "329a0839-13ba-4c03-86b6-add908b941d0")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "9ba6ee73-ea80-4be6-9cf9-35274ff17831")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(attr through_hole exclude_from_bom)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_rect
+		(start -5.62 -1.62)
+		(end 5.62 12.62)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.SilkS")
+		(uuid "73324149-fdfe-4b5f-ad20-cf36066e5b69")
+	)
+	(fp_rect
+		(start -5.8 -1.8)
+		(end 5.8 12.8)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "cc5b4939-6917-4033-bfcc-b8d5b13841ea")
+	)
+	(fp_rect
+		(start -5.5 -1.5)
+		(end 5.5 12.5)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "3bfebee7-35ef-47ba-8612-e2036b2547a6")
+	)
+	(fp_text user "GND"
+		(at 2.54 1.9 0)
+		(layer "F.SilkS")
+		(uuid "ee9c1b4d-aa7e-4e1f-812e-c0d568a745e2")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(fp_text user "IO"
+		(at 0 1.9 0)
+		(layer "F.SilkS")
+		(uuid "2af12704-c10d-48fd-aa9b-7ec47e1aba89")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(fp_text user "VCC"
+		(at -2.54 1.9 0)
+		(layer "F.SilkS")
+		(uuid "74d9fdaf-9ed9-418a-be84-ffada6810575")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(fp_text user "Sensor"
+		(at 0 8 0)
+		(layer "F.Fab")
+		(uuid "8d79354c-5ef8-4d0b-82bf-a39af3923cdd")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.12)
+			)
+		)
+	)
+	(pad "1" thru_hole rect
+		(at 2.54 0)
+		(size 1.7 1.7)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "b3cf1857-5df2-40b1-9ebf-f3f8e3f91ea1")
+	)
+	(pad "2" thru_hole circle
+		(at 0 0)
+		(size 1.7 1.7)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "58953b2c-de1a-469d-9dcf-ecbc133f5090")
+	)
+	(pad "3" thru_hole circle
+		(at -2.54 0)
+		(size 1.7 1.7)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "3efc2645-9ecf-41e1-812d-48cb04ca019c")
+	)
+	(zone
+		(layers "F.Cu" "B.Cu" "In1.Cu" "In2.Cu")
+		(uuid "f903e6cb-2cbc-4172-9bd5-148a603541ea")
+		(name "touch_keepout")
+		(hatch edge 0.5)
+		(connect_pads
+			(clearance 0)
+		)
+		(min_thickness 0.25)
+		(keepout
+			(tracks not_allowed)
+			(vias not_allowed)
+			(pads allowed)
+			(copperpour not_allowed)
+			(footprints allowed)
+		)
+		(placement
+			(enabled no)
+			(sheetname "")
+		)
+		(fill
+			(thermal_gap 0.5)
+			(thermal_bridge_width 0.5)
+			(island_removal_mode 0)
+		)
+		(polygon
+			(pts
+				(xy -5.5 2.6) (xy 5.5 2.6) (xy 5.5 12.5) (xy -5.5 12.5)
+			)
+		)
+	)
+	(embedded_fonts no)
+)

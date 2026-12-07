@@ -11,3 +11,9 @@ _autosave-*
 *.lck
 *.bak
 .kicad_mcp_checkpoints/
+__pycache__/
+
+# Prüfausgaben der Skripte (ERC-Report, Netzliste, SVG)
+.erc.rpt
+.n.net
+.svg/

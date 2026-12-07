@@ -4,10 +4,10 @@
 
 namespace ui {
 
-uint8_t barPx(uint32_t ms, const button::Timing &t) {
-  if (t.cancelMs == 0 || ms >= t.cancelMs)
+uint8_t barPx(uint32_t ms, uint32_t targetMs) {
+  if (targetMs == 0 || ms >= targetMs)
     return BAR_W;
-  return (uint8_t)((uint64_t)ms * BAR_W / t.cancelMs);
+  return (uint8_t)((uint64_t)ms * BAR_W / targetMs);
 }
 
 bool sameFrame(const Frame &a, const Frame &b) {
@@ -22,25 +22,6 @@ const char *modeName(cfg::ScaleMode m) {
     return "Duell-Modus";
   case cfg::ScaleMode::Standard:
     return "Standard-Modus";
-  }
-  return "";
-}
-
-const char *holdLabel(button::Zone z, cfg::ScaleMode mode, bool apOn,
-                      bool classicBack) {
-  switch (z) {
-  case button::Zone::Short:
-    return "Tara";
-  case button::Zone::Mode:
-    return modeName(cfg::nextMode(mode));
-  case button::Zone::Radio:
-    return apOn ? "AP aus" : "AP an";
-  case button::Zone::Classic:
-    return classicBack ? "Zurück" : "Klassik";
-  case button::Zone::Cancel:
-    return "Abbrechen";
-  case button::Zone::None:
-    break;
   }
   return "";
 }
@@ -108,13 +89,19 @@ static void setIcons(Frame &f, const Status &s) {
     f.duelIcon = true;
     f.peers = (uint8_t)(s.peers < 0 ? 0 : (s.peers > 99 ? 99 : s.peers));
   }
-  if (s.battShown) {
+  // Laedt/voll: Symbol auch ohne gueltige Messung; die Spannung ist beim
+  // Laden erhoeht, deshalb Blitz statt Fuellstand und keine Warnung
+  const bool charging = s.charge == charge::State::Charging;
+  const bool full = s.charge == charge::State::Full;
+  if (s.battShown || charging || full) {
     f.battIcon = true;
-    f.lowBatt = s.battLow;
+    f.battCharge = charging ? 1 : (full ? 2 : 0);
+    f.lowBatt = s.battShown && s.battLow && !charging && !full;
     f.battPercent =
-        (uint8_t)(s.battPercent < 0
-                      ? 0
-                      : (s.battPercent > 100 ? 100 : s.battPercent));
+        full ? 100
+             : (uint8_t)(s.battPercent < 0
+                             ? 0
+                             : (s.battPercent > 100 ? 100 : s.battPercent));
   }
 }
 
@@ -315,9 +302,22 @@ static void buildGame(Frame &f, const game::View &v, const Status &s,
     break;
 
   case game::Screen::DuelStart:
+    if (v.countdown > 0) {
+      snprintf(a, sizeof(a), "%d", (int)v.countdown);
+      setText(f, a);
+      break;
+    }
+    if (v.countdown == 0) {
+      setText(f, "Los!");
+      break;
+    }
     text::fmtGrams1(v.goal, a, sizeof(a));
     strncat(a, "g", sizeof(a) - strlen(a) - 1);
     setText(f, "Ziel", a);
+    break;
+
+  case game::Screen::FalseStart:
+    setText(f, "Fehlstart!");
     break;
 
   case game::Screen::Drinking:
@@ -447,22 +447,16 @@ Frame Model::build(const game::View &v, const Status &s, const Hold &h,
 
   if (h.active) {
     f.kind = Kind::Hold;
-    const char *label = holdLabel(h.zone, s.mode, s.apOn, s.classicBack);
-    if (h.zone == button::Zone::Mode)
-      setModeText(f, label,
-                  (uint8_t)(1 + cfg::modePosition(cfg::nextMode(s.mode))));
-    else if (h.zone == button::Zone::Classic)
-      setModeText(f, label, (uint8_t)(1 + cfg::modePosition(s.classicMode)));
-    else
-      setText(f, label);
-    f.barPx = barPx(h.heldMs, h.timing);
-    f.tickPx[0] = barPx(h.timing.modeMs, h.timing);
-    f.tickPx[1] = barPx(h.timing.radioMs, h.timing);
-    f.tickPx[2] = barPx(h.timing.classicMs, h.timing);
+    setText(f, h.label ? h.label : "");
+    f.barPx = barPx(h.heldMs, h.targetMs);
     return f;
   }
   if (system) {
     setText(f, system[0], system[1], system[2]);
+    return f;
+  }
+  if (s.info != StatsScreen::None && s.stats) {
+    buildStats(f, s.info, *s.stats); // Info-Seite, ohne Statusleiste
     return f;
   }
   if (toastOn_) {

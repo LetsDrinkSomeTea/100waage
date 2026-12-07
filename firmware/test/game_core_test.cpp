@@ -333,6 +333,7 @@ static void testDuelGoodStays() {
   CHECK(d.g.view().goal == 80.0f);
   CHECK(d.g.ownRoundOpen());
 
+  d.run(COUNTDOWN_MS + 100, 300.0f); // Countdown abwarten
   drink(d, 220.0f);
   CHECK(d.g.phase() == Phase::Result);
   CHECK(d.g.duel() == Duel::Live);
@@ -378,8 +379,8 @@ static void testDuelBadAfterFinal() {
   Driver d;
   duelReady(d);
   d.port.beginRound(80.0f, 2);
-  d.run(100, 300.0f);
-  drink(d, 250.0f); // 50 g von 80: schlecht
+  d.run(COUNTDOWN_MS + 100, 300.0f); // Countdown abwarten
+  drink(d, 250.0f);                  // 50 g von 80: schlecht
   CHECK(d.g.duel() == Duel::Live);
   d.port.v.rank = 2;
   d.port.v.settled = 1;
@@ -401,7 +402,7 @@ static void testDuelBadGlassStillOn() {
   Driver d;
   duelReady(d);
   d.port.beginRound(80.0f, 2);
-  d.run(100, 300.0f);
+  d.run(COUNTDOWN_MS + 100, 300.0f); // Countdown abwarten
   drink(d, 250.0f);
   d.port.v.rank = 2;
   d.port.v.isFinal = true;
@@ -415,7 +416,7 @@ static void testDuelForfeitIsBad() {
   Driver d;
   duelReady(d);
   d.port.beginRound(80.0f, 2);
-  d.run(100, 300.0f);
+  d.run(COUNTDOWN_MS + 100, 300.0f);          // Countdown abwarten
   drink(d, 220.0f);                           // eigentlich perfekt
   d.port.v.myStatus = duell::Status::Forfeit; // zu spaet
   d.port.v.isFinal = true;
@@ -429,7 +430,7 @@ static void testDuelLostBeforeFinal() {
   Driver d;
   duelReady(d);
   d.port.beginRound(80.0f, 2);
-  d.run(100, 300.0f);
+  d.run(COUNTDOWN_MS + 100, 300.0f); // Countdown abwarten
   drink(d, 220.0f);
   d.port.v.rank = 1;
   d.run(100, 220.0f);
@@ -491,6 +492,68 @@ static void testWaitReadyPeersGone() {
   drink(d, 200.0f);
   CHECK(d.g.view().screen == Screen::ResultSolo);
   CHECK(d.g.view().rating == Rating::Perfect); // eigenes Ziel
+}
+
+static void testDuelCountdown() {
+  Driver d;
+  duelReady(d);
+  d.port.beginRound(80.0f, 2);
+  d.run(50, 300.0f);
+  CHECK(d.g.view().screen == Screen::DuelStart);
+  CHECK(d.g.view().countdown == 3);
+  d.run(1000, 300.0f);
+  CHECK(d.g.view().countdown == 2);
+  d.run(1000, 300.0f);
+  CHECK(d.g.view().countdown == 1);
+  d.run(1000, 300.0f);
+  CHECK(d.g.view().countdown == 0); // "Los!"
+  d.run(GO_SHOW_MS, 300.0f);
+  CHECK(d.g.view().countdown == -1); // Ziel
+  int leaves = d.port.leaveCalls;
+  drink(d, 220.0f);
+  CHECK(d.g.duel() == Duel::Live && d.port.submitCalls == 1);
+  CHECK(d.port.leaveCalls == leaves);
+}
+
+static void testFalseStart() {
+  // waehrend des Countdowns abgehoben
+  Driver d;
+  duelReady(d);
+  d.port.beginRound(80.0f, 2);
+  d.run(1500, 300.0f);
+  int leaves = d.port.leaveCalls;
+  d.run(400, 0.0f);
+  CHECK(d.g.view().screen == Screen::FalseStart);
+  CHECK(d.port.leaveCalls == leaves + 1); // Runde verlassen = aufgegeben
+  CHECK(d.g.duel() == Duel::Offline && !d.g.ownRoundOpen());
+  CHECK(d.port.submitCalls == 0);
+  CHECK(!d.g.takeRound(nullptr));
+  // bleibt mindestens FALSE_START_SHOW_MS, dann neu (ohne Tara)
+  d.run(1000, 300.0f);
+  CHECK(d.g.view().screen == Screen::FalseStart);
+  d.lastReq = ScaleReq::None;
+  d.run(FALSE_START_SHOW_MS, 300.0f);
+  CHECK(d.g.phase() != Phase::Result);
+  CHECK(d.lastReq == ScaleReq::None);
+
+  // kurz vor "Los!" angehoben, erst danach lange genug weg: Fehlstart
+  Driver e;
+  duelReady(e);
+  e.port.beginRound(80.0f, 2);
+  e.run(COUNTDOWN_MS - 100, 300.0f);
+  e.run(500, 0.0f);
+  CHECK(e.g.view().screen == Screen::FalseStart);
+
+  // kurz gewackelt (< LIFT_MS): kein Fehlstart
+  Driver w;
+  duelReady(w);
+  w.port.beginRound(80.0f, 2);
+  w.run(500, 300.0f);
+  w.run(LIFT_MS - 100, 0.0f);
+  w.run(COUNTDOWN_MS, 300.0f);
+  CHECK(w.g.view().screen == Screen::DuelStart);
+  drink(w, 220.0f);
+  CHECK(w.g.duel() == Duel::Live);
 }
 
 static void testWaitStartRoundGone() {
@@ -556,7 +619,7 @@ static void testDuelFinalEvent() {
   Driver d;
   duelReady(d);
   d.port.beginRound(80.0f, 2);
-  d.run(100, 300.0f);
+  d.run(COUNTDOWN_MS + 100, 300.0f); // Countdown abwarten
   drink(d, 220.0f);
   RoundDone r;
   CHECK(d.g.takeRound(&r));
@@ -774,6 +837,8 @@ int main() {
   testWaitReadyTimeout();
   testWaitReadyPeersGone();
   testWaitStartRoundGone();
+  testDuelCountdown();
+  testFalseStart();
   testNoDuelWithoutRadio();
   testDuelModePlays();
   testRoundEvents();

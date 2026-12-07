@@ -20,8 +20,11 @@ TESTS=(
   "duell_sim_test:duell_core.cpp"
   "config_core_test:config_core.cpp"
   "scale_core_test:scale_core.cpp"
-  "button_core_test:button_core.cpp"
+  "keys_core_test:keys_core.cpp"
   "battery_core_test:battery_core.cpp"
+  "charge_core_test:charge_core.cpp"
+  "led_core_test:led_core.cpp sound_core.cpp game_core.cpp config_core.cpp glass_core.cpp keys_core.cpp"
+  "menu_core_test:menu_core.cpp config_core.cpp keys_core.cpp"
   "power_core_test:power_core.cpp"
   "text_core_test:text_core.cpp"
   "web_core_test:web_core.cpp"
@@ -29,7 +32,7 @@ TESTS=(
   "game_duel_sim_test:game_core.cpp config_core.cpp duell_core.cpp glass_core.cpp"
   "stats_core_test:stats_core.cpp"
   "glass_core_test:glass_core.cpp"
-  "ui_model_test:ui_model.cpp text_core.cpp game_core.cpp config_core.cpp stats_core.cpp glass_core.cpp button_core.cpp"
+  "ui_model_test:ui_model.cpp text_core.cpp game_core.cpp config_core.cpp stats_core.cpp glass_core.cpp keys_core.cpp charge_core.cpp"
 )
 
 for entry in "${TESTS[@]}"; do

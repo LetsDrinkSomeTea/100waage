@@ -80,6 +80,7 @@ void Game::reset(const cfg::Config &c, uint32_t now, ScaleReq tare) {
   autoZeroDone_ = true;
   view_.rank = view_.settled = view_.total = 0;
   view_.isFinal = view_.forfeit = false;
+  view_.countdown = -1;
   view_.drankCg = 0;
   view_.durationMs = 0;
   view_.goal = localGoal_;
@@ -299,8 +300,11 @@ void Game::updateReady(const cfg::Config &c, const Input &in) {
       duel_ = Duel::WaitStart;
       waitReady_.stop();
       view_.goal = target;
+      goAt_ = now + COUNTDOWN_MS;
+      view_.countdown = COUNTDOWN_STEPS;
       setScreen(Screen::DuelStart, now);
-      // Laufendes Anheben zaehlt weiter (lift_ bleibt erhalten)
+      // Laufendes Anheben zaehlt weiter (lift_ bleibt erhalten): wer schon
+      // abhebt, landet im Fehlstart
     } else if (!port_->active() ||
                (uint32_t)(now - waitReady_.since) >= WAITREADY_TIMEOUT_MS) {
       // Gegner weg oder Timeout → solo weiterspielen
@@ -326,17 +330,46 @@ void Game::updateReady(const cfg::Config &c, const Input &in) {
       return;
     }
   } else if (duel_ == Duel::WaitStart && !port_->view().inRound) {
-    // Runde verschwunden (Funk aus): solo gegen das Duell-Ziel
+    // Runde verschwunden (Funk aus): solo gegen das Duell-Ziel, ohne
+    // Countdown
     duel_ = Duel::Offline;
+    view_.countdown = -1;
     soloSeq_++;
+  }
+
+  // Countdown (Duell): 3, 2, 1, Los
+  const bool counting = duel_ == Duel::WaitStart && view_.countdown >= 0;
+  if (counting) {
+    const int32_t toGo = (int32_t)(goAt_ - now);
+    if (toGo > 0)
+      view_.countdown =
+          (int8_t)((toGo + COUNTDOWN_STEP_MS - 1) / COUNTDOWN_STEP_MS);
+    else
+      view_.countdown = (uint32_t)(-toGo) < GO_SHOW_MS ? 0 : -1;
   }
 
   if (below)
     lift_.start(now);
   else
     lift_.stop();
-  if (lift_.held(now, LIFT_MS))
-    startDrinking(in, lift_.since);
+  if (!lift_.held(now, LIFT_MS))
+    return;
+  // Abheben vor "Los!" (auch wenn es erst danach lange genug war)
+  if (duel_ == Duel::WaitStart && (int32_t)(lift_.since - goAt_) < 0) {
+    falseStart(now);
+    return;
+  }
+  startDrinking(in, lift_.since);
+}
+
+void Game::falseStart(uint32_t now) {
+  port_->leave(); // fuer die anderen: aufgegeben
+  duel_ = Duel::Offline;
+  duelTargetSet_ = false;
+  phase_ = Phase::Result;
+  lift_.stop();
+  view_.countdown = -1;
+  setScreen(Screen::FalseStart, now);
 }
 
 // ── Drinking ──────────────────────────────────────────────────────────────────
@@ -421,6 +454,13 @@ void Game::finishDrinking(const Input &in) {
 
 void Game::updateResult(const cfg::Config &c, const Input &in) {
   const uint32_t now = in.now;
+  if (view_.screen == Screen::FalseStart) {
+    // Glas zurueckgestellt (ruhig) nach der Mindestzeit: neu anfangen, ohne
+    // Tara (die Waage weiss noch, was leer ist)
+    if ((uint32_t)(now - view_.screenSince) >= FALSE_START_SHOW_MS && in.stable)
+      reset(c, now, ScaleReq::None);
+    return;
+  }
   // Glas weg, relativ zur gemessenen leeren Waage (klappt auch nach Tara mit
   // Glas)
   if (in.weight < emptyWeight_ + c.tolerance)

@@ -77,8 +77,13 @@ static void writeAll(Preferences &p, const cfg::Config &c, uint32_t mask) {
     p.putUChar("statsStep", c.statsStepS);
   }
   if (mask & cfg::CH_BUTTON) {
-    p.putUShort("holdTara", c.holdTaraMs);
-    p.putUShort("holdStep", c.holdStepMs);
+    p.putUShort("holdMs", c.holdMs);
+  }
+  if (mask & cfg::CH_OUTPUT) {
+    p.putUChar("sndLvl", c.soundLevel);
+    p.putUChar("sndMask", c.soundMask);
+    p.putUChar("ledLvl", c.ledLevel);
+    p.putUChar("ledMask", c.ledMask);
   }
 }
 
@@ -116,8 +121,13 @@ static void readAll(Preferences &p, cfg::Config &c) {
   c.statsAfterS = p.getUChar("statsAfter", d.statsAfterS);
   c.statsGoalS = p.getUChar("statsGoal", d.statsGoalS);
   c.statsStepS = p.getUChar("statsStep", d.statsStepS);
-  c.holdTaraMs = p.getUShort("holdTara", d.holdTaraMs);
-  c.holdStepMs = p.getUShort("holdStep", d.holdStepMs);
+  // eigener Schluessel: die alten Taster-Zeiten (holdTara/holdStep) passen
+  // nicht mehr zur Bedienung mit zwei Tasten und werden ignoriert
+  c.holdMs = p.getUShort("holdMs", d.holdMs);
+  c.soundLevel = p.getUChar("sndLvl", d.soundLevel);
+  c.soundMask = p.getUChar("sndMask", d.soundMask);
+  c.ledLevel = p.getUChar("ledLvl", d.ledLevel);
+  c.ledMask = p.getUChar("ledMask", d.ledMask);
 }
 
 // Liest das alte EEPROM-Abbild nur lesend (legt nichts an, aendert nichts).

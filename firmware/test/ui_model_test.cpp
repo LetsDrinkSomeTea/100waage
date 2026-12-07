@@ -22,9 +22,6 @@ static Status status() {
 
 static const Hold NO_HOLD = {};
 
-// Zonengrenzen der Standard-Zeiten
-static constexpr button::Timing DEF{};
-
 // Frame-Text entspricht dem Layout dieser UTF-8-Zeilen?
 static bool textIs(const Frame &f, const char *a, const char *b = nullptr,
                    const char *c = nullptr) {
@@ -34,25 +31,10 @@ static bool textIs(const Frame &f, const char *a, const char *b = nullptr,
 }
 
 static void testLabels() {
-  using button::Zone;
-  using cfg::ScaleMode;
-  CHECK(!strcmp(holdLabel(Zone::Short, ScaleMode::Game, false), "Tara"));
-  // Zielmodus: Game → Duell → Standard → Game
-  CHECK(!strcmp(holdLabel(Zone::Mode, ScaleMode::Game, false), "Duell-Modus"));
-  CHECK(
-      !strcmp(holdLabel(Zone::Mode, ScaleMode::Duel, false), "Standard-Modus"));
-  CHECK(
-      !strcmp(holdLabel(Zone::Mode, ScaleMode::Standard, false), "Game-Modus"));
-  CHECK(!strcmp(holdLabel(Zone::Radio, ScaleMode::Game, false), "AP an"));
-  CHECK(!strcmp(holdLabel(Zone::Radio, ScaleMode::Duel, true), "AP aus"));
-  CHECK(!strcmp(holdLabel(Zone::Classic, ScaleMode::Duel, false), "Klassik"));
-  CHECK(!strcmp(holdLabel(Zone::Classic, ScaleMode::Game, false, true),
-                "Zurück"));
-  CHECK(!strcmp(holdLabel(Zone::Cancel, ScaleMode::Game, true), "Abbrechen"));
   CHECK(!strcmp(ratingText(game::Rating::Shy), "Schüchtern"));
   CHECK(!strcmp(ratingText(game::Rating::Perfect), "Perfekt!"));
+  CHECK(!strcmp(modeName(cfg::ScaleMode::Duel), "Duell-Modus"));
 }
-
 static void testLayers() {
   Model m;
   game::View v = idleView();
@@ -71,10 +53,10 @@ static void testLayers() {
   f = m.build(v, s, NO_HOLD, sys, now + 200); // System vor Toast
   CHECK(textIs(f, "Kalibrierung", "Waage leeren"));
 
-  Hold h = {true, button::Zone::Mode, DEF.modeMs + 200, {}};
+  Hold h = {true, "Menü", 300, 600};
   f = m.build(v, s, h, sys, now + 300); // Haltebalken vor allem
   CHECK(f.kind == Kind::Hold);
-  CHECK(!strcmp(f.text.line[0], "Duell-Modus"));
+  CHECK(textIs(f, "Menü"));
 
   f = m.build(v, s, NO_HOLD, nullptr, now + TOAST_MS - 1);
   CHECK(textIs(f, "Hallo"));
@@ -104,65 +86,26 @@ static void testHoldBar() {
   Model m;
   game::View v = idleView();
   struct {
-    uint32_t ms;
+    uint32_t ms, target;
     int px;
-  } cases[] = {{0, 0},
-               {DEF.modeMs, 21},
-               {DEF.radioMs, 56},
-               {DEF.classicMs, 92},
-               {DEF.cancelMs, BAR_W},
-               {DEF.cancelMs * 4, BAR_W}};
+  } cases[] = {{0, 600, 0},
+               {300, 600, 64},
+               {600, 600, BAR_W},
+               {5000, 600, BAR_W},
+               {1000, 2000, 64}};
   for (auto &c : cases) {
-    Hold h = {true, button::Zone::Short, c.ms, {}};
+    Hold h = {true, "Ziel", c.ms, c.target};
     Frame f = m.build(v, status(), h, nullptr, 1000);
-    CHECK(f.barPx == c.px);
-    CHECK(f.barPx == barPx(c.ms, DEF));
-    CHECK(f.modeDots == 0);
-    CHECK(f.tickPx[0] == 21 && f.tickPx[1] == 56 && f.tickPx[2] == 92);
+    CHECK(f.kind == Kind::Hold && f.barPx == c.px);
+    CHECK(f.barPx == barPx(c.ms, c.target));
+    CHECK(textIs(f, "Ziel"));
   }
-  // Eigene Zeiten: Marken und Balken folgen
-  Hold h = {true, button::Zone::Mode, 1000, button::makeTiming(500, 500)};
-  Frame f = m.build(v, status(), h, nullptr, 1000);
-  CHECK(f.tickPx[0] == 32 && f.tickPx[1] == 64 && f.tickPx[2] == 96);
-  CHECK(f.barPx == 64);
-  // kaputtes Timing ohne Division durch 0
-  CHECK(barPx(100, button::Timing{0, 0, 0, 0}) == BAR_W);
+  // kaputtes Ziel ohne Division durch 0
+  CHECK(barPx(100, 0) == BAR_W);
+  // ohne Text
+  Hold h = {true, nullptr, 100, 600};
+  CHECK(m.build(v, status(), h, nullptr, 1000).text.lines == 0);
 }
-
-// Klassik-Zone: Text und Punkte des Zielmodus, Toast danach mit Punkten
-static void testClassicHold() {
-  game::View v = idleView();
-  Hold h = {true, button::Zone::Classic, DEF.classicMs, {}};
-  {
-    Model m;
-    Status s = status();
-    s.mode = cfg::ScaleMode::Duel;
-    Frame f = m.build(v, s, h, nullptr, 1000);
-    CHECK(f.kind == Kind::Hold && f.text.size == 1);
-    CHECK(!strcmp(f.text.line[0], "Klassik"));
-    CHECK(f.modeDots == 1); // Game
-  }
-  {
-    Model m;
-    Status s = status();
-    s.classicBack = true;
-    s.classicMode = cfg::ScaleMode::Duel;
-    Frame f = m.build(v, s, h, nullptr, 1000);
-    CHECK(f.text.size == 1 && !strcmp(f.text.line[0], "Zur\x81"
-                                                      "ck")); // CP437
-    CHECK(f.modeDots == 2);                                   // Duell
-  }
-  {
-    Model m;
-    m.modeToast("Klassik", cfg::ScaleMode::Game, 1000);
-    Frame f = m.build(v, status(), NO_HOLD, nullptr, 1001);
-    CHECK(f.modeDots == 1 && f.text.size == 1);
-    CHECK(!strcmp(f.text.line[0], "Klassik"));
-    f = m.build(v, status(), NO_HOLD, nullptr, 1000 + TOAST_MS);
-    CHECK(f.modeDots == 0);
-  }
-}
-
 static void testIcons() {
   Model m;
   game::View v = idleView();
@@ -229,16 +172,10 @@ static void testModeDots() {
     Model m;
     Status s = status();
     s.mode = c.from;
-    Hold h = {true, button::Zone::Mode, DEF.modeMs, {}};
-    Frame f = m.build(v, s, h, nullptr, 1000);
-    CHECK(f.kind == Kind::Hold && f.modeDots == c.dots);
-    CHECK(f.text.size == 1 && f.text.lines == 1);
-    CHECK(!strcmp(f.text.line[0], c.label));
-
-    // Toast nach dem Wechsel: gleicher Name, gleiche Punkte
+    // Toast nach dem Wechsel: Name und Punkte des neuen Modus
     s.mode = cfg::nextMode(c.from);
     m.modeToast(s.mode, 2000);
-    f = m.build(v, s, NO_HOLD, nullptr, 2001);
+    Frame f = m.build(v, s, NO_HOLD, nullptr, 2001);
     CHECK(f.kind == Kind::Text && f.modeDots == c.dots);
     CHECK(f.text.size == 1 && !strcmp(f.text.line[0], c.label));
     CHECK(!f.icons);
@@ -249,11 +186,6 @@ static void testModeDots() {
     f = m.build(v, s, NO_HOLD, nullptr, 2100 + TOAST_MS);
     CHECK(f.modeDots == 0);
   }
-  // Andere Zonen ohne Punkte
-  Model m;
-  Hold h = {true, button::Zone::Radio, DEF.radioMs, {}};
-  Frame f = m.build(v, status(), h, nullptr, 1000);
-  CHECK(f.modeDots == 0 && textIs(f, "AP an"));
 }
 
 static void testLowBatt() {
@@ -274,6 +206,59 @@ static void testLowBatt() {
   CHECK(!m.build(idleView(), s, NO_HOLD, nullptr, 0).lowBatt);
   s = status();
   CHECK(!m.build(idleView(), s, NO_HOLD, nullptr, 0).lowBatt);
+}
+
+static void testCharge() {
+  Model m;
+  Status s = status();
+  s.battLow = true;
+  s.battPercent = 5;
+  // laedt: Blitz, keine Warnung
+  s.charge = charge::State::Charging;
+  Frame f = m.build(idleView(), s, NO_HOLD, nullptr, 0);
+  CHECK(f.battIcon && f.battCharge == 1 && !f.lowBatt);
+  // voll: volles Symbol
+  s.charge = charge::State::Full;
+  f = m.build(idleView(), s, NO_HOLD, nullptr, 0);
+  CHECK(f.battIcon && f.battCharge == 2 && f.battPercent == 100);
+  // auch ohne gueltige Messung (z. B. Akku in der Config aus)
+  s.battShown = false;
+  s.charge = charge::State::Charging;
+  CHECK(m.build(idleView(), s, NO_HOLD, nullptr, 0).battIcon);
+  // ohne USB: wie bisher
+  s = status();
+  s.charge = charge::State::NoUsb;
+  f = m.build(idleView(), s, NO_HOLD, nullptr, 0);
+  CHECK(f.battIcon && f.battCharge == 0 && f.battPercent == 80);
+  s.battShown = false;
+  CHECK(!m.build(idleView(), s, NO_HOLD, nullptr, 0).battIcon);
+}
+
+static void testCountdownAndInfo() {
+  Model m;
+  Status s = status();
+  game::View v = idleView();
+  v.screen = game::Screen::DuelStart;
+  v.goal = 80.0f;
+  v.countdown = 3;
+  CHECK(textIs(m.build(v, s, NO_HOLD, nullptr, 0), "3"));
+  v.countdown = 1;
+  CHECK(textIs(m.build(v, s, NO_HOLD, nullptr, 0), "1"));
+  v.countdown = 0;
+  CHECK(textIs(m.build(v, s, NO_HOLD, nullptr, 0), "Los!"));
+  v.countdown = -1;
+  CHECK(textIs(m.build(v, s, NO_HOLD, nullptr, 0), "Ziel", "80.0g"));
+  v.screen = game::Screen::FalseStart;
+  CHECK(textIs(m.build(v, s, NO_HOLD, nullptr, 0), "Fehlstart!"));
+  // Info-Seite (rechte Taste) ueber Toast und Spiel, ohne Statusleiste
+  stats::Tracker t;
+  s.stats = &t;
+  s.info = StatsScreen::Best;
+  m.toast("Hallo", 0);
+  Frame f = m.build(idleView(), s, NO_HOLD, nullptr, 10);
+  CHECK(textIs(f, "Bester Treffer", "noch keiner") && !f.icons);
+  s.info = StatsScreen::None;
+  CHECK(textIs(m.build(idleView(), s, NO_HOLD, nullptr, 20), "Hallo"));
 }
 
 static void testReadyAndDrinking() {
@@ -305,6 +290,7 @@ static void testReadyAndDrinking() {
                "2/3 bereit"));
   v.screen = game::Screen::DuelStart;
   v.goal = 73.0f;
+  v.countdown = -1; // nach dem Countdown
   CHECK(textIs(m.build(v, status(), NO_HOLD, nullptr, 6000), "Ziel", "73.0g"));
   // Tara: kein eigener Hinweis, sondern Idle ohne veraltetes Gewicht
   v.screen = game::Screen::Taring;
@@ -531,7 +517,7 @@ static void testStatsRotation() {
   // Taster gehalten startet neu
   Model m2;
   m2.build(v, s, NO_HOLD, nullptr, T0);
-  Hold h = {true, button::Zone::Short, 500, {}};
+  Hold h = {true, "Ziel", 500, 600};
   m2.build(v, s, h, nullptr, T0 + A);
   CHECK(textIs(m2.build(v, s, NO_HOLD, nullptr, T0 + A + S), "100.0g?"));
 
@@ -686,7 +672,6 @@ int main() {
   testLayers();
   testToastWrap();
   testHoldBar();
-  testClassicHold();
   testIcons();
   testModeDots();
   testLowBatt();
@@ -698,5 +683,7 @@ int main() {
   testAchievementInResult();
   testStatsRotation();
   testStatsRotationTimes();
+  testCharge();
+  testCountdownAndInfo();
   return finish("ui_model_test");
 }
