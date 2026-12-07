@@ -14,11 +14,11 @@ PIN_Y = 112.13
 P = {
     'J1': (136.15, PIN_Y, 270, 'B'),     # Pin 1 gegenüber Haupt-J1 Pin 1 (x_haupt 148,85)
     'J2': (125.4, 103.19, 0, 'F'),       # OLED-Modul 38 x 12, Pins links (von vorn), mit Abstandshalter (J1 darunter)
-    # Touch-Module quer (14 breit x 11 hoch, y 99,8-110,8 -> z 7,2-18,2, 0,2 über der Kante): hochkant reichten sie bis z 2,9 und
+    # Touch-Module quer (14 breit x 11 hoch, y 98,8-109,8 -> z 8,2-19,2, 1,2 über der Kante): hochkant reichten sie bis z 2,9 und
     # stießen in die Vorderkante der Hauptplatine (z 3,0-4,6). Stiftreihe außen, Sensorfläche innen.
-    # Modul ist mit Chip ~2,7 mm dick (hinten): Unterkante z 7,2 über dem ESP32-Modul (Oberkante z 7,0).
-    'J3': (103.5, 105.3, 270, 'B'),        # Touch links (von hinten gesehen), Modul x 102-116
-    'J4': (181.5, 105.3, 90, 'B'),         # Touch rechts, Modul x 169-183
+    # Modul ist mit Chip ~2,7 mm dick (hinten): Unterkante z 8,2 über ESP32-Modul (z 7,0) und USB-C-Buchse (z 7,9).
+    'J3': (103.5, 104.3, 270, 'B'),        # Touch links (von hinten gesehen), Modul x 102-116
+    'J4': (181.5, 104.3, 90, 'B'),         # Touch rechts, Modul x 169-183
     'H1': (120.0, 108.75, 0, 'F'),
     'H2': (165.0, 108.75, 0, 'F'),
 }
