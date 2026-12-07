@@ -61,7 +61,6 @@ for r in out:
              f"{r['preis']:.4f} | {r['summe']:.2f} | {r['lager']}{warn} | {r['refs']} |")
 L += ['', f'**Summe LCSC: ca. {total:.2f} USD** ({len(out)} Positionen)', '']
 open('fertigung/Einkaufsliste.md', 'w').write('\n'.join(L) + '\n')
-open('fertigung/.lcsc_summe', 'w').write(f'{total:.2f}')
 print(f'{len(out)} Positionen, {total:.2f} USD')
 for r in out:
     if r['lager'] < r['menge']: print('Lager knapp:', r['lcsc'], r['mpn'], r['lager'])
