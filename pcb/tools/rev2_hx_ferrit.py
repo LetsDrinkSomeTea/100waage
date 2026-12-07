@@ -40,7 +40,7 @@ FB = ensure_lib_symbol(s, lib_symbol('Device:FerriteBead'))
 GND = ensure_lib_symbol(s, lib_symbol('power:GND'))
 FLG = find(s, 'lib_symbols') and [x for x in findall(find(s, 'lib_symbols'), 'symbol') if str(x[1]) == 'power:PWR_FLAG'][0]
 fb_at = (165.1, 50.8)
-s.append(symbol(FB, 'FB2', '600R@100MHz', fb_at, footprint='waage:L_0603_1608Metric', lcsc='C1002',
+s.append(symbol(FB, 'FB2', '600R@100MHz', fb_at, footprint='waage:L_0603_1608Metric', lcsc='C19330',
                 project='hauptplatine', path=PATH, ref_off=(2.54, -1.27), val_off=(2.54, 1.27),
                 fields={'Description': 'Ferrit: trennt die HX711-Versorgung (HX_VDD) von +3V3 (WLAN-Stromspitzen des ESP)'}))
 p1, p2 = pin_end(FB, fb_at, 1), pin_end(FB, fb_at, 2)

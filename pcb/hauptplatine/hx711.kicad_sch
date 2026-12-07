@@ -4447,7 +4447,7 @@
 			(do_not_autoplace no)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "LCSC" "C1002"
+		(property "LCSC" "C19330"
 			(at 165.1 50.8 0)
 			(hide yes)
 			(show_name no)
