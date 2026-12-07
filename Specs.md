@@ -14,7 +14,7 @@ benannte Konstanten in ms; die Namen stehen in Klammern.
 | Tasten     | zwei TTP223 (links GPIO 5, rechts GPIO 1), aktiv high, beide Wake-up-Quellen                                                                                  |
 | Akku       | Li-Ion mit Schutzschaltung (Tiefentladeschutz in Hardware), Spannungsteiler an GPIO 0 (470k/470k, Verhältnis 2,0)                                             |
 | Laden      | TP4056, CHRG/STDBY über Teiler an GPIO 3/20                                                                                                                   |
-| Licht, Ton | 2× WS2812 (Versorgung per P-FET an GPIO 2, Daten GPIO 4), passiver Buzzer MLT-8530 an GPIO 10 (NPN, PWM)                                                      |
+| Licht, Ton | 2× WS2812 (Versorgung aus VSW per P-FET, geschaltet an GPIO 4, Daten GPIO 2), passiver Buzzer MLT-8530 an GPIO 10 (NPN, PWM)                                  |
 
 Die Pins stehen in `board.h` (nur Rev. 2). Rev. 1 (ESP32-C3 Super Mini, ein
 Taster, HX711 an GPIO 21/20) pflegt der Zweig `v1` ab v1.6.1; dort kommen nur
@@ -27,7 +27,7 @@ noch Änderungen am Duell-Protokoll hinzu.
 | Taste links / rechts | 5 / 1  |
 | Akku-ADC             | 0      |
 | CHRG / STDBY         | 3 / 20 |
-| LED_EN / LED_DIN     | 2 / 4  |
+| LED_EN / LED_DIN     | 4 / 2  |
 | Buzzer               | 10     |
 
 ### Compile-Schalter
@@ -674,8 +674,8 @@ Laden hält den Deep-Sleep nicht auf; der TP4056 lädt auch im Schlaf weiter.
 
 Helligkeit = `ledLevel` % von `MAX_BRIGHT` (160 von 255). Bei `ledLevel` 0, bei
 Akku-Warnung und wenn nichts leuchtet, ist die Versorgung abgeschaltet (LED_EN
-high) und die Datenleitung low, damit sie die LEDs nicht über den Eingang
-speist.
+low). Die LEDs hängen an VSW (Akku bzw. USB) und brauchen mindestens 3,5 V; die
+Akku-Warnung (unter 10 %, etwa 3,6 V) schaltet sie vorher ab.
 
 Töne (`sound_core`, 2,7 kHz = Resonanz des MLT-8530, mittel 2 kHz, tief
 1,4 kHz). Lautstärke über das PWM-Tastverhältnis (`soundLevel` 0 aus, 1 leise,

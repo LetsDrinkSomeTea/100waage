@@ -90,8 +90,8 @@
 		(uuid "ee9c1b4d-aa7e-4e1f-812e-c0d568a745e2")
 		(effects
 			(font
-				(size 0.8 0.8)
-				(thickness 0.12)
+				(size 1 0.75)
+				(thickness 0.15)
 			)
 		)
 	)
@@ -101,8 +101,8 @@
 		(uuid "2af12704-c10d-48fd-aa9b-7ec47e1aba89")
 		(effects
 			(font
-				(size 0.8 0.8)
-				(thickness 0.12)
+				(size 1 0.75)
+				(thickness 0.15)
 			)
 		)
 	)
@@ -112,8 +112,8 @@
 		(uuid "74d9fdaf-9ed9-418a-be84-ffada6810575")
 		(effects
 			(font
-				(size 0.8 0.8)
-				(thickness 0.12)
+				(size 1 0.75)
+				(thickness 0.15)
 			)
 		)
 	)
