@@ -21,11 +21,6 @@ Namensnennung für CC BY-NC-SA: „100waage von LetsDrinkSomeTea, https://github
 - Bibliotheken, die die Firmware beim Bauen einbindet (Arduino-ESP32-Core: LGPL-2.1, Adafruit SSD1306/GFX: BSD,
   HX711: MIT); sie liegen nicht im Repo
 
-## Frühere Versionen
-
-Bis einschließlich v2.0.0 (und allen Commits bis zu dieser Änderung) stand im README „MIT“. Für diese Stände gilt
-weiterhin MIT; die obigen Lizenzen gelten für alles danach.
-
 ## Beiträge
 
 Mit einem Pull Request erklärst du dich einverstanden, dass dein Beitrag unter den obigen Lizenzen veröffentlicht wird
