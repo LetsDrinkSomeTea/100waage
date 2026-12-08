@@ -1,4 +1,4 @@
-"""Prüft den Einbauweg der Platinen (Rev. 3) mit den echten Platinen-Modellen: in jeder Lage des Weges das
+"""Prüft den Einbauweg der Platinen (Rev. 3: versetzt einsetzen, nach links schieben) mit den echten Platinen-Modellen: in jeder Lage des Weges das
 Volumen, das ein Bauteil mit der Wanne teilt. Ausführen im Ordner model: cad run tools/check_einbau.py"""
 import sys
 sys.path.insert(0, "src")
@@ -41,11 +41,11 @@ def check(loc, name):
 
 
 ok = True
-for lift in (20, 6, 2):
-    ok &= check(g.pose(g.TILT_MAX, lift), f"{g.TILT_MAX:.0f} Grad +{lift} mm")
-t = g.TILT_MAX
-while t >= 0:
-    ok &= check(g.pose(t), f"{t:.0f} Grad")
-    t -= 2.0
-bad = check(g.pose(0, 6), "Gegenprobe senkrecht")   # ohne Kippen von oben: muss an Schalter/USB scheitern
+for lift in (20, 6, 2, 0):
+    ok &= check(g.pose(g.SLIDE, lift), f"rechts +{lift} mm")
+dx = g.SLIDE
+while dx >= 0:
+    ok &= check(g.pose(dx), f"schieben {dx:.1f}")
+    dx -= 0.5
+bad = check(g.pose(0, 6), "Gegenprobe senkrecht")   # ohne Versatz von oben: muss an Schalter/USB scheitern
 print("Einbauweg", "OK" if ok else "KOLLISION", "| Gegenprobe:", "erkannt" if not bad else "NICHT erkannt", flush=True)

@@ -1,4 +1,4 @@
-"""Gehäuse 100waage Rev. 3 für den 3D-Druck (Bambu P2S): Wanne (PLA Wood Walnuss), Deckel (PLA Matte Schwarz),
+"""Gehäuse 100waage Rev. 3 für den 3D-Druck (Bambu P2S): Wanne (PLA Wood Walnuss), Deckel (PLA Translucent, leuchtet von den LEDs),
 Auflage (TPU for AMS Schwarz).
 
 Prinzip wie das Original-Gehäuse Rev. 1: offene Wanne und ein flacher Deckel mit gleicher Grundfläche, der nur auf dem
@@ -7,10 +7,9 @@ freien Ende der Wägezelle sitzt. Der Deckel deckt die ganze Oberseite ab (auch 
 
 Koordinaten wie gehaeuse.py (Rev. 2): Ursprung linke vordere Ecke der Hauptplatine, Y = 0 Vorderkante, Z ab Innenboden.
 
-Einbau der Platinen (Front-Platine vorher auf J1 gesteckt): schräg einfädeln. Die Baugruppe wird um die obere linke
-Ecke der Front-Platine (X 0, Z 18) gekippt, rechts ~16 Grad hoch, links abgesenkt, bis die Ecke an der linken Wand
-liegt; dann rechts absenken. Dabei schwenken Schalterhebel und USB-C in ihre Öffnungen. Alle Aussparungen, die dieser
-Weg braucht, sind aus dem Weg selbst berechnet (einbau_weg()); check_einbau.py prüft ihn mit den echten Platinen.
+Einbau der Platinen (Front-Platine vorher auf J1 gesteckt): 3 mm nach rechts versetzt senkrecht einsetzen, dann nach
+links schieben; Schalterhebel und USB-C gleiten in ihre Öffnungen (eng, 0,3 mm Luft). Die Taschen der Vorderwand sind
+dafür nach oben offen und um den Schiebeweg breiter. check_einbau.py prüft den Weg mit den echten Platinen.
 
 Check: cad model dfm "$ID" --process printing --technology fdm --material pla
 """
@@ -47,7 +46,8 @@ BT1 = (1.1, 62.9, -59.3, -46.8, 15.8)    # Akkuhalter mit Akku (X0 X1 Y0 Y1 Zmax
 WALL = 3.0
 FRONT_WALL = 5.6           # Touch: Modul bis Y 6,0, davor 1,4 mm
 FLOOR = 2.0
-IN_X = (-0.2, 87.0)        # rechts 2 mm Luft: die untere rechte Ecke der Front-Platine schwenkt beim Einfädeln bis X 86,8 aus
+SLIDE = 3.0                # Schiebeweg beim Einbau (Hebel ragt 2,6 über die Kante)
+IN_X = (-0.2, 85.0 + SLIDE + 0.3)
 IN_Y = (-60.3, FRONT_T + 0.2)
 OUT_X = (IN_X[0] - WALL, IN_X[1] + WALL)
 OUT_Y = (IN_Y[0] - WALL, IN_Y[1] + FRONT_WALL)
@@ -66,11 +66,9 @@ CONTACT_L = 27.0                       # Auflage des Deckels auf dem freien Ende
 M4_SLOTS = [(4.5, 7.5), (17.5, 21.0)]  # Lochmitten ab Zellenende (Langlöcher, Zellen streuen)
 HEAD_D, HEAD_H = 7.6, 2.2              # ISO 7380 M4
 
-TILT_MAX = 16.0            # Grad; ab ~14 Grad liegt der Schalterhebel innen
-PIVOT = (0.0, FRONT_Z[1])  # obere linke Ecke der Front-Platine (X, Z)
 
 COL_TUB = "#6b4a32"        # PLA Wood Walnuss
-COL_LID = "#1d1d1d"        # PLA Matte Kohlschwarz
+COL_LID = "#b8acd6"        # PLA Translucent Lavender
 COL_TPU = "#3a3a3a"        # TPU for AMS Schwarz (im Bild heller, damit man es unterscheidet)
 COL_SCREW = "#9aa0a6"
 
@@ -107,87 +105,30 @@ def cell_slots(fixed_end, d, z0, z1):
 
 
 # --- Einbauweg ---
-def pose(theta, lift=0.0):
-    """Lage der Platinen-Baugruppe: um PIVOT gekippt (rechts hoch), dann um lift angehoben."""
-    px, pz = PIVOT
-    return bd.Pos(px, 0, pz + lift) * bd.Rot(0, -theta, 0) * bd.Pos(-px, 0, -pz)
+def pose(dx, lift=0.0):
+    """Lage der Platinen-Baugruppe beim Einbau: dx nach rechts verschoben, lift angehoben."""
+    return bd.Pos(dx, 0, lift)
 
 
-def huellen():
-    """Vereinfachte Hülle der Platinen-Baugruppe (großzügig), nur für die Aussparungen des Einbauwegs."""
-    s = box(0, 85.0, -60.0, 0.0, BOARD_Z - 0.1, BOARD_Z + PCB_T + 3.2)      # Platine, Bauteile oben
-    s += box(-1.3, 8.0, -22.0, -2.0, BOARD_Z - 1.8, BOARD_Z)                 # Lötstifte SW1/J5 unten
-    s -= box(CUTOUT[0] - 1, CUTOUT[1], CUTOUT[2], CUTOUT[3], 0, 20)
-    s += box(BT1[0], BT1[1], BT1[2], BT1[3], BOARD_Z, BT1[4])
-    s += box(0, 85.0, 0.0, FRONT_T, FRONT_Z[0], FRONT_Z[1])                   # Front-Platine
-    fy = FRONT_T
-    s += box(OLED_PCB[0] - 0.3, OLED_PCB[1] + 0.3, fy, fy + OLED_PCB_T + 0.2, OLED_PCB[2] - 0.3, OLED_PCB[3] + 0.3)
-    s += box(OLED_GLASS[0] - 0.3, OLED_GLASS[1] + 0.3, fy, fy + OLED_PCB_T + OLED_GLASS_T + 0.4,
-             OLED_GLASS[2] - 0.3, OLED_GLASS[3] + 0.3)
+def front_taschen():
+    """Taschen der Vorderwand für OLED und Touch-Module: nach oben offen, um den Schiebeweg nach rechts breiter.
+    Taschen, die näher als 1,5 mm beieinander liegen, werden zusammengefasst (keine dünnen Stege)."""
+    fy = IN_Y[1]
+    gy = FRONT_T + OLED_PCB_T
+    bbs = [[OLED_PCB[0] - 0.4, OLED_PCB[1] + 0.4, gy + 0.3, OLED_PCB[2] - 0.5],
+           [OLED_GLASS[0] - 0.4, OLED_GLASS[1] + 0.4, gy + OLED_GLASS_T + 0.2, OLED_GLASS[2] - 0.4]]
+    ty = FRONT_T + TOUCH_SPACER + TOUCH_PCB_MAX + 0.3          # 6,0
     for x, z in TOUCH:
-        s += box(x - TOUCH_W / 2 - 0.3, x + TOUCH_W / 2 + 0.3, fy, fy + TOUCH_SPACER + TOUCH_PCB_MAX + 0.3,
-                 TOUCH_Z[0] - 0.3, TOUCH_Z[1])
-    y0, y1, z0, z1 = USB
-    s += box(-1.28 - 0.3, 6.5, y0 - 0.3, y1 + 0.3, z0 - 0.3, z1 + 0.3)
-    y, z = SWITCH
-    s += box(-LEVER[0] - 0.3, 4.5, y - LEVER[1] / 2 - 0.3, y + LEVER[1] / 2 + 0.3, z - LEVER[2] / 2 - 0.3,
-             z + LEVER[2] / 2 + 0.3)
-    return s
-
-
-def einbau_weg():
-    """Raum, den die Baugruppe auf dem Weg braucht: von oben senkrecht in Schräglage, dann abkippen."""
-    h = huellen()
-    parts = [pose(TILT_MAX, lift) * h for lift in range(2, 31, 2)]
-    t = TILT_MAX
-    while t >= 0:
-        parts.append(pose(t) * h)
-        t -= 0.5
-    sweep = parts[0]
-    for p in parts[1:]:
-        sweep += p
-    return sweep
-
-
-def _bboxes(shape):
-    out = []
-    for so in (shape.solids() if shape is not None else []):
-        b = so.bounding_box()
-        out.append([b.min.X, b.max.X, b.min.Y, b.max.Y, b.min.Z, b.max.Z])
-    return out
-
-
-def _merge(bbs, gap=1.5):
-    """Boxen zusammenfassen, die sich in X überlappen oder näher als gap liegen (keine dünnen Stege)."""
-    bbs = sorted(bbs)
-    out = []
-    for b in bbs:
-        if out and b[0] < out[-1][1] + gap and b[2] < out[-1][3] + gap and b[3] > out[-1][2] - gap:
-            o = out[-1]
-            out[-1] = [min(o[0], b[0]), max(o[1], b[1]), min(o[2], b[2]), max(o[3], b[3]), min(o[4], b[4]), max(o[5], b[5])]
-        else:
-            out.append(list(b))
-    return out
-
-
-def einbau_taschen():
-    """Aussparungen für den Einbauweg als saubere Quader (statt der gestuften Hülle des Weges):
-    im Innenraum die Hülle selbst, in Vorder- und linker Wand je Bauteil ein Quader um den überstrichenen Raum,
-    vorn nach oben offen. Die rechte Wand berührt der Weg nicht (Innenmaß)."""
-    sw = einbau_weg()
-    big = 200
-    inner = box(IN_X[0], IN_X[1], IN_Y[0], IN_Y[1], -FLOOR - 1, big)
-    out = sw & inner
-    front = sw & box(IN_X[0] - 1, IN_X[1] + 1, IN_Y[1], big, -FLOOR - 1, TUB_TOP + 0.01)
-    for b in _merge(_bboxes(front)):
-        t = box(b[0] - 0.2, b[1] + 0.2, IN_Y[1] - 0.01, b[3] + 0.2, b[4] - 0.2, TUB_TOP + 1)
+        bbs.append([x - TOUCH_W / 2 - 0.4, x + TOUCH_W / 2 + 0.4, ty, TOUCH_Z[0] - 0.4])
+    out = None
+    for x0, x1, y1, z0 in bbs:
+        t = box(x0, x1 + SLIDE, fy - 0.01, y1, z0, TUB_TOP + 1)
         out = t if out is None else out + t
-    left = sw & box(-big, IN_X[0], IN_Y[0], IN_Y[1], -FLOOR - 1, TUB_TOP + 0.01)
-    for b in _merge(_bboxes(left), gap=0.0):
-        t = box(b[0] - 0.2, IN_X[0] + 0.01, b[2] - 0.2, b[3] + 0.2, b[4] - 0.2, b[5] + 0.2)
-        out = out + t
-    right = sw & box(IN_X[1], big, -big, big, -big, TUB_TOP + 0.01)
-    assert right is None or right.volume < 1e-3, "Einbauweg berührt die rechte Wand"
+    # Stege unter 1,5 mm zwischen den Taschen schließen
+    xs = sorted([(b[0], b[1] + SLIDE, b[2]) for b in bbs])
+    for (a0, a1, ay), (b0, b1, by) in zip(xs, xs[1:]):
+        if 0 < b0 - a1 < 1.5:
+            out += box(a1 - 0.01, b0 + 0.01, fy - 0.01, min(ay, by), min(TOUCH_Z[0], OLED_PCB[2]) - 0.5, TUB_TOP + 1)
     return out
 
 
@@ -237,8 +178,8 @@ def wanne_body():
         body -= bd.Plane.XZ.offset(-(OUT_Y[1] - 0.4)) * bd.Pos(x, z - 1.0) * bd.extrude(bd.Circle(5.0), -1.0)
     body -= usb_pocket()
     body -= switch_recess()
-    # Raum für den Einbauweg der Platinen
-    body -= einbau_taschen()
+    # Taschen der Vorderwand (OLED, Touch), um den Schiebeweg breiter
+    body -= front_taschen()
     # Gummifüße (8 mm)
     for x in (OUT_X[0] + 9, OUT_X[1] - 9):
         for y in (OUT_Y[0] + 9, OUT_Y[1] - 9):
@@ -272,9 +213,6 @@ def deckel_body():
         lid -= s
     for s in cell_slots(False, HEAD_D + 0.6, floor_z - HEAD_H - 0.1, LID_Z1):
         lid -= s
-    # Lichtfenster über den LEDs
-    for x, y in LEDS:
-        lid -= bd.Pos(x, y, LID_Z0 - 1) * bd.Cylinder(2.5, LID_T + 2, align=(bd.Align.CENTER, bd.Align.CENTER, bd.Align.MIN))
     return lid
 
 
@@ -285,8 +223,6 @@ def auflage_body():
     t = rbox(a0, a1, b0, b1, z0, z0 + UNDERCUT_H, r + UNDERCUT - 0.05)
     a0, a1, b0, b1, r = pocket_outline(-0.05)
     t += rbox(a0, a1, b0, b1, z0 + UNDERCUT_H - 0.01, LID_Z1, r)
-    for x, y in LEDS:
-        t -= bd.Pos(x, y, z0 - 1) * bd.Cylinder(2.5, 3, align=(bd.Align.CENTER, bd.Align.CENTER, bd.Align.MIN))
     return t
 
 
@@ -348,11 +284,11 @@ def baugruppe3():
 
 @model
 def einbau3():
-    """Platinen-Baugruppe auf halbem Einbauweg (8 Grad gekippt), Wanne geschnitten (vordere Hälfte weg)."""
+    """Platinen-Baugruppe eingesetzt, noch 3 mm rechts (vor dem Schieben), Wanne vorn aufgeschnitten."""
     haupt, front = platinen()
     st = stand_ins()
     oled, touch = st[1], st[2:]
-    grp = [pose(8.0) * p for p in [haupt, front, oled] + touch]
+    grp = [pose(SLIDE) * p for p in [haupt, front, oled] + touch]
     w = wanne3().shape
     w = w - box(OUT_X[0] - 1, OUT_X[1] + 1, -12.0, OUT_Y[1] + 1, -FLOOR - 1, 40)
     w.label = "wanne_schnitt"; w.color = COL_TUB
