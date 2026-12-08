@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Baut die gemeinsame Projektbibliothek pcb/lib/ (waage.kicad_sym, waage.pretty, 3dmodels).
 
-Quellen: Stock-Bibliotheken von KiCad 10 (~/work/.kicad-stock, aus dem Docker-Image kicad/kicad:10.0),
+Quellen: Stock-Bibliotheken von KiCad 10 ($KICAD_STOCK, Standard ~/opt/kicad-stock, aus dem Docker-Image kicad/kicad:10.0),
 eingebettete Symbole/Footprints des alten Projekts und easyeda2kicad-Exporte (LCSC).
 Einmalig ausgeführt; danach wird die Bibliothek direkt gepflegt.
 """
@@ -17,7 +17,7 @@ from sexpr import Str, Sym, dumps, find, findall, load, loads, prop, save  # noq
 HERE = os.path.dirname(os.path.abspath(__file__))
 PCB = os.path.dirname(HERE)
 LIB = os.path.join(PCB, 'lib')
-STOCK_FP = os.path.expanduser('~/work/.kicad-stock/footprints')
+STOCK_FP = os.path.join(os.path.expanduser(os.environ.get('KICAD_STOCK', '~/opt/kicad-stock')), 'footprints')
 EE = sys.argv[1] if len(sys.argv) > 1 else None  # easyeda2kicad-Ausgabe (Ordner mit ee.pretty, ee.3dshapes)
 
 STOCK = [
