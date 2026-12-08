@@ -1,3 +1,3 @@
 [submodule "pcb/lib/ldst"]
 	path = pcb/lib/ldst
-	url = https://github.com/LetsDrinkSomeTea-Agent/kicad-bibliothek.git
+	url = https://github.com/LetsDrinkSomeTea/kicad-bibliothek.git

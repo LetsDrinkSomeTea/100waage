@@ -5,7 +5,7 @@ Zwei Platinen:
 - **Hauptplatine** (85×60 mm, 4 Lagen): ESP32-C3-MINI-1, HX711, Laden und Schutz für den Li-Ion-Akku 10440, Buzzer, 2× WS2812
 - **Front-Platine** (85×17,5 mm, 2 Lagen): OLED 0,91" und zwei TTP223-Touchmodule; auf J1 der Hauptplatine gesteckt
 
-Symbole, Footprints und 3D-Modelle kommen aus der gemeinsamen Bibliothek [kicad-bibliothek](https://github.com/LetsDrinkSomeTea-Agent/kicad-bibliothek)
+Symbole, Footprints und 3D-Modelle kommen aus der gemeinsamen Bibliothek [kicad-bibliothek](https://github.com/LetsDrinkSomeTea/kicad-bibliothek)
 (Nickname `ldst`, Submodul `pcb/lib/ldst`). Repo daher mit `git clone --recursive` holen oder danach
 `git submodule update --init`; ohne Submodul öffnet KiCad die Platinen ohne Footprint-Bibliothek und 3D-Modelle.
 
