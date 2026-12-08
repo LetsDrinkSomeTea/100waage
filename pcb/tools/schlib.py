@@ -6,7 +6,7 @@ import uuid as _uuid
 
 from sexpr import Str, Sym, find, findall, load, prop, walk
 
-STOCK = os.path.expanduser('~/work/.kicad-stock/symbols')
+STOCK = os.path.join(os.path.expanduser(os.environ.get('KICAD_STOCK', '~/opt/kicad-stock')), 'symbols')
 LIB = os.path.join(os.path.dirname(__file__), '..', 'lib', 'waage.kicad_sym')
 
 
