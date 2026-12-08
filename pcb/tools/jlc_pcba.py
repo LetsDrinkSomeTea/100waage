@@ -16,13 +16,12 @@ WITH_THT = '--tht' in sys.argv
 
 ROT = [   # (Footprint-Regex, Korrektur in Grad, gesichert?)
     (r'^SOT-23(-\d)?$', 180, True),
-    (r'^TSOT-23', 180, False),
+    (r'^TSOT-23', 270, True),          # RT9080 C841192: in der JLC-Vorschau 2026-12-08 geprüft
     (r'^SOIC-', 270, True),
     (r'^LED_WS2812B_PLCC4', 180, True),
 ]
-CHECK = {'BAT-SMD_BH-AAA-B5BA021', 'BUZ-SMD_4P-L8.5-W8.5-P8.50-BR', 'ESP32-C3-MINI-1', 'USB_C_Receptacle_HRO_TYPE-C-31-M-12',
-         'SW_Push_1P1T_XKB_TS-1187A', 'JST_ZH_B4B-ZR_1x04_P1.50mm_Vertical', 'PinSocket_1x06_P2.54mm_Horizontal',
-         'SW_Slide_SK12D07VG6_RightAngle', 'D_SOD-123'}
+# BT1, BZ1, D4/D5, J5, SW2, U6 ohne Korrektur richtig (JLC-Vorschau 2026-12-08). Für die THT-Teile zeigt JLC kein Modell.
+CHECK = {'JST_ZH_B4B-ZR_1x04_P1.50mm_Vertical', 'PinSocket_1x06_P2.54mm_Horizontal', 'SW_Slide_SK12D07VG6_RightAngle'}
 
 
 def corr(fp):
@@ -100,7 +99,8 @@ for val, refs, fp, c in keep:
 L += ['', f'**{len(keep)} Positionen, davon {ext} Extended** (JLC berechnet je Extended-Teil eine Rüstgebühr).', '',
       '„?“ beim Lager: Bestand unbekannt, bei JLC nachsehen. JLC bestückt aus dem eigenen Lager; fehlt ein Teil, '
       'lässt es sich dort vorbestellen (Global Sourcing / Parts Pre-order).', '',
-      '**Drehung in der JLC-Vorschau prüfen**, korrigiert sind SOT-23 (+180), SOIC (+270) und WS2812B (+180), '
-      'ohne gesicherte Korrektur: ' + ', '.join(pruefen) + '.', '']
+      '**Drehung in der JLC-Vorschau prüfen**, korrigiert sind SOT-23 (+180), TSOT-23 (+270), SOIC (+270) und WS2812B (+180); '
+      'die übrigen SMD-Teile stimmen laut JLC-Vorschau vom 2026-12-08 ohne Korrektur. '
+      + ('Ohne 3D-Modell bei JLC (Lage nach Bestückungsdruck): ' + ', '.join(pruefen) + '.' if pruefen else ''), '']
 open('fertigung/JLC-PCBA.md', 'w').write('\n'.join(L))
 print(f'{len(keep)} Positionen, {len(lcsc_of)} Bauteile, {ext} Extended; prüfen: {", ".join(pruefen)}')
