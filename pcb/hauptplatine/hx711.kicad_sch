@@ -2537,7 +2537,7 @@
 			(do_not_autoplace no)
 			(effects (font (size 1.778 1.5113)) (justify left bottom))
 		)
-		(property "Footprint" "waage:C_0805_2012Metric"
+		(property "Footprint" "ldst:C_0805_2012Metric"
 			(at 115.57 58.42 0)
 			(hide yes)
 			(show_name no)
@@ -2609,7 +2609,7 @@
 			(do_not_autoplace no)
 			(effects (font (size 1.778 1.5113)) (justify left bottom))
 		)
-		(property "Footprint" "waage:C_0603_1608Metric"
+		(property "Footprint" "ldst:C_0603_1608Metric"
 			(at 119.38 127 0)
 			(hide yes)
 			(show_name no)
@@ -2681,7 +2681,7 @@
 			(do_not_autoplace no)
 			(effects (font (size 1.778 1.5113)) (justify left bottom))
 		)
-		(property "Footprint" "waage:R_0603_1608Metric"
+		(property "Footprint" "ldst:R_0603_1608Metric"
 			(at 134.62 86.36 0)
 			(hide yes)
 			(show_name no)
@@ -2753,7 +2753,7 @@
 			(do_not_autoplace no)
 			(effects (font (size 1.778 1.5113)) (justify left bottom))
 		)
-		(property "Footprint" "waage:R_0603_1608Metric"
+		(property "Footprint" "ldst:R_0603_1608Metric"
 			(at 111.76 119.38 0)
 			(hide yes)
 			(show_name no)
@@ -2825,7 +2825,7 @@
 			(do_not_autoplace no)
 			(effects (font (size 1.778 1.5113)) (justify left bottom))
 		)
-		(property "Footprint" "waage:C_0603_1608Metric"
+		(property "Footprint" "ldst:C_0603_1608Metric"
 			(at 100.33 58.42 0)
 			(hide yes)
 			(show_name no)
@@ -3087,7 +3087,7 @@
 			(do_not_autoplace no)
 			(effects (font (size 1.778 1.5113)) (justify left bottom))
 		)
-		(property "Footprint" "waage:R_0603_1608Metric"
+		(property "Footprint" "ldst:R_0603_1608Metric"
 			(at 111.76 132.08 0)
 			(hide yes)
 			(show_name no)
@@ -3160,7 +3160,7 @@
 			(do_not_autoplace no)
 			(effects (font (size 1.27 1.27)) (justify right))
 		)
-		(property "Footprint" "waage:SolderJumper-2_P1.3mm_Open_Pad1.0x1.5mm"
+		(property "Footprint" "ldst:SolderJumper-2_P1.3mm_Open_Pad1.0x1.5mm"
 			(at 200.66 68.58 0)
 			(hide yes)
 			(show_name no)
@@ -3352,7 +3352,7 @@
 			(do_not_autoplace no)
 			(effects (font (size 1.778 1.5113)) (justify left bottom))
 		)
-		(property "Footprint" "waage:C_0603_1608Metric"
+		(property "Footprint" "ldst:C_0603_1608Metric"
 			(at 106.68 86.36 0)
 			(hide yes)
 			(show_name no)
@@ -3425,7 +3425,7 @@
 			(do_not_autoplace no)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "Footprint" "waage:JST_ZH_B4B-ZR_1x04_P1.50mm_Vertical"
+		(property "Footprint" "ldst:JST_ZH_B4B-ZR_1x04_P1.50mm_Vertical"
 			(at 46.99 83.82 0)
 			(hide yes)
 			(show_name no)
@@ -3560,7 +3560,7 @@
 			(do_not_autoplace no)
 			(effects (font (size 1.778 1.5113)) (justify left bottom))
 		)
-		(property "Footprint" "waage:R_0603_1608Metric"
+		(property "Footprint" "ldst:R_0603_1608Metric"
 			(at 134.62 101.6 0)
 			(hide yes)
 			(show_name no)
@@ -3754,7 +3754,7 @@
 			(do_not_autoplace no)
 			(effects (font (size 1.778 1.5113)) (justify left bottom))
 		)
-		(property "Footprint" "waage:SOIC-16_3.9x9.9mm_P1.27mm"
+		(property "Footprint" "ldst:SOIC-16_3.9x9.9mm_P1.27mm"
 			(at 175.26 96.52 0)
 			(hide yes)
 			(show_name no)
@@ -3869,7 +3869,7 @@
 			(do_not_autoplace no)
 			(effects (font (size 1.778 1.5113)) (justify left bottom))
 		)
-		(property "Footprint" "waage:SOT-23"
+		(property "Footprint" "ldst:SOT-23"
 			(at 142.24 71.12 0)
 			(hide yes)
 			(show_name no)
@@ -4007,7 +4007,7 @@
 			(do_not_autoplace no)
 			(effects (font (size 1.778 1.5113)) (justify left bottom))
 		)
-		(property "Footprint" "waage:C_0603_1608Metric"
+		(property "Footprint" "ldst:C_0603_1608Metric"
 			(at 147.32 109.22 0)
 			(hide yes)
 			(show_name no)
@@ -4079,7 +4079,7 @@
 			(do_not_autoplace no)
 			(effects (font (size 1.778 1.5113)) (justify left bottom))
 		)
-		(property "Footprint" "waage:C_0603_1608Metric"
+		(property "Footprint" "ldst:C_0603_1608Metric"
 			(at 87.63 58.42 0)
 			(hide yes)
 			(show_name no)
@@ -4151,7 +4151,7 @@
 			(do_not_autoplace no)
 			(effects (font (size 1.778 1.5113)) (justify left bottom))
 		)
-		(property "Footprint" "waage:C_0805_2012Metric"
+		(property "Footprint" "ldst:C_0805_2012Metric"
 			(at 116.84 86.36 0)
 			(hide yes)
 			(show_name no)
@@ -4223,7 +4223,7 @@
 			(do_not_autoplace no)
 			(effects (font (size 1.778 1.5113)) (justify left bottom))
 		)
-		(property "Footprint" "waage:R_0603_1608Metric"
+		(property "Footprint" "ldst:R_0603_1608Metric"
 			(at 200.66 83.82 0)
 			(hide yes)
 			(show_name no)
@@ -4426,7 +4426,7 @@
 			(do_not_autoplace no)
 			(effects (font (size 1.27 1.27)) (justify left))
 		)
-		(property "Footprint" "waage:L_0603_1608Metric"
+		(property "Footprint" "ldst:L_0603_1608Metric"
 			(at 165.1 50.8 0)
 			(hide yes)
 			(show_name no)

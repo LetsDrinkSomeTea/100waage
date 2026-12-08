@@ -51,7 +51,7 @@ def main():
 
     # J1 Winkelstecker
     j1 = (40.64, 58.42)
-    s.append(symbol(PIN, 'J1', 'Haupt 1x06', j1, footprint='waage:PinHeader_1x06_P2.54mm_SMD_Staggered',
+    s.append(symbol(PIN, 'J1', 'Haupt 1x06', j1, footprint='ldst:PinHeader_1x06_P2.54mm_SMD_Staggered',
                     lcsc='C41417363', project=PROJECT, path=path, ref_off=(-1.27, -7.62), val_off=(-1.27, 10.16)))
     p = {i: pin_end(PIN, j1, i) for i in range(1, 7)}
     for i, name in ((2, 'SDA'), (3, 'SCL'), (4, 'TOUCH_L'), (5, 'TOUCH_R')):
@@ -73,7 +73,7 @@ def main():
     s.append(text('OLED 0,91" 128x32 (SSD1306/SSD1315), fertiges Modul, Pinfolge GND VCC SCK SDA.\n'
                   'Modul liegt flach auf der Vorderseite, Stiftleiste direkt eingeloetet.', (25.4, 83.82)))
     j2 = (45.72, 101.6)
-    s.append(symbol(SOCK4, 'J2', 'OLED 0.91in', j2, footprint='waage:Modul_OLED_0.91in_128x32',
+    s.append(symbol(SOCK4, 'J2', 'OLED 0.91in', j2, footprint='ldst:Modul_OLED_0.91in_128x32',
                     project=PROJECT, path=path, in_bom=False, ref_off=(2.54, -5.08), val_off=(2.54, 7.62)))
     q = {i: pin_end(SOCK4, j2, i) for i in range(1, 5)}
     g = (q[1][0] - 5.08, q[1][1])
@@ -93,7 +93,7 @@ def main():
     for k, (ref, side) in enumerate((('J3', 'TOUCH_L'), ('J4', 'TOUCH_R'))):
         at = (165.1, 58.42 + k * 30.48)
         s.append(symbol(MOD3, ref, 'TTP223-Modul ' + ('links' if k == 0 else 'rechts'), at,
-                        footprint='waage:Modul_TTP223_11x14mm', project=PROJECT, path=path, in_bom=False,
+                        footprint='ldst:Modul_TTP223_11x14mm', project=PROJECT, path=path, in_bom=False,
                         ref_off=(2.54, -5.08), val_off=(2.54, 5.08)))
         q = {i: pin_end(MOD3, at, i) for i in range(1, 4)}
         g = (q[1][0] - 5.08, q[1][1])
@@ -106,7 +106,7 @@ def main():
 
     # Befestigung
     for i, x in enumerate((40.64, 55.88)):
-        s.append(symbol(MH, 'H%d' % (i + 1), 'M2.5', (x, 139.7), footprint='waage:MountingHole_2.7mm_M2.5',
+        s.append(symbol(MH, 'H%d' % (i + 1), 'M2.5', (x, 139.7), footprint='ldst:MountingHole_2.7mm_M2.5',
                         project=PROJECT, path=path, in_bom=False))
     s.append([Sym('sheet_instances'), [Sym('path'), Str('/'), [Sym('page'), Str('1')]]])
     finish_sheet_file(s)

@@ -825,7 +825,7 @@
 			(do_not_autoplace no)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "Footprint" "waage:R_0603_1608Metric"
+		(property "Footprint" "ldst:R_0603_1608Metric"
 			(at 111.76 107.188 90)
 			(hide yes)
 			(show_name no)
@@ -892,7 +892,7 @@
 			(do_not_autoplace no)
 			(effects (font (size 1.27 1.27)) (justify left))
 		)
-		(property "Footprint" "waage:BUZ-SMD_4P-L8.5-W8.5-P8.50-BR"
+		(property "Footprint" "ldst:BUZ-SMD_4P-L8.5-W8.5-P8.50-BR"
 			(at 128.905 86.36 90)
 			(hide yes)
 			(show_name no)
@@ -1017,7 +1017,7 @@
 			(do_not_autoplace no)
 			(effects (font (size 1.27 1.27)) (justify left))
 		)
-		(property "Footprint" "waage:SOT-23"
+		(property "Footprint" "ldst:SOT-23"
 			(at 129.54 107.315 0)
 			(hide yes)
 			(show_name no)
@@ -1101,7 +1101,7 @@
 			(do_not_autoplace no)
 			(effects (font (size 1.27 1.27)) (justify left))
 		)
-		(property "Footprint" "waage:D_SOD-123"
+		(property "Footprint" "ldst:D_SOD-123"
 			(at 107.315 88.9 0)
 			(hide yes)
 			(show_name no)
@@ -1239,7 +1239,7 @@
 			(do_not_autoplace no)
 			(effects (font (size 1.27 1.27)) (justify left))
 		)
-		(property "Footprint" "waage:R_0603_1608Metric"
+		(property "Footprint" "ldst:R_0603_1608Metric"
 			(at 119.38 111.76 0)
 			(hide yes)
 			(show_name no)

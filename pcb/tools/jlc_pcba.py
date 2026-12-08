@@ -6,36 +6,26 @@ Ausführen im Ordner pcb (nach tools/fertigung.sh):
 ->  fertigung/hauptplatine-jlc-bom.csv, fertigung/hauptplatine-jlc-cpl.csv, fertigung/JLC-PCBA.md
 
 Drehung: JLC legt die Bauteile nach eigenen Bibliotheksmodellen ab, die bei manchen Bauformen anders gedreht sind als
-die KiCad-Footprints. ROT enthält die üblichen Korrekturen (Gemeinschaftsliste für KiCad -> JLC); alles andere bleibt
-wie in KiCad. **In der Bestückungsvorschau von JLC jedes Teil prüfen** (Pin 1, Polung), vor allem die mit "prüfen".
+die KiCad-Footprints. Die Korrekturen stehen in lib/ldst/jlc-drehung.csv (gemeinsame Bibliothek); alles andere
+bleibt wie in KiCad. **In der Bestückungsvorschau von JLC jedes Teil prüfen** (Pin 1, Polung), vor allem die mit "prüfen".
 """
 import csv, json, re, sys, time, urllib.request
 
 THT = {'J1', 'J6', 'SW1'}          # Durchsteckteile
 WITH_THT = '--tht' in sys.argv
 
-ROT = [   # (Footprint-Regex, Korrektur in Grad, gesichert?)
-    (r'^SOT-23(-\d)?$', 180, True),
-    (r'^SOIC-', 270, True),
-    (r'^LED_WS2812B_PLCC4', 180, True),
-    (r'^PinSocket_1x\d+_P2.54mm_Horizontal', 270, True),
-    (r'^JST_ZH_.*_Vertical', 180, False),
-]
-# JLC-Modelle mit eigener Lage (Korrektur ersetzt die der Bauform), geprüft in der JLC-Vorschau 2026-12-08:
-# RT9080 (TSOT-23-5), DW01A und USBLC6-2SC6 (SOT-23-6) liegen sonst um 90° quer. SN74LV1T34 (SOT-23-5) passt mit +180.
-ROT_LCSC = {'C841192': 270, 'C351410': 270, 'C7519': 270}
-# Ohne Korrektur richtig: BT1, BZ1, D4/D5, J5, SW1, SW2, U6; FS8205A (Q1) passt mit +180. Noch offen:
-CHECK_REF = set()
+# Drehkorrekturen kommen aus der gemeinsamen Bibliothek (lib/ldst/jlc-drehung.csv): je LCSC-Teil (vorrangig) oder
+# Footprint-Regex, mit Prüfdatum (leer = geschätzt). Neue Erkenntnisse aus der JLC-Vorschau dort eintragen.
+DREH = list(csv.DictReader(open('lib/ldst/jlc-drehung.csv')))
+CHECK_REF = set()   # Referenzen, die trotz Eintrag noch in der Vorschau zu prüfen sind
 # THT-Teile: KiCad legt den Ursprung auf Pin 1, JLC erwartet die Mitte der Pinreihe.
 MITTE = {'J1', 'J6'}
 
 
 def corr(ref, fp, c):
-    if c in ROT_LCSC:
-        return ROT_LCSC[c], ref not in CHECK_REF
-    for rx, d, sure in ROT:
-        if re.search(rx, fp):
-            return d, sure and ref not in CHECK_REF
+    for r in [r for r in DREH if r['Art'] == 'lcsc' and r['Muster'] == c] + \
+             [r for r in DREH if r['Art'] == 'footprint' and re.search(r['Muster'], fp)]:
+        return int(r['Korrektur']), bool(r['geprüft']) and ref not in CHECK_REF
     return 0, ref not in CHECK_REF
 
 

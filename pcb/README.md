@@ -5,6 +5,10 @@ Zwei Platinen:
 - **Hauptplatine** (85×60 mm, 4 Lagen): ESP32-C3-MINI-1, HX711, Laden und Schutz für den Li-Ion-Akku 10440, Buzzer, 2× WS2812
 - **Front-Platine** (85×17,5 mm, 2 Lagen): OLED 0,91" und zwei TTP223-Touchmodule; auf J1 der Hauptplatine gesteckt
 
+Symbole, Footprints und 3D-Modelle kommen aus der gemeinsamen Bibliothek [kicad-bibliothek](https://github.com/LetsDrinkSomeTea-Agent/kicad-bibliothek)
+(Nickname `ldst`, Submodul `pcb/lib/ldst`). Repo daher mit `git clone --recursive` holen oder danach
+`git submodule update --init`; ohne Submodul öffnet KiCad die Platinen ohne Footprint-Bibliothek und 3D-Modelle.
+
 Stand nach dem Review (2026-12-07):
 
 - Keine Lade-LEDs mehr: CHRG/STDBY des TP4056 gehen über einen Teiler (47k/10k/100k) an GPIO3/GPIO20,
@@ -43,7 +47,7 @@ Die Firmware übernimmt diese Pins aus `firmware/waage/board.h` (Build-Profil `c
 | ------------------------------------- | ------------------------------------------------------------------------------------------------- |
 | `hauptplatine/hauptplatine.kicad_pro` | Hauptplatine: Schaltplan (Unterpläne `hx711`, `buzzer`, `status`), Layout, `hauptplatine_bom.csv` |
 | `frontplatine/frontplatine.kicad_pro` | Front-Platine: Schaltplan, Layout, `frontplatine_bom.csv`                                         |
-| `lib/`                                | Projektbibliothek `waage` (Symbole, Footprints, 3D-Modelle)                                       |
+| `lib/ldst/`                           | Gemeinsame KiCad-Bibliothek `ldst` als git-Submodul (Symbole, Footprints, 3D-Modelle, JLC-Drehungen) |
 | `Bauteil-Bibliothek.md`               | Gewählte Bauteile mit LCSC-Nummern und Begründung                                                 |
 | `fertigung/`                          | **Bestelldateien**, siehe unten                                                                   |
 | `tools/`                              | Skripte für Platzierung, Routing (text-to-cad), Fertigung und Einkauf                             |

@@ -87,7 +87,7 @@
 			(outputdirectory "")
 		)
 	)
-	(footprint "waage:Modul_TTP223_11x14mm_aussen"
+	(footprint "ldst:Modul_TTP223_11x14mm_aussen"
 		(layer "F.Cu")
 		(uuid "0c893791-69aa-4881-855e-fdaa8028e039")
 		(at 178 101.5)
@@ -292,7 +292,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "waage:Modul_OLED_0.91in_128x32"
+	(footprint "ldst:Modul_OLED_0.91in_128x32"
 		(layer "F.Cu")
 		(uuid "1847d8d1-e36c-4659-9897-819f26c190b9")
 		(at 130.4 103.19)
@@ -499,7 +499,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "waage:Modul_TTP223_11x14mm_aussen"
+	(footprint "ldst:Modul_TTP223_11x14mm_aussen"
 		(layer "F.Cu")
 		(uuid "26d1d2ef-7adf-40d1-9511-83e884a7df9a")
 		(at 122 101.5)
@@ -704,7 +704,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "waage:PinHeader_1x06_P2.54mm_SMD_Staggered"
+	(footprint "ldst:PinHeader_1x06_P2.54mm_SMD_Staggered"
 		(layer "B.Cu")
 		(uuid "db1a7329-02ff-463b-a08d-bdfbe6f42e73")
 		(at 136.15 112.13 -90)

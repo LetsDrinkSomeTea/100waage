@@ -7,7 +7,7 @@ import uuid as _uuid
 from sexpr import Str, Sym, find, findall, load, prop, walk
 
 STOCK = os.path.join(os.path.expanduser(os.environ.get('KICAD_STOCK', '~/opt/kicad-stock')), 'symbols')
-LIB = os.path.join(os.path.dirname(__file__), '..', 'lib', 'waage.kicad_sym')
+LIB = os.path.join(os.path.dirname(__file__), '..', 'lib', 'ldst', 'ldst.kicad_sym')
 
 
 def U():
@@ -21,9 +21,9 @@ def n(v):
 
 
 def lib_symbol(libid):
-    """Symbol aus Projekt- (waage:) oder Stock-Bibliothek, als lib_symbols-Eintrag mit vollem Namen."""
+    """Symbol aus Projekt- (ldst:) oder Stock-Bibliothek, als lib_symbols-Eintrag mit vollem Namen."""
     lib, name = libid.split(':')
-    path = LIB if lib == 'waage' else os.path.join(STOCK, lib + '.kicad_sym')
+    path = LIB if lib == 'ldst' else os.path.join(STOCK, lib + '.kicad_sym')
     syms = {s[1]: s for s in findall(load(path), 'symbol')}
     s = copy.deepcopy(syms[name])
     ext = find(s, 'extends')
@@ -155,8 +155,8 @@ def finish_sheet_file(sch):
 
 
 def sync_lib_symbols(sch):
-    """Eingebettete Kopien von waage:* und power:* aus der Bibliothek erneuern (ERC lib_symbol_mismatch)."""
+    """Eingebettete Kopien von ldst:* und power:* aus der Bibliothek erneuern (ERC lib_symbol_mismatch)."""
     ls = find(sch, 'lib_symbols')
     for i, s in enumerate(ls):
-        if isinstance(s, list) and s and s[0] == 'symbol' and str(s[1]).split(':')[0] in ('waage', 'power'):
+        if isinstance(s, list) and s and s[0] == 'symbol' and str(s[1]).split(':')[0] in ('ldst', 'power'):
             ls[i] = lib_symbol(str(s[1]))
