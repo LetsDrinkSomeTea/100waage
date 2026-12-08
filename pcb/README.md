@@ -53,15 +53,18 @@ Die Firmware übernimmt diese Pins aus `firmware/waage/board.h` (Build-Profil `c
 Bestückt wird von Hand mit Schablone, deshalb ohne Bestückservice. Aufgeschmolzen wird auf einer Hotplate oder mit Heißluft:
 Das ESP-Modul (Pads unten) und das Massepad des TP4056 lassen sich nicht mit dem Lötkolben löten.
 
-| Datei in `fertigung/`         | Zweck                                                                                                             |
-| ----------------------------- | ----------------------------------------------------------------------------------------------------------------- |
-| `hauptplatine-gerber.zip`     | Gerber und Bohrdaten der Hauptplatine für JLCPCB (enthält auch die Pastenlage für die Schablone). Oberfläche ENIG |
-| `frontplatine-gerber.zip`     | Gerber und Bohrdaten der Front-Platine                                                                            |
-| `Einkaufsliste.md`            | Alles für 10 Geräte: Einstellungen bei JLC, Bauteile von LCSC, Teile anderer Händler, Filament                    |
-| `lcsc-warenkorb.csv`          | LCSC-Warenkorb zum Hochladen (BOM Tool)                                                                           |
-| `hauptplatine-bestueckung.md` | Bestückungszettel: Nummer auf dem Bestückungsdruck → Wert, Bauform, Referenzen, LCSC                              |
-| `hauptplatine_ibom.html`      | Interaktive Bestückungshilfe (im Browser öffnen, Teile abhaken)                                                   |
-| `hauptplatine-pos.csv`        | Bauteilpositionen (falls doch bestückt wird)                                                                      |
+| Datei in `fertigung/`                                  | Zweck                                                                                                                        |
+| ------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------- |
+| `hauptplatine-gerber.zip`                              | Gerber und Bohrdaten der Hauptplatine für JLCPCB (enthält auch die Pastenlage für die Schablone). Oberfläche ENIG            |
+| `frontplatine-gerber.zip`                              | Gerber und Bohrdaten der Front-Platine                                                                                       |
+| `Einkaufsliste.md`                                     | Alles für 10 Geräte: Einstellungen bei JLC, Bauteile von LCSC, Teile anderer Händler, Filament                               |
+| `lcsc-warenkorb.csv`                                   | LCSC-Warenkorb zum Hochladen (BOM Tool)                                                                                      |
+| `hauptplatine-bestueckung.md`                          | Bestückungszettel: Nummer auf dem Bestückungsdruck → Wert, Bauform, Referenzen, LCSC                                         |
+| `hauptplatine_ibom.html`                               | Interaktive Bestückungshilfe (im Browser öffnen, Teile abhaken)                                                              |
+| `hauptplatine-pos.csv`                                 | Bauteilpositionen (falls doch bestückt wird)                                                                                 |
+| `lcsc-bom-1-waage.csv`                                 | LCSC-Stückliste für genau ein Gerät                                                                                          |
+| `hauptplatine-jlc-bom.csv`, `hauptplatine-jlc-cpl.csv` | Stückliste und Bestückungsdatei für eine Bestückung bei JLCPCB (`python3 tools/jlc_pcba.py`, nur SMD; `--tht` mit J1/J6/SW1) |
+| `JLC-PCBA.md`                                          | Teileklasse (Basic/Extended), Lager und Preis bei JLC; Liste der Teile, deren Drehung in der JLC-Vorschau zu prüfen ist      |
 
 **Bestückungsdruck:** Neben jedem Bauteil steht die Nummer seiner Teilegruppe. Gleiche Teile (Wert und Bauform) haben
 dieselbe Zahl, z. B. alle 10k-Widerstände eine 6. Den Bestückungszettel daneben legen und gruppenweise bestücken.

@@ -29,21 +29,23 @@ JP1 bleibt offen (10 Messungen/s); nur für 80/s mit Lötzinn brücken.
 |--:|---|---|
 | {n} | OLED-Modul 0,91" 128x32 I2C (SSD1306 oder SSD1315), 4 Pins | Pinfolge **GND VCC SCL SDA** (es gibt Module mit VCC/GND vertauscht – nicht nehmen) |
 | {n2} | TTP223-Touchmodul ca. 11 x 15 mm, 3 Pins, mit gerader Stiftleiste 1x3 (liegt meist bei) | Pinfolge **von der Bauteilseite gesehen (Pins oben) GND I/O VCC** – vor dem Einlöten prüfen. Lötbrücken A/B offen lassen. Sitzt **vorn** auf der Front-Platine: Sensorseite nach außen, Bauteilseite zur Platine, die Kunststoffleiste der Stiftleiste (2,5 mm) ist der Abstandshalter; Stifte vorn bündig kürzen |
-| {n} | Wägezelle 75 x 12,7 x 12,7 mm, **3 kg** (2 kg geht auch) | Halbe/Krügle wiegen voll bis ~1,2 kg. Gewinde M4 (bei M4/M5-Zellen: M5-Seite nicht nutzen oder 2 Schrauben M5 kaufen) |
+| {n} | Wägezelle CZL-611RD 75 x 12,7 x 12,7 mm, 4x M4 (Löcher 5,5 / 15,5 mm vom Ende), **3 kg** (2 kg geht auch) | Halbe/Krügle wiegen voll bis ~1,2 kg – 1-kg-Zellen reichen nicht. Lager: 15 Stk CZL-611RD (Nennlast am Etikett prüfen) |
 | {n} | Li-Ion-Akku 10440 (AAA-Größe), 3,7 V, ~350 mAh, flacher Pluspol | Schutzschaltung ist auf der Platine (DW01A/FS8205A) |
 | {n} | JST-ZH-1,5-mm-Kabel 4-polig, einseitig vorgecrimpt, ~10 cm | Wägezelle an J6 (Stiftleiste B4B-ZR ist in der LCSC-Liste). J6 Pin 1 grün A+, 2 weiß A-, 3 schwarz E- (GND), 4 rot E+ (Adern der Zelle an das Kabel löten, Schrumpfschlauch) |
-| {n3} | Schraube M2,5 x 5 für Kunststoff (Torx/PZ, selbstschneidend), z. B. "PT 2,5x5" oder Blechschraube 2,2 x 6,5 | Hauptplatine auf die Dome (Kernloch 2,2 mm) |
-| {n2} | Schraube M4 x 10, Linsenkopf ISO 7380 (Innensechskant) | Boden -> festes Ende der Wägezelle (Langlöcher) |
-| {n2} | Schraube M4 x 6, Linsenkopf ISO 7380 | Schale -> freies Ende der Wägezelle; nicht zu fest ziehen (1,6 mm PLA unter dem Kopf) |
+| {n2} | Schraube M2,5 x 5 für Kunststoff (Torx/PZ, selbstschneidend), z. B. "PT 2,5x5" oder Blechschraube 2,2 x 6,5 | Hauptplatine auf die Dome (Kernloch 2,2 mm) |
+| {n2} | Schraube M4 x 10, Linsenkopf ISO 7380 (Innensechskant) | Boden -> festes Ende der Wägezelle |
+| {n2} | Schraube M4 x 6, Linsenkopf ISO 7380 | Deckel -> freies Ende der Wägezelle (Kopf liegt unter der TPU-Auflage) |
 | {n4} | Gummifüße selbstklebend Ø 8 mm, ~2 mm hoch | Mulden Ø 9 im Boden |
 
-## Filament (Bambu PLA, pro Gerät)
+## Filament (Bambu, pro Gerät, Gehäuse Rev. 3)
+
+Mengen grob aus dem Modellvolumen geschätzt; genau zeigt es Bambu Studio beim Slicen.
 
 | Teil | Filament | Menge |
 |---|---|--:|
-| Wanne + Seitenblende | PLA Matte Kohlschwarz | ~39 g |
-| Wägeschale + Kappen | PLA Basic Sonnenblumen-Gelb | ~22 g |
-| Einleger (Linie, "100", Lichtfenster) | PLA Matte Elfenbeinweiß | ~1 g |
+| Wanne | PLA Wood Walnuss | ~30 g |
+| Deckel | PLA Translucent (Lavender) | ~25 g |
+| Auflage | TPU for AMS Schwarz | ~6 g |
 """
 for b in ('hauptplatine', 'frontplatine'):
     for r in csv.DictReader(open(f'{b}/{b}_bom.csv')):
@@ -81,6 +83,12 @@ for c, e in rows.items():
                     refs=' '.join(e['refs']), basic=d.get('smtLabel'), link=f'https://www.lcsc.com/product-detail/{c}.html'))
 out.sort(key=lambda r: r['refs'])
 
+with open('fertigung/lcsc-bom-1-waage.csv', 'w', newline='') as f:   # Mengen für genau ein Gerät
+    w = csv.writer(f)
+    w.writerow(['LCSC Part Number', 'Quantity', 'Manufacture Part Number', 'Comment'])
+    for r in out:
+        w.writerow([r['lcsc'], r['pro'], r['mpn'], f"{r['wert']} {r['refs']}"])
+
 with open('fertigung/lcsc-warenkorb.csv', 'w', newline='') as f:   # LCSC "BOM Tool": Spalten zuordnen
     w = csv.writer(f)
     w.writerow(['LCSC Part Number', 'Quantity', 'Manufacture Part Number', 'Comment'])
@@ -89,7 +97,8 @@ with open('fertigung/lcsc-warenkorb.csv', 'w', newline='') as f:   # LCSC "BOM T
 
 L = [f'# Einkaufsliste 100waage Rev. 2 – {N} Geräte', '',
      f'Stand {time.strftime("%Y-%m-%d")}, Preise und Bestand live von LCSC (USD, ohne Versand/Steuer). '
-     'Erzeugt mit `python3 tools/einkauf.py`. Warenkorb zum Hochladen: `lcsc-warenkorb.csv` (LCSC → BOM Tool).', '',
+     'Erzeugt mit `python3 tools/einkauf.py`. Warenkorb zum Hochladen: `lcsc-warenkorb.csv` (LCSC → BOM Tool), '
+     'für ein einzelnes Gerät `lcsc-bom-1-waage.csv`. Alternative: Bestückung bei JLCPCB, siehe `JLC-PCBA.md`.', '',
      '## LCSC (SMD und Stecker, beide Platinen)', '',
      '| LCSC | Teil | Wert | Bauform | je Gerät | Bedarf | Kaufen | Preis | Summe | Lager | Referenzen |',
      '|---|---|---|---|--:|--:|--:|--:|--:|--:|---|']
