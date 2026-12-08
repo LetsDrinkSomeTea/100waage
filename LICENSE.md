@@ -16,7 +16,8 @@ Namensnennung für CC BY-NC-SA: „100waage von LetsDrinkSomeTea, https://github
 
 ## Ausgenommen (Lizenz der jeweiligen Rechteinhaber)
 
-- 3D-Modelle von Fremdbauteilen in `pcb/lib/3dmodels/` (aus der EasyEDA/LCSC-Bibliothek) und die daraus
+- Die KiCad-Bibliothek im Submodul `pcb/lib/ldst/` (eigenes Repo, CC BY-SA 4.0 mit Ausnahme für Designs, siehe dort)
+  samt den 3D-Modellen von Fremdbauteilen (aus der EasyEDA/LCSC-Bibliothek) und die daraus
   zusammengesetzten Platinen-STEPs in `model/platinen/`, soweit sie diese Modelle enthalten
 - Bibliotheken, die die Firmware beim Bauen einbindet (Arduino-ESP32-Core: LGPL-2.1, Adafruit SSD1306/GFX: BSD,
   HX711: MIT); sie liegen nicht im Repo

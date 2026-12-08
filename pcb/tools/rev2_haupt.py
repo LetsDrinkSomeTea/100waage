@@ -47,7 +47,7 @@ FIXED = {  # Referenz -> (Wert, Footprint, LCSC); None = unverändert
     'BT1': ('10440 Li-Ion', 'BAT-SMD_BH-AAA-B5BA021', 'C7525446'),
     'BZ1': (None, 'BUZ-SMD_4P-L8.5-W8.5-P8.50-BR', 'C94599'),
 }
-LIB_RENAME = {'PCM_Espressif:ESP32-C3-MINI-1': 'waage:ESP32-C3-MINI-1', 'FS8205A:FS8205A': 'waage:FS8205A'}
+LIB_RENAME = {'PCM_Espressif:ESP32-C3-MINI-1': 'ldst:ESP32-C3-MINI-1', 'FS8205A:FS8205A': 'ldst:FS8205A'}
 
 
 def setp(sym, name, value):
@@ -75,14 +75,14 @@ def update_parts(sch):
             v, f, l = FIXED[ref]
             if v:
                 setp(sym, 'Value', v)
-            setp(sym, 'Footprint', 'waage:' + f)
+            setp(sym, 'Footprint', 'ldst:' + f)
             setp(sym, 'LCSC', l)
         elif ref.startswith('R'):
-            setp(sym, 'Footprint', 'waage:R_0603_1608Metric')
+            setp(sym, 'Footprint', 'ldst:R_0603_1608Metric')
             setp(sym, 'LCSC', R_LCSC[val])
         elif ref.startswith('C'):
             big = val in ('10uF', '22uF')
-            setp(sym, 'Footprint', 'waage:' + ('C_0805_2012Metric' if big else 'C_0603_1608Metric'))
+            setp(sym, 'Footprint', 'ldst:' + ('C_0805_2012Metric' if big else 'C_0603_1608Metric'))
             setp(sym, 'LCSC', C_LCSC[val])
         else:
             print('unbehandelt:', ref, val, fp)
@@ -118,7 +118,7 @@ def rebuild_front_header(sch, root):
     sch[:] = keep
     sock = ensure_lib_symbol(sch, lib_symbol('Connector:Conn_01x06_Socket'))
     at = (196.85, 111.76)
-    sch.append(symbol(sock, 'J1', 'Front 1x06', at, footprint='waage:PinSocket_1x06_P2.54mm_Vertical',
+    sch.append(symbol(sock, 'J1', 'Front 1x06', at, footprint='ldst:PinSocket_1x06_P2.54mm_Vertical',
                       lcsc='C40877', project=PROJECT, path='/' + root, ref_off=(-1.27, -8.89), val_off=(-1.27, 11.43)))
     p = {i: pin_end(sock, at, i) for i in range(1, 7)}
     for i, name in ((2, 'DP_SDA'), (3, 'DP_SCK'), (4, 'TOUCH_L'), (5, 'TOUCH_R')):
@@ -198,7 +198,7 @@ def build_status(root, sheet_uuid):
                         ref_off=(0, 6.35), val_off=(0, 3.81)))
 
     def res(ref, val, at, rot=90, lcsc=None):
-        s.append(symbol(R, ref, val, at, rot, footprint='waage:R_0603_1608Metric', lcsc=lcsc or R_LCSC_ALL[val],
+        s.append(symbol(R, ref, val, at, rot, footprint='ldst:R_0603_1608Metric', lcsc=lcsc or R_LCSC_ALL[val],
                         project=PROJECT, path=path,
                         ref_off=(0, -2.54) if rot == 90 else (2.54, -1.27),
                         val_off=(0, 2.54) if rot == 90 else (2.54, 1.27)))
@@ -230,7 +230,7 @@ def build_status(root, sheet_uuid):
                   (127, 22.86)))
     d6, d7 = (172.72, 63.5), (215.9, 63.5)
     for ref, at in (('D6', d6), ('D7', d7)):
-        s.append(symbol(LED, ref, 'WS2812B-V6', at, footprint='waage:LED_WS2812B_PLCC4_5.0x5.0mm_P3.2mm',
+        s.append(symbol(LED, ref, 'WS2812B-V6', at, footprint='ldst:LED_WS2812B_PLCC4_5.0x5.0mm_P3.2mm',
                         lcsc='C52917433', project=PROJECT, path=path, ref_off=(3.81, -8.89), val_off=(3.81, 8.89)))
         vdd = pin_end(LED, at, 1)
         s.append(glabel('LED_VCC', vdd, 90))
@@ -250,7 +250,7 @@ def build_status(root, sheet_uuid):
     s.append(no_connect(pin_end(LED, d7, 2)))
     for ref, x in (('C17', 147.32), ('C18', 157.48)):
         at = (x, 88.9)
-        s.append(symbol(C, ref, '100nF', at, footprint='waage:C_0603_1608Metric', lcsc='C1591',
+        s.append(symbol(C, ref, '100nF', at, footprint='ldst:C_0603_1608Metric', lcsc='C1591',
                         project=PROJECT, path=path))
         s.append(glabel('LED_VCC', pin_end(C, at, 1), 90))
         gnd(pin_end(C, at, 2))
@@ -259,7 +259,7 @@ def build_status(root, sheet_uuid):
     # --- Testpunkt Debug-UART ---
     s.append(text('Debug-UART (TX). Flashen und Log laufen ueber USB.', (25.4, 106.68)))
     tp = (38.1, 119.38)
-    s.append(symbol(TP, 'TP1', 'DBG_TX', tp, footprint='waage:TestPoint_Pad_D1.5mm', project=PROJECT, path=path,
+    s.append(symbol(TP, 'TP1', 'DBG_TX', tp, footprint='ldst:TestPoint_Pad_D1.5mm', project=PROJECT, path=path,
                     in_bom=False, ref_off=(2.54, -2.54), val_off=(2.54, 0)))
     s.append(glabel('DBG_TX', pin_end(TP, tp, 1), 180))
     s.append([Sym('sheet_instances'), [Sym('path'), Str('/'), [Sym('page'), Str('1')]]])

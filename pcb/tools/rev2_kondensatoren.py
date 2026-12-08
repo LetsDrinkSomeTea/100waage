@@ -26,7 +26,7 @@ if 'C19' not in refs:
     # freie Stelle: rechts unten auf dem Blatt (y 230..250)
     for k, (ref, net, x) in enumerate((('C19', '+3V3', 40.64), ('C20', '+5V', 60.96))):
         y = 243.84
-        s.append(symbol(libs['Device:C'], ref, '10uF', (x, y), footprint='waage:C_0805_2012Metric', lcsc='C15850',
+        s.append(symbol(libs['Device:C'], ref, '10uF', (x, y), footprint='ldst:C_0805_2012Metric', lcsc='C15850',
                         project='hauptplatine', path=root))
         s.append(symbol(libs['power:' + net], '#PWR%03d' % pw, net, (x, y - 3.81), project='hauptplatine', path=root,
                         ref_off=(0, 3.81), val_off=(0, -3.81))); pw += 1

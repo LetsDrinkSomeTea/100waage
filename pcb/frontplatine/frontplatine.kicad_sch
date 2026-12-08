@@ -996,7 +996,7 @@
 			(do_not_autoplace no)
 			(effects (font (size 1.27 1.27)) (justify left))
 		)
-		(property "Footprint" "waage:Modul_TTP223_11x14mm_aussen"
+		(property "Footprint" "ldst:Modul_TTP223_11x14mm_aussen"
 			(at 165.1 58.42 0)
 			(hide yes)
 			(show_name no)
@@ -1400,7 +1400,7 @@
 			(do_not_autoplace no)
 			(effects (font (size 1.27 1.27)) (justify left))
 		)
-		(property "Footprint" "waage:Modul_TTP223_11x14mm_aussen"
+		(property "Footprint" "ldst:Modul_TTP223_11x14mm_aussen"
 			(at 165.1 88.9 0)
 			(hide yes)
 			(show_name no)
@@ -1519,7 +1519,7 @@
 			(do_not_autoplace no)
 			(effects (font (size 1.27 1.27)) (justify left))
 		)
-		(property "Footprint" "waage:Modul_OLED_0.91in_128x32"
+		(property "Footprint" "ldst:Modul_OLED_0.91in_128x32"
 			(at 45.72 101.6 0)
 			(hide yes)
 			(show_name no)
@@ -1584,7 +1584,7 @@
 			(do_not_autoplace no)
 			(effects (font (size 1.27 1.27)) (justify left))
 		)
-		(property "Footprint" "waage:PinHeader_1x06_P2.54mm_SMD_Staggered"
+		(property "Footprint" "ldst:PinHeader_1x06_P2.54mm_SMD_Staggered"
 			(at 40.64 58.42 0)
 			(hide yes)
 			(show_name no)

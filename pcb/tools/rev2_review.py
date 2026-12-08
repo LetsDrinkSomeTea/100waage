@@ -74,7 +74,7 @@ s = load('hx711.kicad_sch')
 for x in findall(s, 'symbol'):
     fp = prop(x, 'Footprint')
     if fp and 'SolderJumper-2_P1.3mm_Bridged2Bar' in str(fp[2]):
-        fp[2] = Str('waage:SolderJumper-2_P1.3mm_Open_Pad1.0x1.5mm')
+        fp[2] = Str('ldst:SolderJumper-2_P1.3mm_Open_Pad1.0x1.5mm')
         prop(x, 'Value')[2] = Str('Rate (offen 10 SPS)')
         save('hx711.kicad_sch', s)
         print('HX711: JP1 offen')
@@ -87,7 +87,7 @@ if 'R28' not in r:
     libs = {str(x[1]): x for x in findall(find(s, 'lib_symbols'), 'symbol')}
     R = libs['Device:R']
     GND = libs.get('power:GND') or ensure_lib_symbol(s, lib_symbol('power:GND'))
-    s.append(symbol(R, 'R28', '100k', (119.38, 111.76), footprint='waage:R_0603_1608Metric', lcsc='C25803',
+    s.append(symbol(R, 'R28', '100k', (119.38, 111.76), footprint='ldst:R_0603_1608Metric', lcsc='C25803',
                     project='hauptplatine', path=path, ref_off=(-2.54, -1.27), val_off=(-2.54, 1.27),
                     fields={'Description': 'Pull-down an der Basis: Buzzer aus, solange GPIO10 hochohmig ist'}))
     s.append(wire((119.38, 105.41), (119.38, 107.95)))
@@ -104,8 +104,8 @@ r = syms(s)
 changed = False
 for ref in ('J3', 'J4'):
     fp = prop(r[ref], 'Footprint')
-    if str(fp[2]) != 'waage:Modul_TTP223_11x14mm_aussen':
-        fp[2] = Str('waage:Modul_TTP223_11x14mm_aussen'); changed = True
+    if str(fp[2]) != 'ldst:Modul_TTP223_11x14mm_aussen':
+        fp[2] = Str('ldst:Modul_TTP223_11x14mm_aussen'); changed = True
 for ref in ('H1', 'H2'):
     if ref in r:
         s.remove(r[ref]); changed = True

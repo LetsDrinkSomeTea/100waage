@@ -58,7 +58,7 @@ def wire_pts(w):
 
 
 R = {'10k': 'C25804', '100k': 'C25803'}
-RFP = 'waage:R_0603_1608Metric'
+RFP = 'ldst:R_0603_1608Metric'
 
 # ---------------- Hauptblatt ----------------
 s = load('hauptplatine.kicad_sch')
@@ -98,7 +98,7 @@ if 'Q7' not in r:
     s.append(label('VSW', (271.78, 120.65), rot=90))
     s.append(wire((271.78, 128.27), (271.78, 132.08)))
     s.append(junction((271.78, 132.08)))
-    s.append(symbol(Q, 'Q7', 'MMBT5551', (274.32, 137.16), footprint='waage:SOT-23', lcsc='C2145', project=PROJECT,
+    s.append(symbol(Q, 'Q7', 'MMBT5551', (274.32, 137.16), footprint='ldst:SOT-23', lcsc='C2145', project=PROJECT,
                     path=root, ref_off=(5.08, -1.27), val_off=(5.08, 1.27)))
     s.append(symbol(Rsym, 'R30', '10k', (264.16, 137.16), rot=90, footprint=RFP, lcsc=R['10k'], project=PROJECT,
                     path=root, ref_off=(0, -2.54), val_off=(0, 2.54), field_rot=0))
@@ -135,14 +135,14 @@ if 'U8' not in r:
     Usym = ensure_lib_symbol(s, lib_symbol('Logic_LevelTranslator:SN74LV1T34DBV'))
     C = ensure_lib_symbol(s, lib_symbol('Device:C'))
     GND = ensure_lib_symbol(s, lib_symbol('power:GND'))
-    s.append(symbol(Usym, 'U8', 'SN74LV1T34DBVR', (138.43, 63.5), footprint='waage:SOT-23-5', lcsc='C100024',
+    s.append(symbol(Usym, 'U8', 'SN74LV1T34DBVR', (138.43, 63.5), footprint='ldst:SOT-23-5', lcsc='C100024',
                     project=PROJECT, path=path, ref_off=(2.54, -8.89), val_off=(2.54, 8.89),
                     fields={'Description': 'Pegelwandler 3,3 V -> LED_VCC für WS2812-DIN (stromlos mit LEDs aus, Eingang max. 1 µA bei VCC = 0 V)'}))
     s.append(wire((146.05, 63.5), (151.13, 63.5)))
     s.append(glabel('LED_VCC', (138.43, 55.88), rot=90))
     s.append(symbol(GND, '#PWR110', 'GND', (138.43, 71.12), project=PROJECT, path=path, ref_off=(0, 6.35), val_off=(0, 3.81)))
     s.append(no_connect((133.35, 60.96)))
-    s.append(symbol(C, 'C21', '100nF', (137.16, 88.9), footprint='waage:C_0603_1608Metric', lcsc='C14663',
+    s.append(symbol(C, 'C21', '100nF', (137.16, 88.9), footprint='ldst:C_0603_1608Metric', lcsc='C14663',
                     project=PROJECT, path=path))
     s.append(glabel('LED_VCC', (137.16, 85.09), rot=90))
     s.append(symbol(GND, '#PWR111', 'GND', (137.16, 92.71), project=PROJECT, path=path, ref_off=(0, 6.35), val_off=(0, 3.81)))

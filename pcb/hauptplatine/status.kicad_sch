@@ -939,7 +939,7 @@
 			(do_not_autoplace no)
 			(effects (font (size 1.27 1.27)) (justify left))
 		)
-		(property "Footprint" "waage:LED_WS2812B_PLCC4_5.0x5.0mm_P3.2mm"
+		(property "Footprint" "ldst:LED_WS2812B_PLCC4_5.0x5.0mm_P3.2mm"
 			(at 215.9 63.5 0)
 			(hide yes)
 			(show_name no)
@@ -1068,7 +1068,7 @@
 			(do_not_autoplace no)
 			(effects (font (size 1.27 1.27)) (justify left))
 		)
-		(property "Footprint" "waage:R_0603_1608Metric"
+		(property "Footprint" "ldst:R_0603_1608Metric"
 			(at 50.8 50.8 0)
 			(hide yes)
 			(show_name no)
@@ -1134,7 +1134,7 @@
 			(do_not_autoplace no)
 			(effects (font (size 1.27 1.27)) (justify left))
 		)
-		(property "Footprint" "waage:C_0603_1608Metric"
+		(property "Footprint" "ldst:C_0603_1608Metric"
 			(at 157.48 88.9 0)
 			(hide yes)
 			(show_name no)
@@ -1200,7 +1200,7 @@
 			(do_not_autoplace no)
 			(effects (font (size 1.27 1.27)) (justify left))
 		)
-		(property "Footprint" "waage:R_0603_1608Metric"
+		(property "Footprint" "ldst:R_0603_1608Metric"
 			(at 50.8 71.12 0)
 			(hide yes)
 			(show_name no)
@@ -1380,7 +1380,7 @@
 			(do_not_autoplace no)
 			(effects (font (size 1.27 1.27)) (justify left))
 		)
-		(property "Footprint" "waage:R_0603_1608Metric"
+		(property "Footprint" "ldst:R_0603_1608Metric"
 			(at 59.69 77.47 0)
 			(hide yes)
 			(show_name no)
@@ -1503,7 +1503,7 @@
 			(do_not_autoplace no)
 			(effects (font (size 1.27 1.27)) (justify left))
 		)
-		(property "Footprint" "waage:C_0603_1608Metric"
+		(property "Footprint" "ldst:C_0603_1608Metric"
 			(at 147.32 88.9 0)
 			(hide yes)
 			(show_name no)
@@ -1569,7 +1569,7 @@
 			(do_not_autoplace no)
 			(effects (font (size 1.27 1.27)) (justify left))
 		)
-		(property "Footprint" "waage:R_0603_1608Metric"
+		(property "Footprint" "ldst:R_0603_1608Metric"
 			(at 154.94 63.5 0)
 			(hide yes)
 			(show_name no)
@@ -1635,7 +1635,7 @@
 			(do_not_autoplace no)
 			(effects (font (size 1.27 1.27)) (justify left))
 		)
-		(property "Footprint" "waage:TestPoint_Pad_D1.5mm"
+		(property "Footprint" "ldst:TestPoint_Pad_D1.5mm"
 			(at 38.1 119.38 0)
 			(hide yes)
 			(show_name no)
@@ -1691,7 +1691,7 @@
 			(do_not_autoplace no)
 			(effects (font (size 1.27 1.27)) (justify left))
 		)
-		(property "Footprint" "waage:LED_WS2812B_PLCC4_5.0x5.0mm_P3.2mm"
+		(property "Footprint" "ldst:LED_WS2812B_PLCC4_5.0x5.0mm_P3.2mm"
 			(at 172.72 63.5 0)
 			(hide yes)
 			(show_name no)
@@ -1877,7 +1877,7 @@
 			(do_not_autoplace no)
 			(effects (font (size 1.27 1.27)) (justify left))
 		)
-		(property "Footprint" "waage:R_0603_1608Metric"
+		(property "Footprint" "ldst:R_0603_1608Metric"
 			(at 59.69 57.15 0)
 			(hide yes)
 			(show_name no)
@@ -2005,7 +2005,7 @@
 			(do_not_autoplace no)
 			(effects (font (size 1.27 1.27)) (justify left))
 		)
-		(property "Footprint" "waage:SOT-23-5"
+		(property "Footprint" "ldst:SOT-23-5"
 			(at 138.43 63.5 0)
 			(hide yes)
 			(show_name no)
@@ -2170,7 +2170,7 @@
 			(do_not_autoplace no)
 			(effects (font (size 1.27 1.27)) (justify left))
 		)
-		(property "Footprint" "waage:C_0603_1608Metric"
+		(property "Footprint" "ldst:C_0603_1608Metric"
 			(at 137.16 88.9 0)
 			(hide yes)
 			(show_name no)

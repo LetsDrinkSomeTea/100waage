@@ -146,7 +146,7 @@
 			(outputdirectory "")
 		)
 	)
-	(footprint "waage:R_0603_1608Metric"
+	(footprint "ldst:R_0603_1608Metric"
 		(layer "F.Cu")
 		(uuid "0601266f-16ed-4843-bada-65dfcd79bdcf")
 		(at 111.4 112.2)
@@ -317,7 +317,7 @@
 			)
 		)
 	)
-	(footprint "waage:R_0603_1608Metric"
+	(footprint "ldst:R_0603_1608Metric"
 		(layer "F.Cu")
 		(uuid "07650039-8ec0-44de-889f-144a82fc737c")
 		(at 124.4 106.9)
@@ -488,7 +488,7 @@
 			)
 		)
 	)
-	(footprint "waage:C_0603_1608Metric"
+	(footprint "ldst:C_0603_1608Metric"
 		(layer "F.Cu")
 		(uuid "07c15fa2-3697-4cc7-9fcf-3b2b6acd7158")
 		(at 144 144.2 90)
@@ -660,7 +660,7 @@
 			)
 		)
 	)
-	(footprint "waage:R_0603_1608Metric"
+	(footprint "ldst:R_0603_1608Metric"
 		(layer "F.Cu")
 		(uuid "0a78124d-285a-420e-a553-727b34f813e3")
 		(at 159.8 104 90)
@@ -831,7 +831,7 @@
 			)
 		)
 	)
-	(footprint "waage:C_0603_1608Metric"
+	(footprint "ldst:C_0603_1608Metric"
 		(layer "F.Cu")
 		(uuid "0c9327a0-428f-4321-9e66-760ba58f44b9")
 		(at 168 145.2)
@@ -1002,7 +1002,7 @@
 			)
 		)
 	)
-	(footprint "waage:C_0603_1608Metric"
+	(footprint "ldst:C_0603_1608Metric"
 		(layer "F.Cu")
 		(uuid "0e1f9384-9ccd-4515-b56b-349851a0869c")
 		(at 118.6 117.2)
@@ -1173,7 +1173,7 @@
 			)
 		)
 	)
-	(footprint "waage:R_0603_1608Metric"
+	(footprint "ldst:R_0603_1608Metric"
 		(layer "F.Cu")
 		(uuid "0eba61f5-adad-438b-a1c3-290a3ade8954")
 		(at 154.8 113.4)
@@ -1344,7 +1344,7 @@
 			)
 		)
 	)
-	(footprint "waage:R_0603_1608Metric"
+	(footprint "ldst:R_0603_1608Metric"
 		(layer "F.Cu")
 		(uuid "1137edd0-211c-4090-953d-f20e22c8f8a7")
 		(at 154.8 108)
@@ -1515,7 +1515,7 @@
 			)
 		)
 	)
-	(footprint "waage:R_0603_1608Metric"
+	(footprint "ldst:R_0603_1608Metric"
 		(layer "F.Cu")
 		(uuid "12f4a6d4-5d78-4308-9033-28acffa32397")
 		(at 171 156.6)
@@ -1686,7 +1686,7 @@
 			)
 		)
 	)
-	(footprint "waage:TestPoint_Pad_D1.5mm"
+	(footprint "ldst:TestPoint_Pad_D1.5mm"
 		(layer "F.Cu")
 		(uuid "14a65a52-86e8-4826-916c-8e60509fecb4")
 		(at 165.6 112.6)
@@ -1796,7 +1796,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "waage:SW_Slide_SK12D07VG6_RightAngle"
+	(footprint "ldst:SW_Slide_SK12D07VG6_RightAngle"
 		(layer "F.Cu")
 		(uuid "16879b2e-7bcb-4807-9130-bb23aafdc23e")
 		(at 102.2 117.05 -90)
@@ -2011,7 +2011,7 @@
 			(uuid "a3fa34e8-5f1e-4e91-8974-406780bf70cf")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/../lib/3dmodels/SW-TH_L8.7-W4.4-H4.0-P2.0.step"
+		(model "${KIPRJMOD}/../lib/ldst/3dmodels/SW-TH_L8.7-W4.4-H4.0-P2.0.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -2023,7 +2023,7 @@
 			)
 		)
 	)
-	(footprint "waage:MountingHole_2.7mm_M2.5"
+	(footprint "ldst:MountingHole_2.7mm_M2.5"
 		(layer "F.Cu")
 		(uuid "19bc7c66-352e-4aec-857b-f8b8131baf04")
 		(at 174 120)
@@ -2139,7 +2139,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "waage:R_0603_1608Metric"
+	(footprint "ldst:R_0603_1608Metric"
 		(layer "F.Cu")
 		(uuid "2130e917-3195-4f92-b066-3948c4784e7c")
 		(at 130 117.6 90)
@@ -2310,7 +2310,7 @@
 			)
 		)
 	)
-	(footprint "waage:SOT-23"
+	(footprint "ldst:SOT-23"
 		(layer "F.Cu")
 		(uuid "21e8f2a1-0d49-496e-8189-fcbbe3c4ebb4")
 		(at 128.4 143.6 -90)
@@ -2704,7 +2704,7 @@
 			)
 		)
 	)
-	(footprint "waage:R_0603_1608Metric"
+	(footprint "ldst:R_0603_1608Metric"
 		(layer "F.Cu")
 		(uuid "2629b7e4-1d37-4b0c-99a8-6d347bde6b57")
 		(at 160.8 108.4 90)
@@ -2875,7 +2875,7 @@
 			)
 		)
 	)
-	(footprint "waage:R_0603_1608Metric"
+	(footprint "ldst:R_0603_1608Metric"
 		(layer "F.Cu")
 		(uuid "267c65b6-2e91-42db-868e-336d39cd04ea")
 		(at 128 107.4)
@@ -3046,7 +3046,7 @@
 			)
 		)
 	)
-	(footprint "waage:C_0603_1608Metric"
+	(footprint "ldst:C_0603_1608Metric"
 		(layer "F.Cu")
 		(uuid "27998e5b-0208-4846-bd27-fae0603142a8")
 		(at 163.4 104 90)
@@ -3217,7 +3217,7 @@
 			)
 		)
 	)
-	(footprint "waage:BUZ-SMD_4P-L8.5-W8.5-P8.50-BR"
+	(footprint "ldst:BUZ-SMD_4P-L8.5-W8.5-P8.50-BR"
 		(layer "F.Cu")
 		(uuid "28923f23-618e-44d1-928b-e25933ee88e8")
 		(at 178.5 142.6)
@@ -3477,7 +3477,7 @@
 			(uuid "b4c24b7d-cc97-47ae-be98-2a092939d0fa")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/../lib/3dmodels/BUZ-SMD_4P-L8.5-W8.5-H3.0.step"
+		(model "${KIPRJMOD}/../lib/ldst/3dmodels/BUZ-SMD_4P-L8.5-W8.5-H3.0.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -3489,7 +3489,7 @@
 			)
 		)
 	)
-	(footprint "waage:C_0603_1608Metric"
+	(footprint "ldst:C_0603_1608Metric"
 		(layer "F.Cu")
 		(uuid "2b738bec-404c-46fb-a2a6-3db634eba5ac")
 		(at 162.6 108.4 90)
@@ -3660,7 +3660,7 @@
 			)
 		)
 	)
-	(footprint "waage:R_0603_1608Metric"
+	(footprint "ldst:R_0603_1608Metric"
 		(layer "F.Cu")
 		(uuid "3a6efac9-1048-4ed9-8ed9-0f34ac9cac70")
 		(at 132.6 107.4 180)
@@ -3831,7 +3831,7 @@
 			)
 		)
 	)
-	(footprint "waage:SOT-23-6"
+	(footprint "ldst:SOT-23-6"
 		(layer "F.Cu")
 		(uuid "3be32333-b5d4-4cc1-9793-c123ce46b248")
 		(at 167 153.2)
@@ -4355,7 +4355,7 @@
 			)
 		)
 	)
-	(footprint "waage:PinSocket_1x06_P2.54mm_Horizontal"
+	(footprint "ldst:PinSocket_1x06_P2.54mm_Horizontal"
 		(layer "F.Cu")
 		(uuid "46b985ee-65cf-45e7-aeb8-32f37deeb7d0")
 		(at 148.85 112.5 -90)
@@ -5242,7 +5242,7 @@
 			)
 		)
 	)
-	(footprint "waage:C_0603_1608Metric"
+	(footprint "ldst:C_0603_1608Metric"
 		(layer "F.Cu")
 		(uuid "4919ba5e-da80-42bc-bd7b-200262f3c200")
 		(at 133.199999 120.2 180)
@@ -5413,7 +5413,7 @@
 			)
 		)
 	)
-	(footprint "waage:C_0603_1608Metric"
+	(footprint "ldst:C_0603_1608Metric"
 		(layer "F.Cu")
 		(uuid "4942509c-9d41-4f00-8869-f0599a0b5d27")
 		(at 130.6 138.6 180)
@@ -5585,7 +5585,7 @@
 			)
 		)
 	)
-	(footprint "waage:L_0805_2012Metric"
+	(footprint "ldst:L_0805_2012Metric"
 		(layer "F.Cu")
 		(uuid "4aa790dc-c0db-47c9-bba2-0f3f2cc31e81")
 		(at 122.6 120)
@@ -5756,7 +5756,7 @@
 			)
 		)
 	)
-	(footprint "waage:R_0603_1608Metric"
+	(footprint "ldst:R_0603_1608Metric"
 		(layer "F.Cu")
 		(uuid "4e6730c9-d47c-4e83-953d-7dc319a80c7c")
 		(at 124 139.4 90)
@@ -5928,7 +5928,7 @@
 			)
 		)
 	)
-	(footprint "waage:L_0603_1608Metric"
+	(footprint "ldst:L_0603_1608Metric"
 		(layer "F.Cu")
 		(uuid "589f7023-3160-4791-a157-ec3e3762bb11")
 		(at 121.2 141.6)
@@ -6099,7 +6099,7 @@
 			)
 		)
 	)
-	(footprint "waage:R_0603_1608Metric"
+	(footprint "ldst:R_0603_1608Metric"
 		(layer "F.Cu")
 		(uuid "58a6baaa-c9ea-4df8-843f-56f3842e3327")
 		(at 159 108.4 90)
@@ -6270,7 +6270,7 @@
 			)
 		)
 	)
-	(footprint "waage:R_0603_1608Metric"
+	(footprint "ldst:R_0603_1608Metric"
 		(layer "F.Cu")
 		(uuid "5bf2ab86-b205-4bdb-8352-8a1d5dcdcb94")
 		(at 146.4 143.4 180)
@@ -6442,7 +6442,7 @@
 			)
 		)
 	)
-	(footprint "waage:C_0603_1608Metric"
+	(footprint "ldst:C_0603_1608Metric"
 		(layer "F.Cu")
 		(uuid "5bf43085-ac77-4217-a828-2c2a30e8a109")
 		(at 167 156.6)
@@ -6613,7 +6613,7 @@
 			)
 		)
 	)
-	(footprint "waage:BAT-SMD_BH-AAA-B5BA021"
+	(footprint "ldst:BAT-SMD_BH-AAA-B5BA021"
 		(layer "F.Cu")
 		(uuid "5bfffad8-e164-43ec-8c01-6484e3f14308")
 		(at 132 153)
@@ -6941,7 +6941,7 @@
 			(uuid "693a143d-4f39-4be9-99ea-6059fa383504")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/../lib/3dmodels/BAT-SMD_BH-AAA-B5BA021.step"
+		(model "${KIPRJMOD}/../lib/ldst/3dmodels/BAT-SMD_BH-AAA-B5BA021.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -6953,7 +6953,7 @@
 			)
 		)
 	)
-	(footprint "waage:R_0603_1608Metric"
+	(footprint "ldst:R_0603_1608Metric"
 		(layer "F.Cu")
 		(uuid "60952dad-31dc-40ba-bfd3-ccadac040d4f")
 		(at 154.8 109.8)
@@ -7124,7 +7124,7 @@
 			)
 		)
 	)
-	(footprint "waage:R_0603_1608Metric"
+	(footprint "ldst:R_0603_1608Metric"
 		(layer "F.Cu")
 		(uuid "60d56ec4-3e4c-4b06-ba29-d8c0dc4183d2")
 		(at 124.4 145.4)
@@ -7296,7 +7296,7 @@
 			)
 		)
 	)
-	(footprint "waage:SOT-23"
+	(footprint "ldst:SOT-23"
 		(layer "F.Cu")
 		(uuid "6627a2a7-039c-493d-9eee-7883057c0ea3")
 		(at 132.6 103.8 90)
@@ -7691,7 +7691,7 @@
 			)
 		)
 	)
-	(footprint "waage:C_0603_1608Metric"
+	(footprint "ldst:C_0603_1608Metric"
 		(layer "F.Cu")
 		(uuid "67d443fb-3043-4879-b0b3-f5149056e41e")
 		(at 131.4 141.4 90)
@@ -7863,7 +7863,7 @@
 			)
 		)
 	)
-	(footprint "waage:C_0805_2012Metric"
+	(footprint "ldst:C_0805_2012Metric"
 		(layer "F.Cu")
 		(uuid "697b19de-0ba9-4dfb-9760-eb89ebe35c6a")
 		(at 127.3 139.6)
@@ -8035,7 +8035,7 @@
 			)
 		)
 	)
-	(footprint "waage:SOT-23"
+	(footprint "ldst:SOT-23"
 		(layer "F.Cu")
 		(uuid "7153e3b9-c795-4270-9f6f-a5c83c53e193")
 		(at 116 112)
@@ -8429,7 +8429,7 @@
 			)
 		)
 	)
-	(footprint "waage:R_0603_1608Metric"
+	(footprint "ldst:R_0603_1608Metric"
 		(layer "F.Cu")
 		(uuid "760a55d4-c133-4ab0-9a66-caf6709c8f12")
 		(at 146.4 145.1 180)
@@ -8601,7 +8601,7 @@
 			)
 		)
 	)
-	(footprint "waage:SolderJumper-2_P1.3mm_Open_Pad1.0x1.5mm"
+	(footprint "ldst:SolderJumper-2_P1.3mm_Open_Pad1.0x1.5mm"
 		(layer "F.Cu")
 		(uuid "76319286-a547-4b04-9275-f0f0b866c551")
 		(at 121.6 139.6)
@@ -8780,7 +8780,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "waage:LED_WS2812B_PLCC4_5.0x5.0mm_P3.2mm"
+	(footprint "ldst:LED_WS2812B_PLCC4_5.0x5.0mm_P3.2mm"
 		(layer "F.Cu")
 		(uuid "7fbf4917-b94c-4d71-9d86-0620b9ffd182")
 		(at 168 140.6)
@@ -9106,7 +9106,7 @@
 			)
 		)
 	)
-	(footprint "waage:C_0603_1608Metric"
+	(footprint "ldst:C_0603_1608Metric"
 		(layer "F.Cu")
 		(uuid "800be5e7-5412-4881-a3a9-5d10177cc0d4")
 		(at 139.2 145.2)
@@ -9278,7 +9278,7 @@
 			)
 		)
 	)
-	(footprint "waage:C_0805_2012Metric"
+	(footprint "ldst:C_0805_2012Metric"
 		(layer "F.Cu")
 		(uuid "80299387-6377-4514-8f5e-3cc309bd26ac")
 		(at 171.2 158.6)
@@ -9449,7 +9449,7 @@
 			)
 		)
 	)
-	(footprint "waage:R_0603_1608Metric"
+	(footprint "ldst:R_0603_1608Metric"
 		(layer "F.Cu")
 		(uuid "86b63875-c62c-4076-97e2-bcdf2a7d5616")
 		(at 179.4 149.4)
@@ -9620,7 +9620,7 @@
 			)
 		)
 	)
-	(footprint "waage:R_0603_1608Metric"
+	(footprint "ldst:R_0603_1608Metric"
 		(layer "F.Cu")
 		(uuid "891cbcbc-db55-408a-890c-c3715091dfac")
 		(at 154.8 111.6)
@@ -9791,7 +9791,7 @@
 			)
 		)
 	)
-	(footprint "waage:R_0603_1608Metric"
+	(footprint "ldst:R_0603_1608Metric"
 		(layer "F.Cu")
 		(uuid "8e200a8f-c5e2-46ab-9263-9a98ec6d4117")
 		(at 115.8 108.2)
@@ -9962,7 +9962,7 @@
 			)
 		)
 	)
-	(footprint "waage:D_SOD-123"
+	(footprint "ldst:D_SOD-123"
 		(layer "F.Cu")
 		(uuid "8fb8387d-8b3f-41ba-8dfb-c05cb4293a3d")
 		(at 180.6 151.8)
@@ -10291,7 +10291,7 @@
 			)
 		)
 	)
-	(footprint "waage:R_0603_1608Metric"
+	(footprint "ldst:R_0603_1608Metric"
 		(layer "F.Cu")
 		(uuid "91765e49-7943-4761-8534-3603b02921b3")
 		(at 120.9 145.4)
@@ -10463,7 +10463,7 @@
 			)
 		)
 	)
-	(footprint "waage:SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.41x3.3mm_ThermalVias"
+	(footprint "ldst:SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.41x3.3mm_ThermalVias"
 		(layer "F.Cu")
 		(uuid "98b6bde3-9ce2-45d0-808f-12495c293762")
 		(at 118.4 104)
@@ -10981,7 +10981,7 @@
 			)
 		)
 	)
-	(footprint "waage:R_0603_1608Metric"
+	(footprint "ldst:R_0603_1608Metric"
 		(layer "F.Cu")
 		(uuid "9c290c11-9422-4cb1-acf9-957865c1b706")
 		(at 161.6 104 90)
@@ -11152,7 +11152,7 @@
 			)
 		)
 	)
-	(footprint "waage:R_0603_1608Metric"
+	(footprint "ldst:R_0603_1608Metric"
 		(layer "F.Cu")
 		(uuid "9e2d57de-ec0f-4bda-ab47-552be744eb37")
 		(at 111.4 103.8)
@@ -11323,7 +11323,7 @@
 			)
 		)
 	)
-	(footprint "waage:SOT-23"
+	(footprint "ldst:SOT-23"
 		(layer "F.Cu")
 		(uuid "9f47db6a-97dc-41b9-aafa-d0a38d774c14")
 		(at 175 150.4)
@@ -11744,7 +11744,7 @@
 			)
 		)
 	)
-	(footprint "waage:TSOT-23-5"
+	(footprint "ldst:TSOT-23-5"
 		(layer "F.Cu")
 		(uuid "a5f808e4-645c-4d2d-a04c-22b0c9768f97")
 		(at 114.2 118.2)
@@ -12159,7 +12159,7 @@
 			)
 		)
 	)
-	(footprint "waage:MountingHole_2.7mm_M2.5"
+	(footprint "ldst:MountingHole_2.7mm_M2.5"
 		(layer "F.Cu")
 		(uuid "ab4594b8-01f7-4be2-a462-9fe28ea68b13")
 		(at 104 142)
@@ -12275,7 +12275,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "waage:R_0603_1608Metric"
+	(footprint "ldst:R_0603_1608Metric"
 		(layer "F.Cu")
 		(uuid "b0f2c14c-c526-412b-a664-adb4c6f8598d")
 		(at 132.6 109.2)
@@ -12446,7 +12446,7 @@
 			)
 		)
 	)
-	(footprint "waage:USB_C_Receptacle_HRO_TYPE-C-31-M-12"
+	(footprint "ldst:USB_C_Receptacle_HRO_TYPE-C-31-M-12"
 		(layer "F.Cu")
 		(uuid "b633bab8-cea2-4796-ba9d-350d7a456402")
 		(at 102.4 106.8 -90)
@@ -12907,7 +12907,7 @@
 			)
 		)
 	)
-	(footprint "waage:R_0603_1608Metric"
+	(footprint "ldst:R_0603_1608Metric"
 		(layer "F.Cu")
 		(uuid "b9b34010-3a8e-4f52-884b-7fd31c38a7ad")
 		(at 146 118)
@@ -13078,7 +13078,7 @@
 			)
 		)
 	)
-	(footprint "waage:R_0603_1608Metric"
+	(footprint "ldst:R_0603_1608Metric"
 		(layer "F.Cu")
 		(uuid "bac36a9e-3248-4647-9d82-0fab3ef9d58d")
 		(at 124.4 103.5)
@@ -13249,7 +13249,7 @@
 			)
 		)
 	)
-	(footprint "waage:C_0805_2012Metric"
+	(footprint "ldst:C_0805_2012Metric"
 		(layer "F.Cu")
 		(uuid "bb025a4f-71c0-4a0d-80b7-994d3408643a")
 		(at 124.4 142.9 180)
@@ -13421,7 +13421,7 @@
 			)
 		)
 	)
-	(footprint "waage:R_0603_1608Metric"
+	(footprint "ldst:R_0603_1608Metric"
 		(layer "F.Cu")
 		(uuid "bd10dd28-339e-4837-ab8d-e5d10b8df522")
 		(at 125.2 112 90)
@@ -13592,7 +13592,7 @@
 			)
 		)
 	)
-	(footprint "waage:R_0603_1608Metric"
+	(footprint "ldst:R_0603_1608Metric"
 		(layer "F.Cu")
 		(uuid "c13371c4-76fe-442a-b886-190698a2f63d")
 		(at 156.2 104 90)
@@ -13763,7 +13763,7 @@
 			)
 		)
 	)
-	(footprint "waage:SOIC-16_3.9x9.9mm_P1.27mm"
+	(footprint "ldst:SOIC-16_3.9x9.9mm_P1.27mm"
 		(layer "F.Cu")
 		(uuid "c57c7dfb-7fd7-476d-945e-a8e508248f70")
 		(at 137.5 140.2 90)
@@ -14240,7 +14240,7 @@
 			)
 		)
 	)
-	(footprint "waage:C_0603_1608Metric"
+	(footprint "ldst:C_0603_1608Metric"
 		(layer "F.Cu")
 		(uuid "c639e3d5-d990-4c23-b88d-d90853e5f238")
 		(at 146 116)
@@ -14412,7 +14412,7 @@
 			)
 		)
 	)
-	(footprint "waage:MountingHole_2.7mm_M2.5"
+	(footprint "ldst:MountingHole_2.7mm_M2.5"
 		(layer "F.Cu")
 		(uuid "cd07a16e-5fef-4bc7-8e2c-1aee3970a511")
 		(at 180.8 156.4)
@@ -14528,7 +14528,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "waage:C_0603_1608Metric"
+	(footprint "ldst:C_0603_1608Metric"
 		(layer "F.Cu")
 		(uuid "d28c0c7b-7893-4163-8af0-b17d97097ea4")
 		(at 166.8 105.8 90)
@@ -14699,7 +14699,7 @@
 			)
 		)
 	)
-	(footprint "waage:ESP32-C3-MINI-1"
+	(footprint "ldst:ESP32-C3-MINI-1"
 		(layer "F.Cu")
 		(uuid "d8b80199-cd18-4c05-b9f2-8b1b568b002e")
 		(at 176.5 108 -90)
@@ -15636,7 +15636,7 @@
 			)
 		)
 	)
-	(footprint "waage:R_0603_1608Metric"
+	(footprint "ldst:R_0603_1608Metric"
 		(layer "F.Cu")
 		(uuid "db84ec4a-e4a8-4c68-8c4b-99170c000eea")
 		(at 167 158.4)
@@ -15807,7 +15807,7 @@
 			)
 		)
 	)
-	(footprint "waage:R_0603_1608Metric"
+	(footprint "ldst:R_0603_1608Metric"
 		(layer "F.Cu")
 		(uuid "de1549eb-8e04-4e90-8fe5-7c27d0a65b32")
 		(at 175 153.4)
@@ -15978,7 +15978,7 @@
 			)
 		)
 	)
-	(footprint "waage:SOT-23-5"
+	(footprint "ldst:SOT-23-5"
 		(layer "F.Cu")
 		(uuid "e4e5dc52-29f8-460c-8b19-282f01b009a3")
 		(at 133.199999 117.6)
@@ -16393,7 +16393,7 @@
 			)
 		)
 	)
-	(footprint "waage:LED_WS2812B_PLCC4_5.0x5.0mm_P3.2mm"
+	(footprint "ldst:LED_WS2812B_PLCC4_5.0x5.0mm_P3.2mm"
 		(layer "F.Cu")
 		(uuid "e5c85d6e-10f7-4b1d-8911-2679cfb79337")
 		(at 140 117.6)
@@ -16719,7 +16719,7 @@
 			)
 		)
 	)
-	(footprint "waage:C_0805_2012Metric"
+	(footprint "ldst:C_0805_2012Metric"
 		(layer "F.Cu")
 		(uuid "e7367801-43b0-4e5e-8120-bcfb0ff0b51e")
 		(at 167 102.3 90)
@@ -16890,7 +16890,7 @@
 			)
 		)
 	)
-	(footprint "waage:C_0805_2012Metric"
+	(footprint "ldst:C_0805_2012Metric"
 		(layer "F.Cu")
 		(uuid "e8e0feba-5f8c-4b26-91f5-63fa5d44e48a")
 		(at 120.2 108.2)
@@ -17061,7 +17061,7 @@
 			)
 		)
 	)
-	(footprint "waage:C_0805_2012Metric"
+	(footprint "ldst:C_0805_2012Metric"
 		(layer "F.Cu")
 		(uuid "e953a6a9-d203-4789-89df-c944f85fa540")
 		(at 122.6 117.4)
@@ -17232,7 +17232,7 @@
 			)
 		)
 	)
-	(footprint "waage:C_0603_1608Metric"
+	(footprint "ldst:C_0603_1608Metric"
 		(layer "F.Cu")
 		(uuid "e95fad44-08a9-464b-afce-0724ea0917c1")
 		(at 136.2 145.2)
@@ -17405,7 +17405,7 @@
 			)
 		)
 	)
-	(footprint "waage:C_0603_1608Metric"
+	(footprint "ldst:C_0603_1608Metric"
 		(layer "F.Cu")
 		(uuid "ea91ebc2-f105-4007-8344-cd1272312ae8")
 		(at 118.6 119.2)
@@ -17576,7 +17576,7 @@
 			)
 		)
 	)
-	(footprint "waage:SOT-23-6"
+	(footprint "ldst:SOT-23-6"
 		(layer "F.Cu")
 		(uuid "ede471ed-99cb-49b0-8af9-04a0a2838270")
 		(at 111.4 108 90)
@@ -17951,7 +17951,7 @@
 			)
 		)
 	)
-	(footprint "waage:C_0805_2012Metric"
+	(footprint "ldst:C_0805_2012Metric"
 		(layer "F.Cu")
 		(uuid "f21f9819-5b9b-47bc-8bf0-5453068eb0f7")
 		(at 113 102)
@@ -18122,7 +18122,7 @@
 			)
 		)
 	)
-	(footprint "waage:SOT-23-6"
+	(footprint "ldst:SOT-23-6"
 		(layer "F.Cu")
 		(uuid "f4c585e1-d9da-4267-a19d-cbe2146cb131")
 		(at 167 149.4)
@@ -18497,7 +18497,7 @@
 			)
 		)
 	)
-	(footprint "waage:SW_Push_1P1T_XKB_TS-1187A"
+	(footprint "ldst:SW_Push_1P1T_XKB_TS-1187A"
 		(layer "F.Cu")
 		(uuid "f7b229fd-3b45-464e-bdd2-69479739ec13")
 		(at 159 119)
@@ -19002,7 +19002,7 @@
 			)
 		)
 	)
-	(footprint "waage:SOT-23"
+	(footprint "ldst:SOT-23"
 		(layer "F.Cu")
 		(uuid "f951de4f-0dff-4fc5-887c-bcb5a1212827")
 		(at 128.6 103.4)
@@ -19396,7 +19396,7 @@
 			)
 		)
 	)
-	(footprint "waage:JST_ZH_B4B-ZR_1x04_P1.50mm_Vertical"
+	(footprint "ldst:JST_ZH_B4B-ZR_1x04_P1.50mm_Vertical"
 		(layer "F.Cu")
 		(uuid "ff027c3e-6cb3-44bf-b0ac-feb5bf17463b")
 		(at 150.8 140 -90)
@@ -19837,7 +19837,7 @@
 			)
 		)
 	)
-	(footprint "waage:D_SOD-123"
+	(footprint "ldst:D_SOD-123"
 		(layer "F.Cu")
 		(uuid "ffd1304b-72d6-4f28-8fb3-de2bea5f62cc")
 		(at 120.6 112)
