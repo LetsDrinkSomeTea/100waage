@@ -36,7 +36,7 @@ gleiche Teile (Wert und Bauform) haben dieselbe Zahl. Erzeugt von `tools/silk.py
 |  29 | USBLC6-2SC6        | SOT-23-6                                              |     1 | U7                                     | C7519     |
 |  30 | MLT-8530           | BUZ-SMD_4P-L8.5-W8.5-P8.50-BR                         |     1 | BZ1                                    | C94599    |
 |  31 | BOOT               | SW_Push_1P1T_XKB_TS-1187A                             |     1 | SW2                                    | C318884   |
-|  32 | On/Off             | SW_Slide_SK12D07VG6_RightAngle                        |     1 | SW1                                    | C7272161  |
+|  32 | On/Off             | SW_Slide_SK12D07VG6_RightAngle                        |     1 | SW1                                    | C431548   |
 |  33 | Front 1x06         | PinSocket_1x06_P2.54mm_Horizontal                     |     1 | J1                                     | C2897388  |
 |  34 | Loadcell_Socket    | JST_ZH_B4B-ZR_1x04_P1.50mm_Vertical                   |     1 | J6                                     | C157997   |
 |  35 | TYPE-C-31-M-12     | USB_C_Receptacle_HRO_TYPE-C-31-M-12                   |     1 | J5                                     | C165948   |

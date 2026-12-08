@@ -74,7 +74,7 @@ Wird üblicherweise in Kombination mit DW01A Als Schutzschaltung verwendet
 
 ## Schalter und Taster
 
-- [SK12D07VG6](https://jlcpcb.com/partdetail/SHOUHAN-SK12D07VG6/C7272161) (Extended Part): Schiebeschalter SPDT liegend, 300mA 50V, Hebel 6mm; 插件,8.7x4.7mm Package
+- [SK12D07VG5](https://jlcpcb.com/partdetail/SHOUHAN-SK12D07VG5/C431548) (Extended Part): Schiebeschalter SPDT liegend, Hebel 5 mm (Gehäuse Rev. 3), gleicher Footprint wie VG6 (C7272161)
 - [TS-1187A-B-A-B](https://jlcpcb.com/partdetail/XKBConnection-TS_1187A_B_AB/C318884) (Basic Part): Taster SPST 5,1x5,1mm, 50mA 12V; SMD-4P,5.1x5.1mm Package
 
 ## Buzzer
