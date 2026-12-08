@@ -44,4 +44,4 @@ Hochladen bei JLCPCB: `hauptplatine-gerber.zip` → PCB Assembly (Top, Standard)
 
 „?“ beim Lager: Bestand unbekannt, bei JLC nachsehen. JLC bestückt aus dem eigenen Lager; fehlt ein Teil, lässt es sich dort vorbestellen (Global Sourcing / Parts Pre-order).
 
-**Drehung in der JLC-Vorschau prüfen**, korrigiert sind SOT-23 (+180), TSOT-23 (+270), SOIC (+270) und WS2812B (+180); die übrigen SMD-Teile stimmen laut JLC-Vorschau vom 2026-12-08 ohne Korrektur. 
+**Drehung in der JLC-Vorschau prüfen.** Korrekturen nach Bauform: SOT-23 (+180), SOIC (+270), WS2812B (+180), Stiftleiste waagerecht (+270), JST ZH stehend (+180); nach JLC-Modell: RT9080, DW01A, USBLC6 (+270). J1/J6 stehen auf der Mitte der Pinreihe statt auf Pin 1. Abgeglichen mit der JLC-Vorschau vom 2026-12-08. 

@@ -16,19 +16,47 @@ WITH_THT = '--tht' in sys.argv
 
 ROT = [   # (Footprint-Regex, Korrektur in Grad, gesichert?)
     (r'^SOT-23(-\d)?$', 180, True),
-    (r'^TSOT-23', 270, True),          # RT9080 C841192: in der JLC-Vorschau 2026-12-08 geprüft
     (r'^SOIC-', 270, True),
     (r'^LED_WS2812B_PLCC4', 180, True),
+    (r'^PinSocket_1x\d+_P2.54mm_Horizontal', 270, True),
+    (r'^JST_ZH_.*_Vertical', 180, False),
 ]
-# BT1, BZ1, D4/D5, J5, SW2, U6 ohne Korrektur richtig (JLC-Vorschau 2026-12-08). Für die THT-Teile zeigt JLC kein Modell.
-CHECK = {'JST_ZH_B4B-ZR_1x04_P1.50mm_Vertical', 'PinSocket_1x06_P2.54mm_Horizontal', 'SW_Slide_SK12D07VG6_RightAngle'}
+# JLC-Modelle mit eigener Lage (Korrektur ersetzt die der Bauform), geprüft in der JLC-Vorschau 2026-12-08:
+# RT9080 (TSOT-23-5), DW01A und USBLC6-2SC6 (SOT-23-6) liegen sonst um 90° quer. SN74LV1T34 (SOT-23-5) passt mit +180.
+ROT_LCSC = {'C841192': 270, 'C351410': 270, 'C7519': 270}
+# Ohne Korrektur richtig: BT1, BZ1, D4/D5, J5, SW1, SW2, U6; FS8205A (Q1) passt mit +180. Noch offen:
+CHECK_REF = set()
+# THT-Teile: KiCad legt den Ursprung auf Pin 1, JLC erwartet die Mitte der Pinreihe.
+MITTE = {'J1', 'J6'}
 
 
-def corr(fp):
+def corr(ref, fp, c):
+    if c in ROT_LCSC:
+        return ROT_LCSC[c], ref not in CHECK_REF
     for rx, d, sure in ROT:
         if re.search(rx, fp):
-            return d, sure
-    return 0, fp not in CHECK
+            return d, sure and ref not in CHECK_REF
+    return 0, ref not in CHECK_REF
+
+
+def pin_mitte():
+    """Mitte der Pads je Referenz aus MITTE (Platinenkoordinaten, y nach unten)."""
+    import math
+    s = open('hauptplatine/hauptplatine.kicad_pcb').read()
+    idx = [m.start() for m in re.finditer(r'\n\t\(footprint ', s)] + [len(s)]
+    out = {}
+    for a, b in zip(idx, idx[1:]):
+        f = s[a:b]
+        ref = re.search(r'\(property "Reference" "([^"]+)"', f).group(1)
+        if ref not in MITTE:
+            continue
+        at = re.search(r'\n\t\t\(at ([-\d.]+) ([-\d.]+)(?: ([-\d.]+))?\)', f)
+        x, y, r = float(at.group(1)), float(at.group(2)), math.radians(float(at.group(3) or 0))
+        pts = [(x + float(px) * math.cos(r) + float(py) * math.sin(r), y - float(px) * math.sin(r) + float(py) * math.cos(r))
+               for px, py in re.findall(r'\(pad "\d+" \w+ \w+\s*\(at ([-\d.]+) ([-\d.]+)', f)]
+        xs, ys = [q[0] for q in pts], [q[1] for q in pts]
+        out[ref] = ((min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2)
+    return out
 
 
 bom = list(csv.DictReader(open('hauptplatine/hauptplatine_bom.csv')))
@@ -45,6 +73,7 @@ for r in bom:
     keep.append((r['Wert'], refs, fp, r['LCSC']))
     for x in refs:
         lcsc_of[x] = r['LCSC']
+mitte = pin_mitte()
 
 with open('fertigung/hauptplatine-jlc-bom.csv', 'w', newline='') as f:
     w = csv.writer(f)
@@ -58,9 +87,10 @@ with open('fertigung/hauptplatine-jlc-cpl.csv', 'w', newline='') as f:
     w.writerow(['Designator', 'Mid X', 'Mid Y', 'Layer', 'Rotation'])
     for ref in sorted(lcsc_of, key=lambda s: (re.sub(r'\d', '', s), int(re.sub(r'\D', '', s) or 0))):
         p = pos[ref]
-        d, sure = corr(p['Package'])
+        d, sure = corr(ref, p['Package'], lcsc_of[ref])
         rot = (float(p['Rot']) + d) % 360
-        w.writerow([ref, f"{float(p['PosX']):.3f}mm", f"{float(p['PosY']):.3f}mm", 'Top' if p['Side'] == 'top' else 'Bottom',
+        px, py = (mitte[ref][0], -mitte[ref][1]) if ref in mitte else (float(p['PosX']), float(p['PosY']))
+        w.writerow([ref, f"{px:.3f}mm", f"{py:.3f}mm", 'Top' if p['Side'] == 'top' else 'Bottom',
                     f'{rot:g}'])
         if not sure:
             pruefen.append(f'{ref} ({p["Package"]})')
@@ -99,8 +129,9 @@ for val, refs, fp, c in keep:
 L += ['', f'**{len(keep)} Positionen, davon {ext} Extended** (JLC berechnet je Extended-Teil eine Rüstgebühr).', '',
       '„?“ beim Lager: Bestand unbekannt, bei JLC nachsehen. JLC bestückt aus dem eigenen Lager; fehlt ein Teil, '
       'lässt es sich dort vorbestellen (Global Sourcing / Parts Pre-order).', '',
-      '**Drehung in der JLC-Vorschau prüfen**, korrigiert sind SOT-23 (+180), TSOT-23 (+270), SOIC (+270) und WS2812B (+180); '
-      'die übrigen SMD-Teile stimmen laut JLC-Vorschau vom 2026-12-08 ohne Korrektur. '
-      + ('Ohne 3D-Modell bei JLC (Lage nach Bestückungsdruck): ' + ', '.join(pruefen) + '.' if pruefen else ''), '']
+      '**Drehung in der JLC-Vorschau prüfen.** Korrekturen nach Bauform: SOT-23 (+180), SOIC (+270), WS2812B (+180), '
+      'Stiftleiste waagerecht (+270), JST ZH stehend (+180); nach JLC-Modell: RT9080, DW01A, USBLC6 (+270). '
+      'J1/J6 stehen auf der Mitte der Pinreihe statt auf Pin 1. Abgeglichen mit der JLC-Vorschau vom 2026-12-08. '
+      + ('Noch nicht gesehen oder unsicher: ' + ', '.join(pruefen) + '.' if pruefen else ''), '']
 open('fertigung/JLC-PCBA.md', 'w').write('\n'.join(L))
 print(f'{len(keep)} Positionen, {len(lcsc_of)} Bauteile, {ext} Extended; prüfen: {", ".join(pruefen)}')
