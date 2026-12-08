@@ -342,4 +342,6 @@ git config core.hooksPath .githooks
 
 ## Lizenz
 
-MIT
+Nicht-kommerziell nutzbar, kommerzielle Nutzung auf Anfrage. Firmware und Werkzeuge: [PolyForm Noncommercial 1.0.0](LICENSES/PolyForm-Noncommercial-1.0.0.md),
+Hardware (Platinen, Gehäuse) und Dokumentation: [CC BY-NC-SA 4.0](LICENSES/CC-BY-NC-SA-4.0.txt). Details und Ausnahmen:
+[LICENSE.md](LICENSE.md).
