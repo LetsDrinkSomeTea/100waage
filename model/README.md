@@ -14,6 +14,26 @@ Gedruckt wird auf einem Bambu Lab P2S in PLA mit drei Farben und nur wenigen Far
 | `tools/`                             | `export_druck.py` (STLs), `druck.sh` (Slicen mit der Kommandozeile von Bambu Studio), `bambu_presets.py`                                                                                                                    |
 | `100Waage_test_Platine.3mf`          | altes Gehäuse für die Testplatine (Rev. 1)                                                                                                                                                                                  |
 
+## Rev. 3 (Entwurf, `src/gehaeuse_rev3.py`)
+
+Original-Prinzip aus Rev. 1: offene Wanne + flacher Deckel mit gleicher Grundfläche, der die ganze Oberseite abdeckt
+(auch große Gefäße). Außen 96,8 × 70,7 × 25,8 mm (Schalterhebel steht 1,8 mm seitlich vor).
+
+| Teil | Material | |
+|---|---|---|
+| Wanne | PLA Wood Walnuss | ein Teil, enge Öffnung USB-C (+0,6 mm), Schlitz für den Schalterhebel |
+| Deckel | PLA Translucent (Lavender) | 5 mm, 1-mm-Tasche mit 5 mm Rand, LEDs scheinen durch |
+| Auflage | TPU for AMS Schwarz | 1 mm, klemmt im 0,3-mm-Hinterschnitt der Tasche, deckt die Deckelschrauben |
+
+Zusammenbau: Front-Platine auf J1 → Platinen 5,3 mm nach rechts versetzt senkrecht einsetzen und nach links schieben
+(USB-C und Schalterhebel gleiten durch die Wand) → 2× M2,5×5 → Wägezelle CZL-611RD mit 2× M4×10 von unten
+(runde Löcher 5,5 / 15,5 mm vom Zellenende) → Akku → Deckel mit 2× M4×6 → Auflage eindrücken. Schalter SW1 ist dafür
+der SK12D07VG5 (Hebel 5 mm, C431548).
+
+Prüfungen: `cad run tools/check_einbau.py` (Einbauweg mit den echten Platinen-Modellen, Gegenprobe ohne Versatz),
+`cad run tools/check_rev3.py` (Überschneidungen, Überlastweg 0,5 mm, Gewindelänge). Exporte: `export/rev3/`.
+Druckdateien (3MF) für Rev. 3 fehlen noch.
+
 ## Drucken
 
 Die `.gcode.3mf` sind fertig gesliced mit dem Systemprofil „0.20mm Standard @BBL P2S“ (0,4-mm-Düse,
