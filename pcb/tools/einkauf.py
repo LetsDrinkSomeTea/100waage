@@ -15,6 +15,8 @@ EXTRA = """## JLCPCB: Platinen und Schablone (ohne Bestückung)
 | Front-Platine | `frontplatine-gerber.zip` | 2 Lagen, 85 x 17,5 mm, **1,6 mm** (Maß geht in die Steckverbindung ein), HASL bleifrei reicht (nur Stiftleisten), {n} Stück |
 | Schablone | aus `hauptplatine-gerber.zip` (F_Paste) | "Stencil", nur Oberseite, ohne Rahmen, 0,12 mm, Größe "customized" klein (spart Versand) |
 
+Beide Platinen: **Mark on PCB → 2D-Barcode, "Specify a location"**. Dafür hat jede Platine auf der Rückseite ein weißes Feld 8 × 8 mm (Hauptplatine unten auf der Massefläche, Front-Platine neben dem Titel). Übrige Optionen Standard (Via-Abdeckung tented, Flying-Probe-Test, Einzelplatinen).
+
 Die Front-Platine braucht keine Schablone (nur die SMD-Stiftleiste J1, von Hand gelötet).
 Hilfe beim Bestücken: `hauptplatine_ibom.html` (interaktive Stückliste, im Browser öffnen, Teile abhaken).
 Löten: Paste mit der Schablone auftragen, bestücken, auf einer **Hotplate** (oder mit Heißluft) aufschmelzen. Das ESP-Modul

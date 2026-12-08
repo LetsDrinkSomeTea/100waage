@@ -1320,4 +1320,15 @@
 		)
 	)
 	(embedded_fonts no)
+	(gr_rect
+		(start 104.05 104.80)
+		(end 111.95 112.70)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill yes)
+		(layer "B.SilkS")
+		(uuid "28f6a4fd-5695-4343-a3e4-24a757ea646f")
+	)
 )
