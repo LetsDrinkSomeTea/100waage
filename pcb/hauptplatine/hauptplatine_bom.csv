@@ -27,7 +27,7 @@
 "R13,R14","470k","waage:R_0603_1608Metric","C23178","2",""
 "R17","470","waage:R_0603_1608Metric","C23179","1",""
 "R18,R19,R25,R26,R28,R29,R31","100k","waage:R_0603_1608Metric","C25803","7",""
-"SW1","On/Off","waage:SW_Slide_SK12D07VG6_RightAngle","C7272161","1",""
+"SW1","On/Off","waage:SW_Slide_SK12D07VG6_RightAngle","C431548","1",""
 "SW2","BOOT","waage:SW_Push_1P1T_XKB_TS-1187A","C318884","1",""
 "U1","RT9080-33GJ5","waage:TSOT-23-5","C841192","1",""
 "U2","TP4056","waage:SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.41x3.3mm_ThermalVias","C725790","1",""

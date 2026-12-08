@@ -43,9 +43,9 @@ def check(loc, name):
 ok = True
 for lift in (20, 6, 2, 0):
     ok &= check(g.pose(g.SLIDE, lift), f"rechts +{lift} mm")
-dx = g.SLIDE
-while dx >= 0:
-    ok &= check(g.pose(dx), f"schieben {dx:.1f}")
-    dx -= 0.5
+steps = int(round(g.SLIDE / 0.5))
+for i in range(steps + 1):          # von SLIDE bis genau 0 (Endlage)
+    dx = g.SLIDE * (1 - i / steps)
+    ok &= check(g.pose(dx), f"schieben {dx:.2f}")
 bad = check(g.pose(0, 6), "Gegenprobe senkrecht")   # ohne Versatz von oben: muss an Schalter/USB scheitern
 print("Einbauweg", "OK" if ok else "KOLLISION", "| Gegenprobe:", "erkannt" if not bad else "NICHT erkannt", flush=True)

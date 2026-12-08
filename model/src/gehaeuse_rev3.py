@@ -38,7 +38,8 @@ TOUCH_SPACER, TOUCH_PCB_MAX = 2.5, 1.6
 TOUCH_PIN_Z = 16.5
 USB = (-11.27, -2.33, 4.65, 7.91)        # Y0 Y1 Z0 Z1 des Steckergehäuses (Mund bei X = -1,28)
 SWITCH = (-17.05, 7.45)                  # Hebel Y, Z
-LEVER = (2.6, 4.8, 2.6)                  # Hebel ragt 2,6 über die Kante (STEP), Weg in Y 4,8, Höhe 2,6
+LEVER = (5.0, 4.8, 2.6)                  # SK12D07VG5 (C431548): Hebel 5 mm vor dem Schaltergehäuse = Platinenkante (Datenblatt);
+                                         # das STEP ist die VG4-Variante (2,6 mm). Weg in Y 4,8, Höhe 2,6
 LEDS = [(40.0, -17.6), (64.0, -42.0)]    # D6, D7
 BT1 = (1.1, 62.9, -59.3, -46.8, 15.8)    # Akkuhalter mit Akku (X0 X1 Y0 Y1 Zmax)
 
@@ -46,7 +47,7 @@ BT1 = (1.1, 62.9, -59.3, -46.8, 15.8)    # Akkuhalter mit Akku (X0 X1 Y0 Y1 Zmax
 WALL = 3.0
 FRONT_WALL = 5.6           # Touch: Modul bis Y 6,0, davor 1,4 mm
 FLOOR = 2.0
-SLIDE = 3.0                # Schiebeweg beim Einbau (Hebel ragt 2,6 über die Kante)
+SLIDE = LEVER[0] + 0.3     # Schiebeweg beim Einbau: Hebelspitze muss innen an der Wand vorbei (Wand innen bei X -0,2)
 IN_X = (-0.2, 85.0 + SLIDE + 0.3)
 IN_Y = (-60.3, FRONT_T + 0.2)
 OUT_X = (IN_X[0] - WALL, IN_X[1] + WALL)
@@ -145,9 +146,8 @@ def usb_pocket():
 def switch_recess():
     y, z = SWITCH
     xo = OUT_X[0]
-    slot = bd.Plane.YZ.offset(xo - 1) * bd.Pos(y, z) * bd.extrude(bd.RectangleRounded(LEVER[1] + 0.4, LEVER[2] + 0.4, 0.6), WALL + 2)
-    rec = bd.Plane.YZ.offset(xo - 1) * bd.Pos(y, z) * bd.extrude(bd.RectangleRounded(12.0, 7.0, 2.0), 1.0 + 1.6)
-    return slot + rec
+    # nur der Schlitz: der 6-mm-Hebel ragt ~2,8 mm aus der Wand, keine Tasche außen
+    return bd.Plane.YZ.offset(xo - 1) * bd.Pos(y, z) * bd.extrude(bd.RectangleRounded(LEVER[1] + 0.4, LEVER[2] + 0.4, 0.6), WALL + 2)
 
 
 def wanne_body():
@@ -271,7 +271,10 @@ def stand_ins():
         t += box(x - 3.8, x + 3.8, FRONT_T, y0, TOUCH_PIN_Z - 1.25, TOUCH_PIN_Z + 1.25)
         t.label = f"ttp223_{i + 1}"; t.color = "#c03030"
         touch.append(t)
-    return [cell, oled] + touch
+    # Hebelverlängerung gegenüber dem VG4-STEP (2,6 mm -> LEVER[0] über die Platinenkante)
+    lev = box(-LEVER[0], -2.6, SWITCH[0] - LEVER[1] / 2, SWITCH[0] + LEVER[1] / 2, SWITCH[1] - LEVER[2] / 2, SWITCH[1] + LEVER[2] / 2)
+    lev.label = "sw1_hebel_verl"; lev.color = "#202020"
+    return [cell, oled] + touch + [lev]
 
 
 @model
@@ -284,7 +287,7 @@ def baugruppe3():
 
 @model
 def einbau3():
-    """Platinen-Baugruppe eingesetzt, noch 3 mm rechts (vor dem Schieben), Wanne vorn aufgeschnitten."""
+    """Platinen-Baugruppe eingesetzt, noch SLIDE mm rechts (vor dem Schieben), Wanne vorn aufgeschnitten."""
     haupt, front = platinen()
     st = stand_ins()
     oled, touch = st[1], st[2:]

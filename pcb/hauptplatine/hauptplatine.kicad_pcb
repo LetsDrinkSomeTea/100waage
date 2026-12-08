@@ -1800,7 +1800,7 @@
 		(layer "F.Cu")
 		(uuid "16879b2e-7bcb-4807-9130-bb23aafdc23e")
 		(at 102.2 117.05 -90)
-		(descr "Schiebeschalter SPDT, 90 Grad abgewinkelt, SK12D07VG6 (LCSC C7272161), Hebel 6 mm. Gehäusekante y=2.2 an die Platinenkante und an die Gehäusewand legen: bei 4 mm Wand steht der Hebel 2 mm außen vor. 3D-Modell ist die VG4-Variante (Hebel 4 mm).")
+		(descr "Schiebeschalter SPDT, 90 Grad abgewinkelt, SK12D07VG5 (LCSC C431548), Hebel 5 mm (VG6 passt auf denselben Footprint). Gehäusekante y=2.2 an die Platinenkante: bei 3 mm Wand + 0,2 Spiel steht der Hebel 1,8 mm außen vor. 3D-Modell ist die VG4-Variante (Hebel 4 mm).")
 		(tags "slide switch SPDT right angle SK12D07")
 		(property "Reference" "SW1"
 			(at 0 -3.35625 90)
@@ -1835,7 +1835,7 @@
 				)
 			)
 		)
-		(property "Description" "Ein/Aus-Schiebeschalter SK12D07VG6 (Hebel 6 mm), 90 Grad an der Platinenkante (Pad 2 = gemeinsamer Kontakt, Pad 3 frei)"
+		(property "Description" "Ein/Aus-Schiebeschalter SK12D07VG5 (Hebel 5 mm), 90 Grad an der Platinenkante (Pad 2 = gemeinsamer Kontakt, Pad 3 frei)"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -1846,7 +1846,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C7272161"
+		(property "LCSC" "C431548"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")

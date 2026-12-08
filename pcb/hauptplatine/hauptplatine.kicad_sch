@@ -9514,14 +9514,14 @@
 			(do_not_autoplace no)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "Description" "Ein/Aus-Schiebeschalter SK12D07VG6 (Hebel 6 mm), 90 Grad an der Platinenkante (Pad 2 = gemeinsamer Kontakt, Pad 3 frei)"
+		(property "Description" "Ein/Aus-Schiebeschalter SK12D07VG5 (Hebel 5 mm), 90 Grad an der Platinenkante (Pad 2 = gemeinsamer Kontakt, Pad 3 frei)"
 			(at 21.59 29.21 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "LCSC" "C7272161"
+		(property "LCSC" "C431548"
 			(at 21.59 29.21 0)
 			(hide yes)
 			(show_name no)

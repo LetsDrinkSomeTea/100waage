@@ -3,7 +3,7 @@
 	(generator "pcbnew")
 	(generator_version "10.0")
 	(layer "F.Cu")
-	(descr "Schiebeschalter SPDT, 90 Grad abgewinkelt, SK12D07VG6 (LCSC C7272161), Hebel 6 mm. Gehäusekante y=2.2 an die Platinenkante und an die Gehäusewand legen: bei 4 mm Wand steht der Hebel 2 mm außen vor. 3D-Modell ist die VG4-Variante (Hebel 4 mm).")
+	(descr "Schiebeschalter SPDT, 90 Grad abgewinkelt, SK12D07VG5 (LCSC C431548), Hebel 5 mm (VG6 passt auf denselben Footprint). Gehäusekante y=2.2 an die Platinenkante: bei 3 mm Wand + 0,2 Spiel steht der Hebel 1,8 mm außen vor. 3D-Modell ist die VG4-Variante (Hebel 4 mm).")
 	(tags "slide switch SPDT right angle SK12D07")
 	(property "Reference" "REF**"
 		(at 0 -3.3 0)
