@@ -64,7 +64,7 @@ UNDERCUT_H = 0.6
 DRIP = (0.8, 1.6, 0.8)                 # Tropfnase im Deckel: Rille 0,8..1,6 mm innen, 0,8 tief
 FIXED_RECESS = 1.0                     # Deckel-Unterseite über dem festen Zellenende frei
 CONTACT_L = 27.0                       # Auflage des Deckels auf dem freien Ende (wie Rev. 2)
-M4_SLOTS = [(4.5, 7.5), (17.5, 21.0)]  # Lochmitten ab Zellenende (Langlöcher, Zellen streuen)
+M4_SLOTS = [(5.5, 5.5), (15.5, 15.5)]  # Lochmitten ab Zellenende, rund: CZL-611RD (75 x 12,7, 4x M4, 10 + 44 + 10 mm)
 HEAD_D, HEAD_H = 7.6, 2.2              # ISO 7380 M4
 
 
